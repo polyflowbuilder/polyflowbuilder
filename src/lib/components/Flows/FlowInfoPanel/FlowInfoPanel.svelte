@@ -54,7 +54,7 @@
   @reference '$src/routes/layout.css';
 
   .flowInfoPanel.card {
-    @apply shadow border-base-300 ml-2 mt-0 rounded-sm;
+    @apply shadow-sm border-base-300 ml-2 mt-0 rounded-sm;
 
     /* make shadow a hair darker */
     --tw-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.16);

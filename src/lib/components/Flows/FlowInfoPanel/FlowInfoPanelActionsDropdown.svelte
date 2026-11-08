@@ -52,7 +52,7 @@
   <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
   <ul
     tabindex="0"
-    class="mt-1 p-2 shadow menu menu-compact dropdown-content bg-base-100 w-60 z-[1]"
+    class="mt-1 p-2 shadow-sm menu menu-compact dropdown-content bg-base-100 w-60 z-[1]"
   >
     <li>
       <a

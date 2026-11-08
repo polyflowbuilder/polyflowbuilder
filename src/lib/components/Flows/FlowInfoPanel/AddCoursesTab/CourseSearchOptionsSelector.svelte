@@ -27,7 +27,7 @@
     <label class="join group-input group-input-xs">
       <span class="join-item">Program: </span>
       <select
-        class="select join-item select-bordered select-xs overflow-ellipsis flowProgramSelector"
+        class="select join-item select-bordered select-xs text-ellipsis flowProgramSelector"
         aria-label="course search program selector"
         disabled={$selectedFlowIndex === -1}
         bind:value={searchProgramIndex}
@@ -54,7 +54,7 @@
     <label class="join group-input group-input-xs">
       <span class="join-item">Search On:</span>
       <select
-        class="select join-item select-bordered select-xs overflow-ellipsis searchFieldSelector"
+        class="select join-item select-bordered select-xs text-ellipsis searchFieldSelector"
         aria-label="course search field selector"
         disabled={$selectedFlowIndex === -1}
         bind:value={field}
