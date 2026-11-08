@@ -139,7 +139,7 @@
   </div>
 </dialog>
 
-<style lang="postcss">
+<style>
   .modal-box {
     max-width: 48rem;
   }

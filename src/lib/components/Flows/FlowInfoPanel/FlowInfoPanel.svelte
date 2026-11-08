@@ -50,7 +50,9 @@
   {/if}
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .flowInfoPanel.card {
     @apply shadow border-base-300 ml-2 mt-0 rounded-sm;
 

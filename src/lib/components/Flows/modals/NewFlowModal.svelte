@@ -180,7 +180,7 @@
   </div>
 </dialog>
 
-<style lang="postcss">
+<style>
   /* expand modal size */
   .modal-box {
     max-width: 48rem;

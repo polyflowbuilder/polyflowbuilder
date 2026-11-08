@@ -82,7 +82,7 @@
   />
 </div>
 
-<style lang="postcss">
+<style>
   /* pixel counts are the width of the gray pill on the left */
   .flowProgramSelector {
     width: calc(100% - 83px);

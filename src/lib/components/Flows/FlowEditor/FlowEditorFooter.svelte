@@ -175,7 +175,7 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
   .unitCounterSquare {
     border: 1px solid oklch(var(--n) / 0.625);
     width: 1.25rem;

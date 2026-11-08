@@ -63,7 +63,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .card {
     transition: background 0.15s ease-in;
 

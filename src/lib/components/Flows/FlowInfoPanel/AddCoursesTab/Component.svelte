@@ -159,7 +159,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .invalidSearchIcon {
     @apply text-red-600;
     font-size: 4rem;

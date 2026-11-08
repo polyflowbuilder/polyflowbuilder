@@ -78,7 +78,9 @@
   <div class="colorSelectorSquare" style="background-color: {$selectedColor};"></div>
 </a>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .colorSelectorSquare {
     @apply rounded-sm;
     border: 1px solid oklch(var(--n) / 0.625);

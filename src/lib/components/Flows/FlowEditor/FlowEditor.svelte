@@ -112,7 +112,7 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
   .flowEditorHeader {
     height: 3rem;
   }

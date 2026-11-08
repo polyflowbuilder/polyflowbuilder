@@ -77,7 +77,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .btn:not(:hover) {
     background-color: oklch(var(--n) / 0.2);
   }

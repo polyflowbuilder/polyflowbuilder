@@ -119,7 +119,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .termContainerHeader {
     height: 2rem;
   }

@@ -29,7 +29,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .flowViewer.card {
     @apply shadow border-base-300 mx-2 mt-0 rounded-sm;
 

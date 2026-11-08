@@ -56,7 +56,9 @@
   </span>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .courseItem {
     border: 1px solid rgba(128, 128, 128, 0.375);
   }

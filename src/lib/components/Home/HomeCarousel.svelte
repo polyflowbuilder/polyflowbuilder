@@ -112,7 +112,7 @@
   </button>
 </div>
 
-<style lang="postcss">
+<style>
   /* stuff here isn't easily set in tailwind */
   img {
     max-height: 40rem;

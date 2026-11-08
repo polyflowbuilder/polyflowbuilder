@@ -74,7 +74,7 @@
 
 <ModalWrapper />
 
-<style lang="postcss">
+<style>
   /* have the header and flow viewer content take up 100vh, not just the flow viewer */
   /* 90px is height of header & some extra added pixels so we see the bottom shadow of the flow container card */
   .flowContainer {
