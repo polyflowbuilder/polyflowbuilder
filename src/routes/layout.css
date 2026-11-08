@@ -1,5 +1,29 @@
 /* Write your global styles here */
+
+/* configure tailwindcss */
 @import 'tailwindcss';
+@theme {
+  /* custom colors */
+  --color-polyGreen: #1b733c;
+  --color-blueLink: #007bff;
+
+  /* custom screens */
+  --breakpoint-xxs: 375px;
+  --breakpoint-xs: 475px;
+}
+
+/* configure daisyui */
+@plugin 'daisyui';
+@plugin 'daisyui/theme' {
+  name: 'light';
+  default: true;
+
+  /* overrides, everything else left out is inherited */
+  primary: '#d1d5db'; /* base-300 */
+  accent: '#2aa79b';
+  accent-focus: '#009485';
+  accent-content: '#ffffff';
+}
 
 /* common style for hyperlinks on pages */
 .hyperlink {
@@ -34,19 +58,13 @@ button.btn-accent:focus-visible {
   @apply badge bg-amber-200 text-amber-600 border-none rounded-md pt-[2px];
 }
 
+/* see https://css-tricks.com/the-focus-visible-trick/ for focus-visible classes below */
 /* keep button styles consistent */
 .redButton {
-  @apply bg-red-200 hover:bg-red-300 text-red-600 border-none btnOutline;
+  @apply bg-red-200 hover:bg-red-300 text-red-600 border-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
 }
 .greenButton {
-  @apply bg-green-200 hover:bg-green-300 text-green-500 border-none btnOutline;
-}
-
-/* see https://css-tricks.com/the-focus-visible-trick/ */
-.btnOutline:focus-visible {
-  outline-style: solid;
-  outline-width: 2px;
-  outline-offset: 2px;
+  @apply bg-green-200 hover:bg-green-300 text-green-500 border-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
 }
 
 .menu {

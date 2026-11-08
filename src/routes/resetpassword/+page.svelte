@@ -10,6 +10,13 @@
   export let form: ActionData;
   export let data: PageData;
 
+  // TODO: in the middle of upgrading tailwindcss to 4 and daisyui to 5.
+  // TODO: just got this to render in the page, but now all the styles are fucked up
+  // TODO: -- need to investigate what's going on and how to fix it
+
+  // TODO: also need to figure otu what's going on with tailwind elements,
+  // TODO: do we upgrade and try to monkey patch it into TW 4, or move to something e4lse?
+
   let password = '';
   let passwordConfirm = '';
   let loading = false;
