@@ -70,7 +70,7 @@
     transition: background 0.15s ease-in;
 
     /* only need overflow auto if the word breaking fails to take effect */
-    @apply shadow-sm border-base-300 mx-0 my-2 rounded-sm overflow-auto;
+    @apply shadow border-base-300 mx-0 my-2 rounded-sm overflow-auto;
 
     /* make shadow a hair darker */
     --tw-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.16);

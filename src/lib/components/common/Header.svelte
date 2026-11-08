@@ -53,7 +53,7 @@
         <Fa icon={faBars} scale={1.5} />
       </label>
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow-sm bg-base-100 w-52">
+      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow bg-base-100 w-52">
         <li class="text-gray-600">
           <a href={resolve('/about')} class="relative">About</a>
         </li>
@@ -108,7 +108,7 @@
         <!-- svelte-ignore a11y-label-has-associated-control -->
         <label tabindex="0" class="avatar">
           <div
-            class="w-8 xxs:w-10 mr-4 mt-2 xxs:ml-2 rounded-full ring-3 ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
+            class="w-8 xxs:w-10 mr-4 mt-2 xxs:ml-2 rounded-full ring ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
           >
             <img
               src={`https://ui-avatars.com/api/?name=${$page.data.session.username}`}
@@ -119,7 +119,7 @@
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
         <ul
           tabindex="0"
-          class="mt-1 p-2 shadow-sm menu menu-compact dropdown-content bg-base-100 w-56"
+          class="mt-1 p-2 shadow menu menu-compact dropdown-content bg-base-100 w-56"
         >
           <li class="text-gray-800 pointer-events-none">
             <div class="w-52">
