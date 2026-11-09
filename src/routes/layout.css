@@ -32,16 +32,11 @@
   @apply text-blueLink hover:underline hover:underline-offset-2;
 }
 
-/* add back small outline when buttons are focused (e.g. tabbed on) */
-button.btn-accent:focus-visible {
-  outline: 2px solid oklch(var(--a));
-}
-
-/* make borders on input elements easier to see */
-.input-bordered,
-.select-bordered,
-.textarea-bordered {
-  border-color: oklch(var(--bc) / 0.2);
+/* adjust focus outline color to match regular outline color for these elements */
+.input:not(.input-ghost):focus,
+.select:not(.select-ghost):focus,
+.textarea:not(.textarea-ghost):focus {
+  @apply focus:outline-2 focus:border-base-content/20 focus:outline-base-content/20;
 }
 
 /* keep alert styles consistent */

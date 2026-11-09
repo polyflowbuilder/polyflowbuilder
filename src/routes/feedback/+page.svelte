@@ -25,7 +25,7 @@
         />
       {/if}
 
-      <p class="my-2">
+      <p class="my-2 text-base">
         Thank you for taking the time to submit feedback to improve PolyFlowBuilder! Please fill out
         the following:
       </p>
@@ -43,46 +43,54 @@
           };
         }}
       >
-        <div class="form-control">
-          <label for="subject" class="font-semibold label label-text text-lg">Subject</label>
-          <select class="select select-bordered" id="subject" name="subject">
+        <!-- Subject Field -->
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend font-semibold text-lg">Subject</legend>
+          <select class="select w-full" id="subject" name="subject">
             <option>General Comment</option>
             <option>Issue</option>
             <option>Feature Request</option>
             <option>Other</option>
           </select>
-          <small class="text-gray-500 label label-text-alt">
+          <span class="fieldset-label text-gray-500">
             Let us know what type of feedback you are submitting!
-          </small>
+          </span>
+        </fieldset>
 
-          <label for="email" class="font-semibold label label-text text-lg">Email</label>
+        <!-- Email Field -->
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend font-semibold text-lg">Email</legend>
           <input
             type="email"
-            class="input input-bordered"
+            class="input w-full"
             id="email"
             name="email"
             placeholder="Email address"
           />
-          <small class="text-gray-500 label label-text-alt">
+          <span class="fieldset-label text-gray-500">
             Let us know how to get in touch with you for a follow-up if necessary!
-          </small>
+          </span>
           {#if form?.feedbackValidationErrors?.email}
-            <small id="emailError" class="text-red-600 label label-text-alt"
-              >{form.feedbackValidationErrors.email[0]}</small
-            >
+            <span id="emailError" class="fieldset-label text-red-600 font-medium">
+              {form.feedbackValidationErrors.email[0]}
+            </span>
           {/if}
+        </fieldset>
 
-          <label for="feedback" class="font-semibold label label-text text-lg">
+        <!-- Feedback Field -->
+        <fieldset class="fieldset">
+          <legend class="fieldset-legend font-semibold text-lg w-full">
             <span>Feedback</span>
             <span
               class="text-sm font-normal"
               class:text-red-600={!feedbackText.length}
               class:text-green-700={feedbackText.length}
-              >({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
+            >
+              ({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
             </span>
-          </label>
+          </legend>
           <textarea
-            class="textarea h-56 textarea-bordered resize-none"
+            class="textarea h-56 w-full resize-none"
             id="feedback"
             name="feedback"
             placeholder="Enter your feedback here!"
@@ -90,20 +98,22 @@
             required
             bind:value={feedbackText}></textarea>
           {#if form?.feedbackValidationErrors?.feedback}
-            <small id="feedbackError" class="text-red-600 label label-text-alt"
-              >{form.feedbackValidationErrors.feedback[0]}</small
-            >
+            <span id="feedbackError" class="fieldset-label text-red-600 font-medium">
+              {form.feedbackValidationErrors.feedback[0]}
+            </span>
           {/if}
+        </fieldset>
 
-          <button
-            class="btn btn-accent btn-block mt-6"
-            disabled={loading || !feedbackText.length}
-            type="submit"
-          >
-            <span class={loading ? 'loading loading-spinner' : ''}></span>
-            Submit Feedback
-          </button>
-        </div>
+        <button
+          class="btn btn-accent btn-block mt-4"
+          disabled={loading || !feedbackText.length}
+          type="submit"
+        >
+          {#if loading}
+            <span class="loading loading-spinner"></span>
+          {/if}
+          Submit Feedback
+        </button>
       </form>
     </div>
   </div>
