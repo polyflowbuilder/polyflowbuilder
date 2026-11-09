@@ -18,11 +18,13 @@
   name: 'light';
   default: true;
 
-  /* overrides, everything else left out is inherited */
-  primary: '#d1d5db'; /* base-300 */
-  accent: '#2aa79b';
-  accent-focus: '#009485';
-  accent-content: '#ffffff';
+  /* custom colors */
+  --color-accent: var(--color-polyGreen);
+  --color-accent-content: #ffffff;
+
+  /* configure effects */
+  --depth: 0; /* remove shadows on buttons */
+  --noise: 0;
 }
 
 /* common style for hyperlinks on pages */
