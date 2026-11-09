@@ -43,14 +43,14 @@
 </script>
 
 <header class="navbar px-0 shadow-md bg-gray-100 text-neutral-content z-10">
-  <div class="flex-none px-2 mx-2">
-    <div class="dropdown">
+  <div class="flex px-2 mx-2 items-center">
+    <div class="dropdown lg:hidden">
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
       <label
         tabindex="0"
-        class="btn btn-md bg-base-200 hover:bg-gray-300 border-none text-gray-600 mr-2 lg:hidden"
+        class="btn btn-lg bg-gray-100 hover:bg-gray-300 border-none text-gray-600 mr-2"
       >
-        <Fa icon={faBars} scale={1.5} />
+        <Fa icon={faBars} scale={1.25} />
       </label>
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
       <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow bg-base-100 w-52">
@@ -75,10 +75,8 @@
   </div>
   <div class="flex-1">
     <div class="items-stretch hidden lg:flex px-2 mx-2">
-      <a href={resolve('/about')} class="text-gray-600 btn btn-ghost btn-md rounded-btn mr-2">
-        About
-      </a>
-      <a href={resolve('/feedback')} class="text-gray-600 btn btn-ghost btn-md rounded-btn mr-2">
+      <a href={resolve('/about')} class="text-gray-600 btn btn-ghost btn-lg mr-2"> About </a>
+      <a href={resolve('/feedback')} class="text-gray-600 btn btn-ghost btn-lg mr-2">
         Submit Feedback
       </a>
     </div>
@@ -89,7 +87,7 @@
         href={PUBLIC_PFB_DISCORD_LINK}
         rel="external"
         target="_blank"
-        class="btn btn-md btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
+        class="btn btn-lg btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
       >
         <Fa icon={faDiscord} scale={1.8} />
       </a>
@@ -97,7 +95,7 @@
         href={PUBLIC_PFB_GITHUB_LINK}
         rel="external"
         target="_blank"
-        class="mr-2 btn btn-md btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
+        class="mr-2 btn btn-lg btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
       >
         <Fa icon={faGithub} scale={1.8} />
       </a>
@@ -151,8 +149,8 @@
         </ul>
       </div>
     {:else}
-      <a href={resolve('/login')} class="btn btn-outline btn-md rounded-btn mr-3"> Sign In </a>
-      <a href={resolve('/register')} class="btn btn-outline btn-accent btn-md rounded-btn mr-4">
+      <a href={resolve('/login')} class="btn btn-outline btn-neutral btn-lg mr-3"> Sign In </a>
+      <a href={resolve('/register')} class="btn btn-outline btn-accent btn-lg mr-4">
         Create Account
       </a>
     {/if}
