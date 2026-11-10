@@ -137,9 +137,7 @@
 }
 
 .a-disabled {
-  pointer-events: none;
-  user-select: none;
-  color: oklch(var(--bc) / 0.3);
+  @apply pointer-events-none select-none text-base-content/30;
 }
 
 /* non-active tab text should not be the same color as the active tab */
