@@ -57,7 +57,7 @@
     >
     <FlowInfoPanelActionsDropdown actionsButtonDisabled={$selectedFlowIndex === -1} />
     <button
-      class="flex-1 mx-1 btn btn-almostmd border-none text-white bg-red-500 hover:bg-red-600"
+      class="flex-1 mx-1 btn btn-almostmd border-none not-disabled:text-white not-disabled:bg-red-500 not-disabled:hover:bg-red-600"
       disabled={$selectedFlowIndex === -1}
       on:click={() => {
         if (
