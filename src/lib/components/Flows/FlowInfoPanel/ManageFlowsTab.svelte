@@ -61,7 +61,7 @@
 
     {#if items.length === 0}
       <div class="text-center">
-        <small class="text-gray-500">You do not have any flows. Start by creating one!</small>
+        <p class="text-gray-500">You do not have any flows. Start by creating one!</p>
       </div>
     {:else}
       <MutableForEachContainer
