@@ -140,7 +140,15 @@
   @apply pointer-events-none select-none text-base-content/30;
 }
 
+/* adjust tabs */
 /* non-active tab text should not be the same color as the active tab */
 .tab:not(.tab-active):not(:hover) {
-  color: oklch(var(--bc) / 0.5);
+  @apply text-base-content/50;
+}
+/* configure bordered tabs */
+.borderedTab {
+  @apply border-b-2 border-primary;
+}
+.borderedTab:not(.tab-active) {
+  @apply border-primary/20;
 }
