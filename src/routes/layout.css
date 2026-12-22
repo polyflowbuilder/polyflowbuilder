@@ -110,8 +110,7 @@
 .menu li > *:not(ul):not(details):active,
 .menu li > *:not(ul):not(details).active,
 .menu li > details > summary:active {
-  background-color: oklch(var(--bc) / 0.25);
-  color: white;
+  @apply bg-base-content/25 text-white;
 }
 
 /* preserve input-group styles with new daisyui join */
@@ -121,7 +120,8 @@
 .group-input > span {
   display: flex;
   align-items: center;
-  background-color: oklch(var(--b3));
+  background-color: var(--color-base-300);
+  border: none; /* daisyUI 5 join-item adds a 1px currentColor border */
   padding-left: 1rem; /* 16 px */
   padding-right: 1rem; /* 16 px */
   user-select: none;
