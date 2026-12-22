@@ -37,9 +37,9 @@
     class="font-medium text-3xl text-polyGreen relative"
     style={`min-width: ${titleMinWidth.toString()}px;`}
   >
-    <div class="absolute left-2 bottom-[0.125rem] font-bold">
+    <div class="absolute left-2 bottom-0.5 font-bold">
       <button
-        class="btn btn-sm btn-square btn-ghost"
+        class="btn btn-sm btn-square btn-ghost grayButton"
         aria-label="show/hide flow info panel"
         use:tooltip={viewingFlowInfoPanelTooltipConfig}
         on:click={() => ($viewingFlowInfoPanel = !$viewingFlowInfoPanel)}
@@ -47,7 +47,7 @@
         <Fa icon={$viewingFlowInfoPanel ? faEye : faEyeSlash} />
       </button>
       <button
-        class="btn btn-sm btn-square btn-ghost"
+        class="btn btn-sm btn-square btn-ghost grayButton"
         aria-label="flow editor left scroll"
         disabled={!enableLeftScrollArrow}
         use:tooltip={flowEditorLeftScrollTooltipConfig}
@@ -56,7 +56,7 @@
         <Fa icon={faArrowLeft} />
       </button>
       <button
-        class="btn btn-sm btn-square btn-ghost"
+        class="btn btn-sm btn-square btn-ghost grayButton"
         aria-label="flow editor right scroll"
         disabled={!enableRightScrollArrow}
         use:tooltip={flowEditorRightScrollTooltipConfig}
@@ -79,13 +79,6 @@
 
 <style>
   @reference '$src/routes/layout.css';
-
-  .btn:not(:hover) {
-    background-color: oklch(var(--n) / 0.2);
-  }
-  .btn:hover {
-    background-color: oklch(var(--n) / 0.4);
-  }
 
   .pseudoHidden {
     @apply text-white select-none;

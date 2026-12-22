@@ -72,6 +72,9 @@
 .greenButton {
   @apply bg-green-200 hover:bg-green-300 text-green-500 border-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
 }
+.grayButton {
+  @apply bg-neutral/20 hover:bg-neutral/40 text-inherit border-none shadow-none focus-visible:outline-current disabled:text-base-content/20 aria-disabled:text-base-content/20;
+}
 
 .menu {
   @apply rounded-md;
