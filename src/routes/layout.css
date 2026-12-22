@@ -18,9 +18,18 @@
   name: 'light';
   default: true;
 
-  /* custom colors */
+  /* custom theme colors */
   --color-accent: var(--color-polyGreen);
   --color-accent-content: #ffffff;
+  --color-primary: #d1d5db;
+  --color-primary-content: #e0d2fe;
+  --color-secondary: #f000b8;
+  --color-secondary-content: #ffd1f4;
+  --color-neutral: #2b3440;
+  --color-neutral-content: #d7dde4;
+  --color-base-200: #f2f2f2;
+  --color-base-300: #e5e6e6;
+  --color-base-content: #1f2937;
 
   /* configure effects */
   --depth: 0; /* remove shadows on buttons */
