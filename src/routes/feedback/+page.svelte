@@ -43,23 +43,19 @@
           };
         }}
       >
-        <!-- Subject Field -->
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend font-semibold text-lg">Subject</legend>
+        <div class="flex flex-col">
+          <label for="subject" class="font-semibold label text-lg">Subject</label>
           <select class="select w-full" id="subject" name="subject">
             <option>General Comment</option>
             <option>Issue</option>
             <option>Feature Request</option>
             <option>Other</option>
           </select>
-          <span class="fieldset-label text-gray-500">
+          <small class="text-gray-500 label text-xs">
             Let us know what type of feedback you are submitting!
-          </span>
-        </fieldset>
+          </small>
 
-        <!-- Email Field -->
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend font-semibold text-lg">Email</legend>
+          <label for="email" class="font-semibold label text-lg">Email</label>
           <input
             type="email"
             class="input w-full"
@@ -67,28 +63,24 @@
             name="email"
             placeholder="Email address"
           />
-          <span class="fieldset-label text-gray-500">
+          <small class="text-gray-500 label text-xs">
             Let us know how to get in touch with you for a follow-up if necessary!
-          </span>
+          </small>
           {#if form?.feedbackValidationErrors?.email}
-            <span id="emailError" class="fieldset-label text-red-600 font-medium">
-              {form.feedbackValidationErrors.email[0]}
-            </span>
+            <small id="emailError" class="label text-red-600 text-xs"
+              >{form.feedbackValidationErrors.email[0]}</small
+            >
           {/if}
-        </fieldset>
 
-        <!-- Feedback Field -->
-        <fieldset class="fieldset">
-          <legend class="fieldset-legend font-semibold text-lg w-full">
+          <label for="feedback" class="font-semibold label text-lg">
             <span>Feedback</span>
             <span
               class="text-sm font-normal"
               class:text-red-600={!feedbackText.length}
               class:text-green-700={feedbackText.length}
-            >
-              ({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
+              >({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
             </span>
-          </legend>
+          </label>
           <textarea
             class="textarea h-56 w-full resize-none"
             id="feedback"
@@ -98,22 +90,22 @@
             required
             bind:value={feedbackText}></textarea>
           {#if form?.feedbackValidationErrors?.feedback}
-            <span id="feedbackError" class="fieldset-label text-red-600 font-medium">
-              {form.feedbackValidationErrors.feedback[0]}
-            </span>
+            <small id="feedbackError" class="label text-red-600 text-xs"
+              >{form.feedbackValidationErrors.feedback[0]}</small
+            >
           {/if}
-        </fieldset>
 
-        <button
-          class="btn btn-accent btn-block mt-4"
-          disabled={loading || !feedbackText.length}
-          type="submit"
-        >
-          {#if loading}
-            <span class="loading loading-spinner"></span>
-          {/if}
-          Submit Feedback
-        </button>
+          <button
+            class="btn btn-accent btn-block mt-6"
+            disabled={loading || !feedbackText.length}
+            type="submit"
+          >
+            {#if loading}
+              <span class="loading loading-spinner"></span>
+            {/if}
+            Submit Feedback
+          </button>
+        </div>
       </form>
     </div>
   </div>
