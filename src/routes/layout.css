@@ -85,10 +85,10 @@
 
 /* keep badge styles consistent */
 .infoBadge {
-  @apply badge bg-blue-200 text-blue-600 border-none rounded-md pt-[2px];
+  @apply badge bg-blue-200 text-blue-600 border-none rounded-md;
 }
 .warningBadge {
-  @apply badge bg-amber-200 text-amber-600 border-none rounded-md pt-[2px];
+  @apply badge bg-amber-200 text-amber-600 border-none rounded-md;
 }
 
 /* see https://css-tricks.com/the-focus-visible-trick/ for focus-visible classes below */
