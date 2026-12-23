@@ -224,3 +224,12 @@
 .borderedTab:not(.tab-active) {
   @apply border-primary/20;
 }
+
+/* tw-elements' carousel JS (loaded dynamically by HomeCarousel.svelte) adds and
+   removes these utility classes at runtime, so they never appear in our markup
+   and Tailwind's source detection can't see them. Without them the carousel is
+   invisible: the JS marks the active slide `hidden` and relies on `!block` to
+   re-show it (see DefaultClasses in tw-elements/src/js/free/components/carousel.js).
+   Keep this list in sync with that file's DefaultClasses + the `!opacity-100`
+   indicator toggle. Safe to leave in even if the carousel is replaced. */
+@source inline("!block !opacity-100 translate-x-full -translate-x-full touch-pan-y");
