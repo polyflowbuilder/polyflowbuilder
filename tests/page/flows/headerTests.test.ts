@@ -70,7 +70,10 @@ test.describe('flows page header tests', () => {
         throw new Error('accepting dialog failed');
       });
     });
-    await page.locator('.avatar').click();
+    // no re-click of the avatar: the Delete Account click leaves focus inside
+    // the still-open dropdown (same as what a user sees), and daisyUI 5
+    // disables pointer events on the toggle of a focused dropdown, which would
+    // hang Playwright's actionability check
     await page.getByText('Delete Account').click();
 
     await expect(page).toHaveURL('/');

@@ -100,7 +100,9 @@
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
         <!-- svelte-ignore a11y-label-has-associated-control -->
         <label tabindex="0" class="avatar">
-          <div class="avatar-style">
+          <div
+            class="w-8 xxs:w-10 mr-4 mt-1 xxs:ml-2 rounded-full ring-3 ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
+          >
             <img
               src={`https://ui-avatars.com/api/?name=${$page.data.session.username}`}
               alt="user"
@@ -144,19 +146,3 @@
     {/if}
   </div>
 </header>
-
-<style>
-  @reference '$src/routes/layout.css';
-
-  .avatar-style {
-    @apply w-8 xxs:w-10 mr-4 mt-1 xxs:ml-2 rounded-full ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer;
-
-    /* copy-pasted style for 'ring-4' except we want 3px instead of 4px for ring thickness */
-    /* so this is like a "ring-3" */
-    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(3px + var(--tw-ring-offset-width))
-      var(--tw-ring-color, currentcolor);
-    box-shadow:
-      var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow),
-      var(--tw-ring-shadow), var(--tw-shadow);
-  }
-</style>

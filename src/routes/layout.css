@@ -219,10 +219,10 @@
 }
 /* configure bordered tabs */
 .borderedTab {
-  @apply border-b-2 border-primary;
+  @apply border-b-2 border-base-content;
 }
 .borderedTab:not(.tab-active) {
-  @apply border-primary/20;
+  @apply border-base-content/20;
 }
 
 /* tw-elements' carousel JS (loaded dynamically by HomeCarousel.svelte) adds and
@@ -231,5 +231,7 @@
    invisible: the JS marks the active slide `hidden` and relies on `!block` to
    re-show it (see DefaultClasses in tw-elements/src/js/free/components/carousel.js).
    Keep this list in sync with that file's DefaultClasses + the `!opacity-100`
-   indicator toggle. Safe to leave in even if the carousel is replaced. */
-@source inline("!block !opacity-100 translate-x-full -translate-x-full touch-pan-y");
+   indicator toggle.*/
+@source inline(
+  "!block !opacity-100 translate-x-full -translate-x-full touch-pan-y data-[twe-carousel-fade]:opacity-100 data-[twe-carousel-fade]:z-[1] data-[twe-carousel-fade]:z-0 data-[twe-carousel-fade]:opacity-0 data-[twe-carousel-fade]:duration-[600ms] data-[twe-carousel-fade]:delay-600"
+);

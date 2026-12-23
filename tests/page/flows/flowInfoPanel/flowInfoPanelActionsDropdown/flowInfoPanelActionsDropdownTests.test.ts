@@ -197,11 +197,12 @@ test.describe('FlowInfoPanelActionsDropdown tests', () => {
     await getTermContainerCourseLocator(page, [1, 0]).click();
 
     // verify 2 courses are selected
-    await page
-      .getByRole('button', {
-        name: 'Actions'
-      })
-      .click();
+    // NOTE: no re-click of Actions here. Clicking the courses does not move
+    // focus out of the open dropdown (the dnd zone suppresses the default
+    // focus transfer), so the menu is still open — same as what a user sees.
+    // daisyUI 5 sets pointer-events: none on the toggle of a focused
+    // dropdown, so Playwright's actionability check would hang on a re-click
+    // (a real user's click passes through the toggle and just closes it).
     await expect(
       page.getByText('2 courses selected', {
         exact: true
@@ -217,12 +218,7 @@ test.describe('FlowInfoPanelActionsDropdown tests', () => {
     await getTermContainerCourseLocator(page, [0, 0]).click();
     await getTermContainerCourseLocator(page, [1, 0]).click();
 
-    // verify 0 courses are selected
-    await page
-      .getByRole('button', {
-        name: 'Actions'
-      })
-      .click();
+    // verify 0 courses are selected (menu still open — see note above)
     await expect(
       page.getByText('0 courses selected', {
         exact: true
@@ -331,12 +327,10 @@ test.describe('FlowInfoPanelActionsDropdown tests', () => {
       })
     ).toBeVisible();
 
-    // hide again
-    await page
-      .getByRole('button', {
-        name: 'Actions'
-      })
-      .click();
+    // hide again — no re-click of Actions: clicking the menu item leaves focus
+    // inside the dropdown, so the menu is still open (same as what a user
+    // sees), and daisyUI 5 disables pointer events on the toggle of a focused
+    // dropdown, which would hang Playwright's actionability check
     await page
       .getByText('View Credit Bin View Credit Bin', {
         exact: true
