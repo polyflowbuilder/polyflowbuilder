@@ -52,7 +52,7 @@
     <span class="text-base select-none w-[90%] wrap-break-word">
       {item.name}
     </span>
-    <span class="absolute right-2 top-[15px]">
+    <span class="absolute right-2 top-3.75">
       <!-- TODO: investigate accessibility of tooltip (see associated tests as well) -->
       <div use:tooltip={item.tooltipParams} class="text-blue-500">
         <div class="text-lg">
