@@ -78,7 +78,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.username}
-            <small id="usernameError" class="label text-red-600 text-xs"
+            <small id="usernameError" class="formRow text-red-600 text-xs"
               >{form.data.registerValidationErrors.username[0]}</small
             >
           {/if}
@@ -97,7 +97,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.email}
-            <small id="emailError" class="label text-red-600 text-xs"
+            <small id="emailError" class="formRow text-red-600 text-xs"
               >{form.data.registerValidationErrors.email[0]}</small
             >
           {/if}
@@ -116,7 +116,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.password}
-            <small id="passwordError" class="label text-red-600 text-xs"
+            <small id="passwordError" class="formRow text-red-600 text-xs"
               >{form.data.registerValidationErrors.password[0]}</small
             >
           {/if}
@@ -135,7 +135,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="label text-red-600 text-xs"
+            <small id="passwordConfirmError" class="formRow text-red-600 text-xs"
               >{form.data.registerValidationErrors.passwordConfirm[0]}</small
             >
           {/if}

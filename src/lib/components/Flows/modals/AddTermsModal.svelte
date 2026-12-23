@@ -34,7 +34,7 @@
 
     <div class="divider"></div>
 
-    <label class="label" for="addTerms">
+    <label class="formRow" for="addTerms">
       <span class="text-base"
         >Select the terms you wish to add to your flowchart (multiple terms can be selected):</span
       >

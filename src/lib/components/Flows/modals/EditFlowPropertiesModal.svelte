@@ -108,7 +108,7 @@
       on:optionsValidUpdate={optionsValidUpdateEventHandler}
     />
 
-    <div class="label">
+    <div class="formRow">
       <span class="text-base">Flow Notes:</span>
       <span
         class="text-sm"

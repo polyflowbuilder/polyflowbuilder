@@ -157,7 +157,7 @@
 
       <h3 class="select-none">Flow Generation Options:</h3>
 
-      <div class="label">
+      <div class="formRow">
         <span class="text-sm">Remove GE Courses in Template</span>
         <Toggle name="Remove GE Courses" bind:checked={removeGECourses} />
       </div>

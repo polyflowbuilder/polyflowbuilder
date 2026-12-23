@@ -78,7 +78,7 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.password}
-            <small id="passwordError" class="label text-red-600 text-xs"
+            <small id="passwordError" class="formRow text-red-600 text-xs"
               >{form.data.resetPasswordValidationErrors.password[0]}</small
             >
           {/if}
@@ -97,7 +97,7 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="label text-red-600 text-xs"
+            <small id="passwordConfirmError" class="formRow text-red-600 text-xs"
               >{form.data.resetPasswordValidationErrors.passwordConfirm[0]}</small
             >
           {/if}

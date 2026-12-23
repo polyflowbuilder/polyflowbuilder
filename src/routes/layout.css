@@ -52,25 +52,16 @@
   @apply focus:outline-2 focus:border-base-content/20 focus:outline-base-content/20;
 }
 
-/* daisyUI 5 repurposed `.label` as an inline caption/addon; daisyUI 4 used it
-   as a form row, and every `.label` in this app wants the v4 form-row behavior
-   (per the daisyUI 5 migration guide's own example, row layout is restored
-   with utilities — centralized here instead of repeated per usage).
-   Layered in `utilities` (where daisyUI 5 keeps its component styles) so
-   per-usage color/spacing utilities can still override these defaults:
-   - the color re-statement uses :where() (zero specificity) so utilities like
-     text-red-600 on error messages win over it
-   - gap-0/whitespace-normal cancel v5 additions v4 never had */
-@layer utilities {
-  .label {
-    @apply flex w-full select-none justify-between gap-0 whitespace-normal px-1 py-2;
-  }
-  :where(.label) {
+/* form row: caption left, control right (was daisyUI 4's `.label`; daisyUI 5
+   repurposed that name for an inline caption, so we own the class ourselves).
+   In the components layer so per-usage utilities (pb-0, mt-2, text-red-600,
+   …) always win over it — the utilities layer beats components unconditionally.
+   The explicit color matches the old shim's :where(.label) re-statement:
+   base-content unless a text-* utility overrides it. */
+@layer components {
+  .formRow {
+    @apply flex w-full items-center justify-between gap-0 select-none px-1 py-2;
     color: var(--color-base-content);
-  }
-  /* per-usage padding overrides in markup keep working (e.g. "Programs:") */
-  .label.pb-0 {
-    @apply pb-0;
   }
 }
 

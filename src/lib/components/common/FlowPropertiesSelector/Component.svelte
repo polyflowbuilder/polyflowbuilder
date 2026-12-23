@@ -72,7 +72,7 @@
 
 <div>
   <div class="mb-2">
-    <div class="label">
+    <div class="formRow">
       <span class="text-base">Flow Name:</span>
       <span
         class="text-sm"
@@ -97,7 +97,7 @@
   </div>
 
   <div class="mb-2">
-    <div class="label">
+    <div class="formRow">
       <span>Starting Year:</span>
     </div>
     <label>
@@ -121,7 +121,7 @@
   <!-- TODO: remove need for this prop -->
   {#if exposeProgramSelector}
     <div class="mb-2">
-      <p class="label pb-0">
+      <p class="formRow pb-0">
         Programs:
         {#if fetchingData}
           <span class="ml-2 loading loading-spinner w-5"></span>

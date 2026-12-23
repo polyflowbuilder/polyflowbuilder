@@ -41,7 +41,7 @@
 
     <div class="divider"></div>
 
-    <label class="label" for="deleteTerms">
+    <label class="formRow" for="deleteTerms">
       <span class="text-base"
         >Select the terms you wish to remove to your flowchart (multiple terms can be selected):</span
       >

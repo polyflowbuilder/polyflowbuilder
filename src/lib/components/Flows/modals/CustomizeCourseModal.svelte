@@ -163,7 +163,7 @@
 
     <div class="flex flex-col">
       <!-- courses type -->
-      <div class="label">
+      <div class="formRow">
         <span>{selectedCoursesData.length === 1 ? 'Course' : 'Courses'} Type:</span>
         {#if selectedCoursesData.every((course) => course.id !== null)}
           <div class="badge rounded-xs border-none bg-emerald-500 text-white">Standard</div>
@@ -175,7 +175,7 @@
       </div>
 
       <!-- course name -->
-      <label class="label mt-2" for="courseName">
+      <label class="formRow mt-2" for="courseName">
         <span class="text-base">Course Name:</span>
         <span
           class="text-sm"
@@ -199,7 +199,7 @@
       </label>
 
       <!-- course display name -->
-      <label class="label mt-2" for="courseDisplayName">
+      <label class="formRow mt-2" for="courseDisplayName">
         <span class="text-base">Course Display Name:</span>
         <span
           class="text-sm"
@@ -221,7 +221,7 @@
       </label>
 
       <!-- course description -->
-      <label class="label mt-2" for="courseDescription">
+      <label class="formRow mt-2" for="courseDescription">
         <span class="text-base">Course Description:</span>
         <span
           class="text-sm"
@@ -242,7 +242,7 @@
     </div>
 
     <!-- course units -->
-    <label class="label mt-2" for="courseUnits">
+    <label class="formRow mt-2" for="courseUnits">
       <span class="text-base">Course Units:</span>
     </label>
     <label>
@@ -256,7 +256,7 @@
       />
     </label>
     {#if !newCourseUnitsValid}
-      <small class="label text-red-600 text-xs">
+      <small class="formRow text-red-600 text-xs">
         Invalid units. Valid units are either a single number [0,99] (e.g. "3"), or a range of two
         distinct numbers in ascending order [0,99] (e.g. "3-5").
       </small>

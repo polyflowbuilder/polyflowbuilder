@@ -79,7 +79,7 @@
             />
           </label>
           {#if form?.data?.forgotPasswordValidationErrors.email}
-            <small id="emailError" class="label text-red-600 text-xs"
+            <small id="emailError" class="formRow text-red-600 text-xs"
               >{form.data.forgotPasswordValidationErrors.email[0]}</small
             >
           {/if}

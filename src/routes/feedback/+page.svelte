@@ -44,18 +44,18 @@
         }}
       >
         <div class="flex flex-col">
-          <label for="subject" class="font-semibold label text-lg">Subject</label>
+          <label for="subject" class="font-semibold formRow text-lg">Subject</label>
           <select class="select w-full" id="subject" name="subject">
             <option>General Comment</option>
             <option>Issue</option>
             <option>Feature Request</option>
             <option>Other</option>
           </select>
-          <small class="text-gray-500 label text-xs">
+          <small class="text-gray-500 formRow text-xs">
             Let us know what type of feedback you are submitting!
           </small>
 
-          <label for="email" class="font-semibold label text-lg">Email</label>
+          <label for="email" class="font-semibold formRow text-lg">Email</label>
           <input
             type="email"
             class="input w-full"
@@ -63,16 +63,16 @@
             name="email"
             placeholder="Email address"
           />
-          <small class="text-gray-500 label text-xs">
+          <small class="text-gray-500 formRow text-xs">
             Let us know how to get in touch with you for a follow-up if necessary!
           </small>
           {#if form?.feedbackValidationErrors?.email}
-            <small id="emailError" class="label text-red-600 text-xs"
+            <small id="emailError" class="formRow text-red-600 text-xs"
               >{form.feedbackValidationErrors.email[0]}</small
             >
           {/if}
 
-          <label for="feedback" class="font-semibold label text-lg">
+          <label for="feedback" class="font-semibold formRow text-lg">
             <span>Feedback</span>
             <span
               class="text-sm font-normal"
@@ -90,7 +90,7 @@
             required
             bind:value={feedbackText}></textarea>
           {#if form?.feedbackValidationErrors?.feedback}
-            <small id="feedbackError" class="label text-red-600 text-xs"
+            <small id="feedbackError" class="formRow text-red-600 text-xs"
               >{form.feedbackValidationErrors.feedback[0]}</small
             >
           {/if}
