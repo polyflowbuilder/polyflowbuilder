@@ -108,13 +108,10 @@
           </div>
         </label>
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-        <ul
-          tabindex="0"
-          class="mt-1 p-2 shadow-sm menu menu-compact dropdown-content bg-base-100 w-56"
-        >
+        <ul tabindex="0" class="mt-1 p-2 shadow-sm menu dropdown-content bg-base-100 w-56">
           <li class="text-gray-800 pointer-events-none">
             <div class="w-52">
-              <p class="overflow-hidden text-ellipsis m-auto font-semibold text-md">
+              <p class="overflow-hidden text-ellipsis m-auto font-semibold">
                 {$page.data.session.username}
               </p>
             </div>

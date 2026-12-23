@@ -13,7 +13,11 @@
 }
 
 /* configure daisyui */
-@plugin 'daisyui';
+/* disable built-in themes so we don't have conflicts */
+@plugin 'daisyui' {
+  themes: false;
+}
+/* define our own light theme, inherited from default one */
 @plugin 'daisyui/theme' {
   name: 'light';
   default: true;
