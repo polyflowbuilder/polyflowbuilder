@@ -90,13 +90,20 @@
 /* see https://css-tricks.com/the-focus-visible-trick/ for focus-visible classes below */
 /* keep button styles consistent */
 .redButton {
-  @apply bg-red-200 hover:bg-red-300 text-red-600 border-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply bg-red-200 hover:bg-red-300 text-red-600 border-none;
+  @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
 }
 .greenButton {
-  @apply bg-green-200 hover:bg-green-300 text-green-500 border-none focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply bg-green-200 hover:bg-green-300 text-green-500 border-none;
+  @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply disabled:bg-base-content/10 disabled:text-base-content/20;
+  @apply aria-disabled:bg-base-content/10 aria-disabled:text-base-content/20;
 }
 .grayButton {
-  @apply bg-neutral/20 hover:bg-neutral/40 text-inherit border-none shadow-none focus-visible:outline-current disabled:text-base-content/20 aria-disabled:text-base-content/20;
+  @apply bg-neutral/20 hover:bg-neutral/40 text-inherit border-none shadow-none;
+  @apply focus-visible:outline-current;
+  @apply disabled:text-base-content/20;
+  @apply aria-disabled:text-base-content/20;
 }
 
 .menu {
