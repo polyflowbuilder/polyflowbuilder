@@ -63,12 +63,12 @@
           };
         }}
       >
-        <div class="form-control">
+        <div class="flex flex-col">
           <label class="join group-input">
             <span class="join-item"><Fa icon={faUser} /></span>
             <label class="sr-only" for="username">Username</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="text"
               id="username"
               name="username"
@@ -78,7 +78,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.username}
-            <small id="usernameError" class="text-red-600 label label-text-alt"
+            <small id="usernameError" class="label text-red-600 text-xs"
               >{form.data.registerValidationErrors.username[0]}</small
             >
           {/if}
@@ -87,7 +87,7 @@
             <span class="join-item"><Fa icon={faEnvelope} /></span>
             <label class="sr-only" for="email">Email</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="email"
               id="email"
               name="email"
@@ -97,7 +97,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.email}
-            <small id="emailError" class="text-red-600 label label-text-alt"
+            <small id="emailError" class="label text-red-600 text-xs"
               >{form.data.registerValidationErrors.email[0]}</small
             >
           {/if}
@@ -106,7 +106,7 @@
             <span class="join-item"><Fa icon={faLock} /></span>
             <label class="sr-only" for="password">Password</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="password"
               id="password"
               name="password"
@@ -116,7 +116,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.password}
-            <small id="passwordError" class="text-red-600 label label-text-alt"
+            <small id="passwordError" class="label text-red-600 text-xs"
               >{form.data.registerValidationErrors.password[0]}</small
             >
           {/if}
@@ -125,7 +125,7 @@
             <span class="join-item"><Fa icon={faLock} /></span>
             <label class="sr-only" for="passwordConfirm">Repeat Password</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="password"
               id="passwordConfirm"
               name="passwordConfirm"
@@ -135,7 +135,7 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="text-red-600 label label-text-alt"
+            <small id="passwordConfirmError" class="label text-red-600 text-xs"
               >{form.data.registerValidationErrors.passwordConfirm[0]}</small
             >
           {/if}

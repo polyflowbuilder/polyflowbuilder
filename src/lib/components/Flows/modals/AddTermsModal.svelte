@@ -35,12 +35,12 @@
     <div class="divider"></div>
 
     <label class="label" for="addTerms">
-      <span class="label-text text-base"
+      <span class="text-base"
         >Select the terms you wish to add to your flowchart (multiple terms can be selected):</span
       >
     </label>
     <select
-      class="w-full select select-bordered"
+      class="w-full select"
       multiple
       name="addTerms"
       aria-label="select flowchart terms to add"

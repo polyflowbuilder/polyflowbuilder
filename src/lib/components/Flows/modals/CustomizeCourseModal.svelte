@@ -161,7 +161,7 @@
 
     <div class="divider"></div>
 
-    <div class="form-control">
+    <div class="flex flex-col">
       <!-- courses type -->
       <div class="label">
         <span>{selectedCoursesData.length === 1 ? 'Course' : 'Courses'} Type:</span>
@@ -188,7 +188,7 @@
       <label>
         <span class="sr-only">Course Name</span>
         <input
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           name="courseName"
           type="text"
           placeholder="My Course Name"
@@ -212,7 +212,7 @@
       <label>
         <span class="sr-only">Course Display Name</span>
         <input
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           name="courseDisplayName"
           type="text"
           placeholder="My Course Display Name"
@@ -234,7 +234,7 @@
       <label>
         <span class="sr-only">Course Description</span>
         <textarea
-          class="textarea textarea-bordered textarea-sm w-full h-40 resize-none"
+          class="textarea textarea-sm w-full h-40 resize-none"
           name="courseDescription"
           placeholder="My Course Description"
           bind:value={newCourseDescription}></textarea>
@@ -248,7 +248,7 @@
     <label>
       <span class="sr-only">Course Units</span>
       <input
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         name="courseUnits"
         type="text"
         placeholder="My Course Units"
@@ -256,7 +256,7 @@
       />
     </label>
     {#if !newCourseUnitsValid}
-      <small class="text-red-600 label label-text-alt">
+      <small class="label text-red-600 text-xs">
         Invalid units. Valid units are either a single number [0,99] (e.g. "3"), or a range of two
         distinct numbers in ascending order [0,99] (e.g. "3-5").
       </small>

@@ -72,12 +72,12 @@
           };
         }}
       >
-        <div class="form-control">
+        <div class="flex flex-col">
           <label class="join group-input">
             <span class="join-item"><Fa icon={faUser} /></span>
             <label class="sr-only" for="email">Email</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="email"
               id="email"
               name="email"
@@ -87,7 +87,7 @@
             />
           </label>
           {#if form?.data.loginValidationErrors?.email}
-            <small id="emailError" class="text-red-600 label label-text-alt"
+            <small id="emailError" class="label text-red-600 text-xs"
               >{form.data.loginValidationErrors.email[0]}</small
             >
           {/if}
@@ -97,7 +97,7 @@
             <label class="sr-only" for="password">Password</label>
             <input
               bind:value={password}
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="password"
               id="password"
               name="password"
@@ -106,7 +106,7 @@
             />
           </label>
           {#if form?.data.loginValidationErrors?.password}
-            <small id="passwordError" class="text-red-600 label label-text-alt"
+            <small id="passwordError" class="label text-red-600 text-xs"
               >{form.data.loginValidationErrors.password[0]}</small
             >
           {/if}

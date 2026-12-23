@@ -64,12 +64,12 @@
           };
         }}
       >
-        <div class="form-control">
+        <div class="flex flex-col">
           <label class="join group-input">
             <span class="join-item"><Fa icon={faUser} /></span>
             <label class="sr-only" for="email">Email</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="email"
               id="email"
               name="email"
@@ -79,7 +79,7 @@
             />
           </label>
           {#if form?.data?.forgotPasswordValidationErrors.email}
-            <small id="emailError" class="text-red-600 label label-text-alt"
+            <small id="emailError" class="label text-red-600 text-xs"
               >{form.data.forgotPasswordValidationErrors.email[0]}</small
             >
           {/if}

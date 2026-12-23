@@ -189,9 +189,9 @@
 <div>
   <div class="mb-2">
     <label class="join group-input">
-      <span class="join-item min-w-[8rem] w-32">Catalog</span>
+      <span class="join-item min-w-32 w-32">Catalog</span>
       <select
-        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden overflow-ellipsis"
+        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden text-ellipsis"
         name="programCatalogYear"
         disabled={fetchingData}
         required
@@ -209,9 +209,9 @@
 
   <div class="mb-2">
     <label class="join group-input">
-      <span class="join-item min-w-[8rem] w-32">Major</span>
+      <span class="join-item min-w-32 w-32">Major</span>
       <select
-        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden overflow-ellipsis"
+        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden text-ellipsis"
         name="programName"
         disabled={fetchingData}
         required
@@ -233,9 +233,9 @@
 
   <div class="mb-2">
     <label class="join group-input">
-      <span class="join-item min-w-[8rem] w-32">Concentration</span>
+      <span class="join-item min-w-32 w-32">Concentration</span>
       <select
-        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden overflow-ellipsis"
+        class="select join-item font-medium select-sm select-bordered flex-1 overflow-hidden text-ellipsis"
         name="programAddlName"
         disabled={fetchingData}
         required

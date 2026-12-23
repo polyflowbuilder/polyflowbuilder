@@ -85,7 +85,7 @@
     <label>
       <span class="sr-only">Flow Name</span>
       <input
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         name="flowName"
         type="text"
         placeholder={flowNamePlaceholderText}
@@ -103,7 +103,7 @@
     <label>
       <span class="sr-only">Starting Year</span>
       <select
-        class="select select-bordered select-sm font-medium w-full"
+        class="select select-sm font-medium w-full"
         name="flowStartYear"
         required
         bind:value={flowStartYear}

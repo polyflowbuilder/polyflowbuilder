@@ -146,7 +146,7 @@
 
     <div class="divider"></div>
 
-    <div class="form-control">
+    <div class="flex flex-col">
       <FlowPropertiesSelector
         bind:flowName
         bind:flowStartYear
@@ -158,7 +158,7 @@
       <h3 class="select-none">Flow Generation Options:</h3>
 
       <div class="label">
-        <span class="label-text">Remove GE Courses in Template</span>
+        <span class="text-sm">Remove GE Courses in Template</span>
         <Toggle name="Remove GE Courses" bind:checked={removeGECourses} />
       </div>
     </div>
