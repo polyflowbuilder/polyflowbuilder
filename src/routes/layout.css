@@ -115,9 +115,35 @@
   @apply leading-none;
 }
 
-/* remove modal backdrop */
-.modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.05);
+/* keep modal animations snappy after daisyui 5 migration */
+.modal {
+  opacity: 0;
+  transition:
+    visibility 0.2s cubic-bezier(0, 0, 0.2, 1) allow-discrete,
+    opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+.modal[open] {
+  /* reduce modal backdrop */
+  background-color: rgba(0, 0, 0, 0.1);
+  opacity: 1;
+  /* visibility flips instantly on open — the base rule's delayed hide would
+     otherwise keep the dialog hidden for the first frames */
+  transition:
+    visibility 0s allow-discrete,
+    opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+/* speed up v5's box animation (300ms ease-out, 50ms delay) to match. Longhands
+   on purpose: they retune every property in v5's own transition list without
+   us having to restate it. */
+.modal-box {
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-delay: 0s;
+}
+
+/* improve performance for modal open/close as daisyui 5 added some bloat */
+:root:has(.modal[open]) {
+  --page-scroll-lock: initial;
 }
 
 /* have paragraphs in tooltip content respect newlines */
