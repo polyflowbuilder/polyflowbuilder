@@ -176,8 +176,10 @@
 </div>
 
 <style>
+  @reference '$src/routes/layout.css';
+
   .unitCounterSquare {
-    border: 1px solid oklch(var(--n) / 0.625);
+    @apply border border-neutral/62.5;
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 1px;
