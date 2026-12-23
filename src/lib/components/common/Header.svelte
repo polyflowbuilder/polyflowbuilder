@@ -53,7 +53,7 @@
         <Fa icon={faBars} scale={1.25} />
       </label>
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow bg-base-100 w-52">
+      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow-sm bg-base-100 w-52">
         <li class="text-gray-600">
           <a href={resolve('/about')} class="relative">About</a>
         </li>
@@ -115,7 +115,7 @@
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
         <ul
           tabindex="0"
-          class="mt-1 p-2 shadow menu menu-compact dropdown-content bg-base-100 w-56"
+          class="mt-1 p-2 shadow-sm menu menu-compact dropdown-content bg-base-100 w-56"
         >
           <li class="text-gray-800 pointer-events-none">
             <div class="w-52">

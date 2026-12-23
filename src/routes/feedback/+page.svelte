@@ -11,7 +11,7 @@
 </script>
 
 <main class="container mx-auto grid grid-cols-6 gap-4">
-  <div class="card shadow mt-8 col-start-2 col-span-4">
+  <div class="card shadow-sm mt-8 col-start-2 col-span-4">
     <div class="card-body">
       <h2 class="card-title font-medium justify-center text-4xl text-polyGreen">Submit Feedback</h2>
       <div class="divider mb-0"></div>
