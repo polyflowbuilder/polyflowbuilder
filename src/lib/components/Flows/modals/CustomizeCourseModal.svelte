@@ -166,11 +166,11 @@
       <div class="label">
         <span>{selectedCoursesData.length === 1 ? 'Course' : 'Courses'} Type:</span>
         {#if selectedCoursesData.every((course) => course.id !== null)}
-          <div class="badge rounded-sm border-none bg-emerald-500 text-white">Standard</div>
+          <div class="badge rounded-xs border-none bg-emerald-500 text-white">Standard</div>
         {:else if selectedCoursesData.every((course) => course.id === null)}
-          <div class="badge rounded-sm border-none bg-sky-500 text-white">Custom</div>
+          <div class="badge rounded-xs border-none bg-sky-500 text-white">Custom</div>
         {:else}
-          <div class="badge rounded-sm border-none bg-amber-500 text-white">Varied</div>
+          <div class="badge rounded-xs border-none bg-amber-500 text-white">Varied</div>
         {/if}
       </div>
 
