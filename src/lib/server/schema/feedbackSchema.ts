@@ -1,5 +1,5 @@
 import { FEEDBACK_MESSAGE_MAX_LENGTH } from '$lib/common/config/feedbackConfig';
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // validation schema for feedback
 export const feedbackValidationSchema = z.object({

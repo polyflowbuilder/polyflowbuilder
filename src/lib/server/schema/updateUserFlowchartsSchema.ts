@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { UserDataUpdateChunkSchema } from '$lib/common/schema/mutateUserDataSchema';
 
 // validation schema for updateUserFlowcharts payload

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { startYearSchema } from '$lib/server/schema/common';
 import { FLOW_NAME_MAX_LENGTH } from '$lib/common/config/flowDataConfig';
 

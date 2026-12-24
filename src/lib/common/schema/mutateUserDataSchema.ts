@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { courseSchema } from '$lib/common/schema/flowchartSchema';
 import { flowchartTermDataSchema } from '$lib/common/schema/flowchartSchema';
 import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';

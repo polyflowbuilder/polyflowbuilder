@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // validation schema for reset password
 export const resetPasswordSchema = z

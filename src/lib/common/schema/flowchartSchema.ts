@@ -1,5 +1,5 @@
 // schema for user-level flowchart types
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import {
   FLOW_NAME_MAX_LENGTH,
   FLOW_PROGRAMS_MAX_COUNT,

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 
 // validation schema for user registration data
 // TODO: add min/max constraints?

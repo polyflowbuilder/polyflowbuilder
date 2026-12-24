@@ -2,7 +2,7 @@ import { initLogger } from '$lib/common/config/loggerConfig';
 import { validateToken } from '$lib/server/db/token';
 import { fail, redirect } from '@sveltejs/kit';
 import { redirectIfAuthenticated } from '$lib/server/util/authUtil';
-import type { z } from 'zod';
+import type { z } from 'zod/v3';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type {

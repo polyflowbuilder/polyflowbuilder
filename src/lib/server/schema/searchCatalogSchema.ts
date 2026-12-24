@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from 'zod/v3';
 import { catalogSchema } from '$lib/server/schema/common';
 
 export const searchCatalogSchema = z.object({
