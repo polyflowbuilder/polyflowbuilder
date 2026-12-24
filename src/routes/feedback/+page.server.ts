@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { fail } from '@sveltejs/kit';
 import { sendEmail } from '$lib/server/util/emailUtil';
 import { initLogger } from '$lib/common/config/loggerConfig';
@@ -39,7 +40,7 @@ export const actions: Actions = {
         logger.info('received feedback has been recorded and email has been sent!');
       } else {
         // never expect this to happen but here just in case
-        const { fieldErrors: feedbackValidationErrors } = parseResults.error.flatten();
+        const { fieldErrors: feedbackValidationErrors } = z.flattenError(parseResults.error);
         return fail(400, {
           success: false,
           feedbackValidationErrors
