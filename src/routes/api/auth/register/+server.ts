@@ -1,5 +1,5 @@
-import { json } from '@sveltejs/kit';
 import { z } from 'zod';
+import { json } from '@sveltejs/kit';
 import { createUser } from '$lib/server/db/user';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { registerValidationSchema } from '$lib/server/schema/registerSchema';
