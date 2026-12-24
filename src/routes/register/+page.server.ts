@@ -1,7 +1,7 @@
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { fail, redirect } from '@sveltejs/kit';
 import { redirectIfAuthenticated } from '$lib/server/util/authUtil';
-import type { z } from 'zod/v3';
+import type { z } from 'zod';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type {
@@ -32,8 +32,8 @@ export const actions: Actions = {
         case 400: {
           const resBody = (await res.json()) as {
             message: string;
-            validationErrors?: z.inferFlattenedErrors<
-              typeof registerValidationSchema
+            validationErrors?: z.core.$ZodFlattenedError<
+              z.output<typeof registerValidationSchema>
             >['fieldErrors'];
           };
           if (resBody.message === 'An account with this email already exists.') {
