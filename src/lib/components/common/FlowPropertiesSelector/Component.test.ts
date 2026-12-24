@@ -65,7 +65,8 @@ async function setProgram(
   user: UserEvent,
   idx: number,
   alreadySelectedProgramIds: string[],
-  selectProgramWithMultipleConcs = false
+  selectProgramWithMultipleConcs = false,
+  selectProgramWithMultipleCatalogs = false
 ) {
   // choose program
 
@@ -78,7 +79,13 @@ async function setProgram(
       (!selectProgramWithMultipleConcs ||
         apiDataProgramDataArr.filter(
           (prog2) => prog2.catalog === prog.catalog && prog2.majorName === prog.majorName
-        ).length > 1)
+        ).length > 1) &&
+      (!selectProgramWithMultipleCatalogs ||
+        new Set(
+          apiDataProgramDataArr
+            .filter((prog2) => prog2.majorName === prog.majorName)
+            .map((prog2) => prog2.catalog)
+        ).size > 1)
   );
   const program = programList[Math.floor(Math.random() * programList.length)];
 
@@ -1045,8 +1052,10 @@ describe('FlowPropertiesSelector/Component invalid updates tests', () => {
 
     // populate programs
 
-    // populate first program
-    const program1 = await setProgram(user, 0, expectedProgramIds);
+    // populate first program — MUST be a program whose major exists in more than
+    // one catalog, or the same-major/different-catalog program2 filter below can
+    // come up empty (setProgram picks randomly) and program2 would be undefined
+    const program1 = await setProgram(user, 0, expectedProgramIds, false, true);
     expectedEventFiredCount += 1;
     expectedProgramIds.pop();
     expectedProgramIds.push(program1.id);

@@ -108,8 +108,8 @@
       on:optionsValidUpdate={optionsValidUpdateEventHandler}
     />
 
-    <div class="label">
-      <span class="label-text text-base">Flow Notes:</span>
+    <div class="formRow">
+      <span class="text-base">Flow Notes:</span>
       <span
         class="text-sm"
         class:text-red-600={flowNotes.length > FLOW_NOTES_MAX_LENGTH}
@@ -121,7 +121,7 @@
     <label>
       <span class="sr-only">Flow Notes:</span>
       <textarea
-        class="textarea textarea-bordered textarea-sm w-full h-40 resize-none"
+        class="textarea textarea-sm w-full h-40 resize-none"
         name="editFlowNotes"
         placeholder="My Flowchart Notes"
         bind:value={flowNotes}></textarea>
@@ -139,7 +139,7 @@
   </div>
 </dialog>
 
-<style lang="postcss">
+<style>
   .modal-box {
     max-width: 48rem;
   }

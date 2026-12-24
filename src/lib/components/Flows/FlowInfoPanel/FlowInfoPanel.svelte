@@ -25,19 +25,24 @@
 <!-- TODO: allow overlay or permanent set -->
 <div class="flowInfoPanel card {!$size ? 'opacity-0' : ''}" style="--boxSize: {$size}px;">
   {#if $viewingFlowInfoPanel && $size > PANEL_SIZE_OPEN * 0.95}
-    <div class="tabs tabs-bordered justify-center mt-2">
+    <div class="tabs justify-center mt-2">
       <a
         href="#"
-        class="tab"
+        class="tab borderedTab"
         class:tab-active={activeTab === 'manageFlows'}
-        on:click|preventDefault={() => (activeTab = 'manageFlows')}>Manage Flows</a
+        on:click|preventDefault={() => (activeTab = 'manageFlows')}
       >
+        Manage Flows
+      </a>
+
       <a
         href="#"
-        class="tab"
+        class="tab borderedTab"
         class:tab-active={activeTab === 'addCourses'}
-        on:click|preventDefault={() => (activeTab = 'addCourses')}>Add Courses</a
+        on:click|preventDefault={() => (activeTab = 'addCourses')}
       >
+        Add Courses
+      </a>
     </div>
 
     <div class="card-body p-4 h-[95%]">
@@ -50,9 +55,11 @@
   {/if}
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .flowInfoPanel.card {
-    @apply shadow border-base-300 ml-2 mt-0 rounded-sm;
+    @apply shadow-sm border-base-300 ml-2 mt-0 rounded-xs;
 
     /* make shadow a hair darker */
     --tw-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.2), 0 1px 2px 0 rgba(0, 0, 0, 0.16);

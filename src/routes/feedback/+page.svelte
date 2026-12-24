@@ -11,7 +11,7 @@
 </script>
 
 <main class="container mx-auto grid grid-cols-6 gap-4">
-  <div class="card shadow mt-8 col-start-2 col-span-4">
+  <div class="card shadow-sm mt-8 col-start-2 col-span-4">
     <div class="card-body">
       <h2 class="card-title font-medium justify-center text-4xl text-polyGreen">Submit Feedback</h2>
       <div class="divider mb-0"></div>
@@ -25,7 +25,7 @@
         />
       {/if}
 
-      <p class="my-2">
+      <p class="my-2 text-base">
         Thank you for taking the time to submit feedback to improve PolyFlowBuilder! Please fill out
         the following:
       </p>
@@ -43,36 +43,36 @@
           };
         }}
       >
-        <div class="form-control">
-          <label for="subject" class="font-semibold label label-text text-lg">Subject</label>
-          <select class="select select-bordered" id="subject" name="subject">
+        <div class="flex flex-col">
+          <label for="subject" class="font-semibold formRow text-lg">Subject</label>
+          <select class="select w-full" id="subject" name="subject">
             <option>General Comment</option>
             <option>Issue</option>
             <option>Feature Request</option>
             <option>Other</option>
           </select>
-          <small class="text-gray-500 label label-text-alt">
+          <small class="text-gray-500 formRow text-xs">
             Let us know what type of feedback you are submitting!
           </small>
 
-          <label for="email" class="font-semibold label label-text text-lg">Email</label>
+          <label for="email" class="font-semibold formRow text-lg">Email</label>
           <input
             type="email"
-            class="input input-bordered"
+            class="input w-full"
             id="email"
             name="email"
             placeholder="Email address"
           />
-          <small class="text-gray-500 label label-text-alt">
+          <small class="text-gray-500 formRow text-xs">
             Let us know how to get in touch with you for a follow-up if necessary!
           </small>
           {#if form?.feedbackValidationErrors?.email}
-            <small id="emailError" class="text-red-600 label label-text-alt"
+            <small id="emailError" class="formRow text-red-600 text-xs"
               >{form.feedbackValidationErrors.email[0]}</small
             >
           {/if}
 
-          <label for="feedback" class="font-semibold label label-text text-lg">
+          <label for="feedback" class="font-semibold formRow text-lg">
             <span>Feedback</span>
             <span
               class="text-sm font-normal"
@@ -82,7 +82,7 @@
             </span>
           </label>
           <textarea
-            class="textarea h-56 textarea-bordered resize-none"
+            class="textarea h-56 w-full resize-none"
             id="feedback"
             name="feedback"
             placeholder="Enter your feedback here!"
@@ -90,7 +90,7 @@
             required
             bind:value={feedbackText}></textarea>
           {#if form?.feedbackValidationErrors?.feedback}
-            <small id="feedbackError" class="text-red-600 label label-text-alt"
+            <small id="feedbackError" class="formRow text-red-600 text-xs"
               >{form.feedbackValidationErrors.feedback[0]}</small
             >
           {/if}
@@ -100,7 +100,9 @@
             disabled={loading || !feedbackText.length}
             type="submit"
           >
-            <span class={loading ? 'loading loading-spinner' : ''}></span>
+            {#if loading}
+              <span class="loading loading-spinner"></span>
+            {/if}
             Submit Feedback
           </button>
         </div>

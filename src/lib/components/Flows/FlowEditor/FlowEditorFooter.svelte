@@ -123,46 +123,46 @@
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.major[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Major:' : ''} {unitCounts.major}</span>
+      <span>{showUnitGroupLabels ? 'Major:' : ''} {unitCounts.major}</span>
     </div>
     <div class="ml-2 inline-block">
       <div
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.support[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Support:' : ''} {unitCounts.support}</span>
+      <span>{showUnitGroupLabels ? 'Support:' : ''} {unitCounts.support}</span>
     </div>
     <div class="ml-2 inline-block">
       <div
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.conc1[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Concentration #1:' : ''} {unitCounts.conc1}</span>
+      <span>{showUnitGroupLabels ? 'Concentration #1:' : ''} {unitCounts.conc1}</span>
     </div>
     <div class="ml-2 inline-block">
       <div
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.conc2[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Concentration #2:' : ''} {unitCounts.conc2}</span>
+      <span>{showUnitGroupLabels ? 'Concentration #2:' : ''} {unitCounts.conc2}</span>
     </div>
     <div class="ml-2 inline-block">
       <div class="inline-block unitCounterSquare" style="background-color: {COLORS.ge[0]};"></div>
-      <span class="">{showUnitGroupLabels ? 'GE:' : ''} {unitCounts.ge}</span>
+      <span>{showUnitGroupLabels ? 'GE:' : ''} {unitCounts.ge}</span>
     </div>
     <div class="ml-2 inline-block">
       <div
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.elective[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Free Elective:' : ''} {unitCounts.elective}</span>
+      <span>{showUnitGroupLabels ? 'Free Elective:' : ''} {unitCounts.elective}</span>
     </div>
     <div class="ml-2 inline-block mr-6">
       <div
         class="inline-block unitCounterSquare"
         style="background-color: {COLORS.other[0]};"
       ></div>
-      <span class="">{showUnitGroupLabels ? 'Other:' : ''} {unitCounts.other}</span>
+      <span>{showUnitGroupLabels ? 'Other:' : ''} {unitCounts.other}</span>
     </div>
   </div>
   <div
@@ -175,9 +175,11 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .unitCounterSquare {
-    border: 1px solid oklch(var(--n) / 0.625);
+    @apply border border-neutral/62.5;
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 1px;

@@ -43,7 +43,9 @@
   </div>
 </main>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   p {
     @apply my-6 mx-4;
   }

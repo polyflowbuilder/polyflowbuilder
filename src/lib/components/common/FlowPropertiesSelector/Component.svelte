@@ -72,7 +72,7 @@
 
 <div>
   <div class="mb-2">
-    <div class="label">
+    <div class="formRow">
       <span class="text-base">Flow Name:</span>
       <span
         class="text-sm"
@@ -85,7 +85,7 @@
     <label>
       <span class="sr-only">Flow Name</span>
       <input
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         name="flowName"
         type="text"
         placeholder={flowNamePlaceholderText}
@@ -97,13 +97,13 @@
   </div>
 
   <div class="mb-2">
-    <div class="label">
+    <div class="formRow">
       <span>Starting Year:</span>
     </div>
     <label>
       <span class="sr-only">Starting Year</span>
       <select
-        class="select select-bordered select-sm font-medium w-full"
+        class="select select-sm font-medium w-full"
         name="flowStartYear"
         required
         bind:value={flowStartYear}
@@ -121,7 +121,7 @@
   <!-- TODO: remove need for this prop -->
   {#if exposeProgramSelector}
     <div class="mb-2">
-      <p class="label pb-0">
+      <p class="formRow pb-0">
         Programs:
         {#if fetchingData}
           <span class="ml-2 loading loading-spinner w-5"></span>

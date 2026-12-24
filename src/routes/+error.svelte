@@ -32,7 +32,7 @@
   </div>
 </main>
 
-<style lang="postcss">
+<style>
   .notFoundExclamation {
     color: #fcb103;
     font-size: 12rem;

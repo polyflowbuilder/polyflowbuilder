@@ -43,17 +43,14 @@
 </script>
 
 <header class="navbar px-0 shadow-md bg-gray-100 text-neutral-content z-10">
-  <div class="flex-none px-2 mx-2">
-    <div class="dropdown">
+  <div class="flex px-2 mx-2 items-center">
+    <div class="dropdown lg:hidden">
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-      <label
-        tabindex="0"
-        class="btn btn-md bg-base-200 hover:bg-gray-300 border-none text-gray-600 mr-2 lg:hidden"
-      >
-        <Fa icon={faBars} scale={1.5} />
+      <label tabindex="0" class="btn bg-gray-100 hover:bg-gray-300 border-none text-gray-600 mr-2">
+        <Fa icon={faBars} scale={1.25} />
       </label>
       <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow bg-base-100 w-52">
+      <ul tabindex="0" class="menu dropdown-content mt-2 p-2 shadow-sm bg-base-100 w-52">
         <li class="text-gray-600">
           <a href={resolve('/about')} class="relative">About</a>
         </li>
@@ -75,12 +72,8 @@
   </div>
   <div class="flex-1">
     <div class="items-stretch hidden lg:flex px-2 mx-2">
-      <a href={resolve('/about')} class="text-gray-600 btn btn-ghost btn-md rounded-btn mr-2">
-        About
-      </a>
-      <a href={resolve('/feedback')} class="text-gray-600 btn btn-ghost btn-md rounded-btn mr-2">
-        Submit Feedback
-      </a>
+      <a href={resolve('/about')} class="text-gray-600 btn btn-ghost mr-2"> About </a>
+      <a href={resolve('/feedback')} class="text-gray-600 btn btn-ghost mr-2"> Submit Feedback </a>
     </div>
   </div>
   <div class="flex">
@@ -89,7 +82,7 @@
         href={PUBLIC_PFB_DISCORD_LINK}
         rel="external"
         target="_blank"
-        class="btn btn-md btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
+        class="btn btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
       >
         <Fa icon={faDiscord} scale={1.8} />
       </a>
@@ -97,7 +90,7 @@
         href={PUBLIC_PFB_GITHUB_LINK}
         rel="external"
         target="_blank"
-        class="mr-2 btn btn-md btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
+        class="mr-2 btn btn-ghost rounded-full hover:bg-gray-300 text-gray-600 transition"
       >
         <Fa icon={faGithub} scale={1.8} />
       </a>
@@ -108,7 +101,7 @@
         <!-- svelte-ignore a11y-label-has-associated-control -->
         <label tabindex="0" class="avatar">
           <div
-            class="w-8 xxs:w-10 mr-4 mt-2 xxs:ml-2 rounded-full ring ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
+            class="w-8 xxs:w-10 mr-4 mt-1 xxs:ml-2 rounded-full ring-3 ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
           >
             <img
               src={`https://ui-avatars.com/api/?name=${$page.data.session.username}`}
@@ -117,13 +110,10 @@
           </div>
         </label>
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-        <ul
-          tabindex="0"
-          class="mt-1 p-2 shadow menu menu-compact dropdown-content bg-base-100 w-56"
-        >
+        <ul tabindex="0" class="mt-1 p-2 shadow-sm menu dropdown-content bg-base-100 w-56">
           <li class="text-gray-800 pointer-events-none">
             <div class="w-52">
-              <p class="overflow-hidden text-ellipsis m-auto font-semibold text-md">
+              <p class="overflow-hidden text-ellipsis m-auto font-semibold">
                 {$page.data.session.username}
               </p>
             </div>
@@ -151,10 +141,8 @@
         </ul>
       </div>
     {:else}
-      <a href={resolve('/login')} class="btn btn-outline btn-md rounded-btn mr-3"> Sign In </a>
-      <a href={resolve('/register')} class="btn btn-outline btn-accent btn-md rounded-btn mr-4">
-        Create Account
-      </a>
+      <a href={resolve('/login')} class="btn btn-outline btn-neutral mr-3"> Sign In </a>
+      <a href={resolve('/register')} class="btn btn-outline btn-accent mr-4"> Create Account </a>
     {/if}
   </div>
 </header>

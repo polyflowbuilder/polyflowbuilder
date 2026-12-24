@@ -30,7 +30,7 @@
 -->
 <!-- svelte-ignore a11y-click-events-have-key-events -->
 <div
-  class="courseItem select-none card shadow inline-block rounded-none p-[2px] w-full h-full"
+  class="courseItem select-none card shadow-sm inline-block rounded-none p-0.5 w-full h-full"
   class:selected={item.metadata.selected}
   style="background-color: {color}"
   on:click={onCourseItemClick}
@@ -56,7 +56,9 @@
   </span>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .courseItem {
     border: 1px solid rgba(128, 128, 128, 0.375);
   }
@@ -72,6 +74,6 @@
   }
 
   .multilineText {
-    @apply break-words overflow-ellipsis line-clamp-2;
+    @apply wrap-break-word text-ellipsis line-clamp-2;
   }
 </style>

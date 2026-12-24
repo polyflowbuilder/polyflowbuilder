@@ -34,9 +34,9 @@
 <div class="border rounded-md bg-slate-50 border-base-300 p-2 mb-4">
   <div class="flex justify-between mb-2">
     {#if i === 0}
-      <div class="infoBadge mt-[2px]">PRIMARY</div>
+      <div class="infoBadge mt-0.5">PRIMARY</div>
     {:else}
-      <div class="warningBadge mt-[2px]">ADDITIONAL</div>
+      <div class="warningBadge mt-0.5">ADDITIONAL</div>
       <button class="btn btn-xs redButton" on:click={() => dispatch('deleteProgram', i)}
         >REMOVE</button
       >

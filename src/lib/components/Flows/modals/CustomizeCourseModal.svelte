@@ -161,21 +161,21 @@
 
     <div class="divider"></div>
 
-    <div class="form-control">
+    <div class="flex flex-col">
       <!-- courses type -->
-      <div class="label">
+      <div class="formRow">
         <span>{selectedCoursesData.length === 1 ? 'Course' : 'Courses'} Type:</span>
         {#if selectedCoursesData.every((course) => course.id !== null)}
-          <div class="badge rounded-sm border-none bg-emerald-500 text-white">Standard</div>
+          <div class="badge rounded-xs border-none bg-emerald-500 text-white">Standard</div>
         {:else if selectedCoursesData.every((course) => course.id === null)}
-          <div class="badge rounded-sm border-none bg-sky-500 text-white">Custom</div>
+          <div class="badge rounded-xs border-none bg-sky-500 text-white">Custom</div>
         {:else}
-          <div class="badge rounded-sm border-none bg-amber-500 text-white">Varied</div>
+          <div class="badge rounded-xs border-none bg-amber-500 text-white">Varied</div>
         {/if}
       </div>
 
       <!-- course name -->
-      <label class="label mt-2" for="courseName">
+      <label class="formRow mt-2" for="courseName">
         <span class="text-base">Course Name:</span>
         <span
           class="text-sm"
@@ -188,7 +188,7 @@
       <label>
         <span class="sr-only">Course Name</span>
         <input
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           name="courseName"
           type="text"
           placeholder="My Course Name"
@@ -199,7 +199,7 @@
       </label>
 
       <!-- course display name -->
-      <label class="label mt-2" for="courseDisplayName">
+      <label class="formRow mt-2" for="courseDisplayName">
         <span class="text-base">Course Display Name:</span>
         <span
           class="text-sm"
@@ -212,7 +212,7 @@
       <label>
         <span class="sr-only">Course Display Name</span>
         <input
-          class="input input-bordered input-sm w-full"
+          class="input input-sm w-full"
           name="courseDisplayName"
           type="text"
           placeholder="My Course Display Name"
@@ -221,7 +221,7 @@
       </label>
 
       <!-- course description -->
-      <label class="label mt-2" for="courseDescription">
+      <label class="formRow mt-2" for="courseDescription">
         <span class="text-base">Course Description:</span>
         <span
           class="text-sm"
@@ -234,7 +234,7 @@
       <label>
         <span class="sr-only">Course Description</span>
         <textarea
-          class="textarea textarea-bordered textarea-sm w-full h-40 resize-none"
+          class="textarea textarea-sm w-full h-40 resize-none"
           name="courseDescription"
           placeholder="My Course Description"
           bind:value={newCourseDescription}></textarea>
@@ -242,13 +242,13 @@
     </div>
 
     <!-- course units -->
-    <label class="label mt-2" for="courseUnits">
+    <label class="formRow mt-2" for="courseUnits">
       <span class="text-base">Course Units:</span>
     </label>
     <label>
       <span class="sr-only">Course Units</span>
       <input
-        class="input input-bordered input-sm w-full"
+        class="input input-sm w-full"
         name="courseUnits"
         type="text"
         placeholder="My Course Units"
@@ -256,7 +256,7 @@
       />
     </label>
     {#if !newCourseUnitsValid}
-      <small class="text-red-600 label label-text-alt">
+      <small class="formRow text-red-600 text-xs">
         Invalid units. Valid units are either a single number [0,99] (e.g. "3"), or a range of two
         distinct numbers in ascending order [0,99] (e.g. "3-5").
       </small>
@@ -274,7 +274,7 @@
   </div>
 </dialog>
 
-<style lang="postcss">
+<style>
   /* expand modal size */
   .modal-box {
     max-width: 48rem;

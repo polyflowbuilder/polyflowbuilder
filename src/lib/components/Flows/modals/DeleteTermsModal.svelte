@@ -41,13 +41,13 @@
 
     <div class="divider"></div>
 
-    <label class="label" for="deleteTerms">
-      <span class="label-text text-base"
+    <label class="formRow" for="deleteTerms">
+      <span class="text-base"
         >Select the terms you wish to remove to your flowchart (multiple terms can be selected):</span
       >
     </label>
     <select
-      class="w-full select select-bordered"
+      class="w-full select"
       multiple
       name="deleteTerms"
       aria-label="select flowchart terms to delete"

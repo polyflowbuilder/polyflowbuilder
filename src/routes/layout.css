@@ -1,0 +1,228 @@
+/* Write your global styles here */
+
+/* configure tailwindcss */
+@import 'tailwindcss';
+@theme {
+  /* custom colors */
+  --color-polyGreen: #1b733c;
+  --color-blueLink: #007bff;
+
+  /* custom screens */
+  --breakpoint-xxs: 375px;
+  --breakpoint-xs: 475px;
+}
+
+/* configure daisyui */
+/* disable built-in themes so we don't have conflicts */
+@plugin 'daisyui' {
+  themes: false;
+}
+/* define our own light theme, inherited from default one */
+@plugin 'daisyui/theme' {
+  name: 'light';
+  default: true;
+
+  /* custom theme colors */
+  --color-accent: var(--color-polyGreen);
+  --color-accent-content: #ffffff;
+  --color-primary: #d1d5db;
+  --color-primary-content: #e0d2fe;
+  --color-secondary: #f000b8;
+  --color-secondary-content: #ffd1f4;
+  --color-neutral: #2b3440;
+  --color-neutral-content: #d7dde4;
+  --color-base-200: #f2f2f2;
+  --color-base-300: #e5e6e6;
+  --color-base-content: #1f2937;
+
+  /* configure effects */
+  --depth: 0; /* remove shadows on buttons */
+  --noise: 0;
+}
+
+/* common style for hyperlinks on pages */
+.hyperlink {
+  @apply text-blueLink hover:underline hover:underline-offset-2;
+}
+
+/* adjust focus outline color to match regular outline color for these elements */
+.input:not(.input-ghost):focus,
+.select:not(.select-ghost):focus,
+.textarea:not(.textarea-ghost):focus {
+  @apply focus:outline-2 focus:border-base-content/20 focus:outline-base-content/20;
+}
+
+/* form row: caption left, control right (was daisyUI 4's `.label`; daisyUI 5
+   repurposed that name for an inline caption, so we own the class ourselves).
+   In the components layer so per-usage utilities (pb-0, mt-2, text-red-600,
+   …) always win over it — the utilities layer beats components unconditionally.
+   The explicit color matches the old shim's :where(.label) re-statement:
+   base-content unless a text-* utility overrides it. */
+@layer components {
+  .formRow {
+    @apply flex w-full items-center justify-between gap-0 select-none px-1 py-2;
+    color: var(--color-base-content);
+  }
+}
+
+/* keep alert styles consistent */
+/* border-{color}/20 restores the daisyUI 4 look. daisyUI 5 defaults to full border opacity */
+.alert-success {
+  @apply bg-green-100 text-green-600 border-success/20;
+}
+.alert-error {
+  @apply bg-red-100 text-red-500 border-error/20;
+}
+
+/* keep badge styles consistent */
+.infoBadge {
+  @apply badge bg-blue-200 text-blue-600 border-none rounded-md;
+}
+.warningBadge {
+  @apply badge bg-amber-200 text-amber-600 border-none rounded-md;
+}
+
+/* see https://css-tricks.com/the-focus-visible-trick/ for focus-visible classes below */
+/* keep button styles consistent */
+.redButton {
+  @apply bg-red-200 hover:bg-red-300 text-red-600 border-none;
+  @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
+}
+.greenButton {
+  @apply bg-green-200 hover:bg-green-300 text-green-500 border-none;
+  @apply focus-visible:outline-solid focus-visible:outline-2 focus-visible:outline-offset-2;
+  @apply disabled:bg-base-content/10 disabled:text-base-content/20;
+  @apply aria-disabled:bg-base-content/10 aria-disabled:text-base-content/20;
+}
+.grayButton {
+  @apply bg-neutral/20 hover:bg-neutral/40 text-inherit border-none shadow-none;
+  @apply focus-visible:outline-current;
+  @apply disabled:text-base-content/20;
+  @apply aria-disabled:text-base-content/20;
+}
+
+.menu {
+  @apply rounded-md;
+}
+
+.btn {
+  @apply rounded-md;
+}
+
+/* new button size that matches application better */
+.btn-almostmd {
+  height: 2.5rem;
+  min-height: 2.5rem;
+  font-size: 0.75rem;
+  @apply leading-none;
+}
+
+/* keep modal animations snappy after daisyui 5 migration */
+.modal {
+  opacity: 0;
+  transition:
+    visibility 0.2s cubic-bezier(0, 0, 0.2, 1) allow-discrete,
+    opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+.modal[open] {
+  /* reduce modal backdrop */
+  background-color: rgba(0, 0, 0, 0.1);
+  opacity: 1;
+  /* visibility flips instantly on open — the base rule's delayed hide would
+     otherwise keep the dialog hidden for the first frames */
+  transition:
+    visibility 0s allow-discrete,
+    opacity 0.2s cubic-bezier(0, 0, 0.2, 1);
+}
+/* speed up v5's box animation (300ms ease-out, 50ms delay) to match. Longhands
+   on purpose: they retune every property in v5's own transition list without
+   us having to restate it. */
+.modal-box {
+  transition-duration: 0.2s;
+  transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+  transition-delay: 0s;
+}
+
+/* improve performance for modal open/close as daisyui 5 added some bloat */
+:root:has(.modal[open]) {
+  --page-scroll-lock: initial;
+}
+
+/* have paragraphs in tooltip content respect newlines */
+.tippy-content p {
+  white-space: pre-wrap;
+}
+.tippy-content {
+  word-break: break-word;
+}
+
+/* make sure active dropdown items have the correct colors */
+/* sourced from menu applied styles */
+.menu li > *:not(ul):not(details):active,
+.menu li > *:not(ul):not(details).active,
+.menu li > details > summary:active {
+  @apply bg-base-content/25 text-white;
+}
+
+/* preserve input-group styles with new daisyui join */
+.join.group-input {
+  @apply w-full items-stretch;
+}
+.group-input > span {
+  display: flex;
+  align-items: center;
+  background-color: var(--color-base-300);
+  border: none; /* daisyUI 5 join-item adds a 1px currentColor border */
+  padding-left: 1rem; /* 16 px */
+  padding-right: 1rem; /* 16 px */
+  user-select: none;
+}
+
+/* firefox scrollbar */
+.scrollbar-thin * {
+  scrollbar-width: thin;
+  scrollbar-color: #cdcdcd transparent;
+}
+
+/* blink and webkit scrollbar */
+.scrollbar-thin *::-webkit-scrollbar {
+  width: 8px; /* vertical scrollbar */
+  height: 8px; /* horizontal scrollbar */
+}
+.scrollbar-thin *::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scrollbar-thin *::-webkit-scrollbar-thumb {
+  background-color: #cdcdcd;
+}
+.scrollbar-thin *::-webkit-scrollbar-thumb:hover {
+  background-color: #a0a0a0;
+}
+
+.a-disabled {
+  @apply pointer-events-none select-none text-base-content/30;
+}
+
+/* adjust tabs */
+/* non-active tab text should not be the same color as the active tab */
+.tab:not(.tab-active):not(:hover) {
+  @apply text-base-content/50;
+}
+/* configure bordered tabs */
+.borderedTab {
+  @apply border-b-2 border-base-content;
+}
+.borderedTab:not(.tab-active) {
+  @apply border-base-content/20;
+}
+
+/* tw-elements' carousel JS (loaded dynamically by HomeCarousel.svelte) adds and
+   removes these utility classes at runtime, so they never appear in our markup
+   and Tailwind's source detection can't see them. Without them the carousel is
+   invisible: the JS marks the active slide `hidden` and relies on `!block` to
+   re-show it (see DefaultClasses in tw-elements/src/js/free/components/carousel.js).
+   Keep this list in sync with that file's DefaultClasses + the `!opacity-100`
+   indicator toggle.*/
+@source inline(
+  "!block !opacity-100 translate-x-full -translate-x-full touch-pan-y data-[twe-carousel-fade]:opacity-100 data-[twe-carousel-fade]:z-[1] data-[twe-carousel-fade]:z-0 data-[twe-carousel-fade]:opacity-0 data-[twe-carousel-fade]:duration-[600ms] data-[twe-carousel-fade]:delay-600"
+);

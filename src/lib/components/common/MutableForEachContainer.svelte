@@ -98,7 +98,7 @@
   </div>
 {/if}
 
-<style lang="postcss">
+<style>
   /* need both containers to have full height 
     so courses can be dragged into an empty term
     (or else dndzone section is 0px tall with empty term)

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import '../app.postcss';
+  import '$src/routes/layout.css';
   import { onMount } from 'svelte';
   import { version } from '$app/environment';
   import { Footer, Header } from '$lib/components/common';

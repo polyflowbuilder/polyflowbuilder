@@ -93,7 +93,7 @@
   max-width is for preventing container from growing if term string too long
 -->
 <div
-  class="termContainer h-full text-center bg-slate-50 border-l-2 overflow-y-hidden"
+  class="termContainer h-full text-center bg-slate-50 border-l-2 border-gray-200 overflow-y-hidden"
   style="min-width: {TERM_CONTAINER_WIDTH_PX}px; max-width: {TERM_CONTAINER_WIDTH_PX}px;"
 >
   <div class="termContainerHeader">
@@ -119,7 +119,9 @@
   </div>
 </div>
 
-<style lang="postcss">
+<style>
+  @reference '$src/routes/layout.css';
+
   .termContainerHeader {
     height: 2rem;
   }
@@ -140,6 +142,6 @@
     @apply ml-auto;
   }
   .termContainer:last-child {
-    @apply mr-auto border-r-2;
+    @apply mr-auto border-r-2 border-gray-200;
   }
 </style>

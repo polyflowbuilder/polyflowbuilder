@@ -39,8 +39,7 @@
   <label
     tabindex="0"
     role="button"
-    class="flex-1 gap-0 btn btn-almostmd border-none text-white bg-gray-400 hover:bg-gray-500"
-    class:btn-disabled={actionsButtonDisabled}
+    class="flex-1 gap-0 btn btn-almostmd border-none aria-[disabled=false]:text-white aria-[disabled=false]:bg-gray-400 aria-[disabled=false]:hover:bg-gray-500"
     aria-disabled={actionsButtonDisabled}
   >
     Actions
@@ -50,10 +49,7 @@
   </label>
 
   <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
-  <ul
-    tabindex="0"
-    class="mt-1 p-2 shadow menu menu-compact dropdown-content bg-base-100 w-60 z-[1]"
-  >
+  <ul tabindex="0" class="mt-1 p-2 shadow-sm menu dropdown-content bg-base-100 w-60 z-1">
     <li>
       <a
         href="#"

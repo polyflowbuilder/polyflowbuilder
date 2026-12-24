@@ -17,7 +17,7 @@
 </script>
 
 <main class="container mx-auto grid sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 gap-4">
-  <div class="card shadow mt-8 sm:col-start-1 lg:col-start-2 xl:col-start-3 col-span-3">
+  <div class="card shadow-sm mt-8 sm:col-start-1 lg:col-start-2 xl:col-start-3 col-span-3">
     <div class="card-body">
       <h2 class="card-title justify-center font-medium text-4xl text-polyGreen">Reset Password</h2>
       <div class="divider"></div>
@@ -63,12 +63,12 @@
           };
         }}
       >
-        <div class="form-control">
+        <div class="flex flex-col">
           <label class="join group-input mt-6">
             <span class="join-item"><Fa icon={faLock} /></span>
             <label class="sr-only" for="password">Password</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="password"
               id="password"
               name="password"
@@ -78,7 +78,7 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.password}
-            <small id="passwordError" class="text-red-600 label label-text-alt"
+            <small id="passwordError" class="formRow text-red-600 text-xs"
               >{form.data.resetPasswordValidationErrors.password[0]}</small
             >
           {/if}
@@ -87,7 +87,7 @@
             <span class="join-item"><Fa icon={faLock} /></span>
             <label class="sr-only" for="passwordConfirm">Repeat Password</label>
             <input
-              class="input join-item input-bordered mx-auto w-full"
+              class="input join-item mx-auto w-full"
               type="password"
               id="passwordConfirm"
               name="passwordConfirm"
@@ -97,7 +97,7 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="text-red-600 label label-text-alt"
+            <small id="passwordConfirmError" class="formRow text-red-600 text-xs"
               >{form.data.resetPasswordValidationErrors.passwordConfirm[0]}</small
             >
           {/if}

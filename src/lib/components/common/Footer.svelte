@@ -14,7 +14,7 @@
   </div>
 </footer>
 
-<style lang="postcss">
+<style>
   a.nostyle:link,
   a.nostyle:visited {
     text-decoration: inherit;
