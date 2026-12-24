@@ -28,7 +28,7 @@ test.describe('forgot password api tests', () => {
     const expectedResponseBody = {
       message: 'Invalid input received.',
       validationErrors: {
-        email: ['Email must be a valid email address.']
+        email: ['Email address must be valid.']
       }
     };
 

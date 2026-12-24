@@ -30,7 +30,7 @@ test.describe('forgot password page tests', () => {
     await page.getByRole('button', { name: 'Submit Password Reset Request' }).click();
 
     await expect(page.locator('#emailError')).toBeVisible();
-    await expect(page.locator('#emailError')).toHaveText('Email must be a valid email address.');
+    await expect(page.locator('#emailError')).toHaveText('Email address must be valid.');
   });
 
   test('success dialog appears on submit password reset request success', async ({ page }) => {
