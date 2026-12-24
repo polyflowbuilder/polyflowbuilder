@@ -1,19 +1,9 @@
 import { z } from 'zod';
+import { emailSchema } from '$lib/server/schema/common';
 
 // validation schema for user login data
 export const loginValidationSchema = z.object({
-  email: z.email({
-    error: (iss) => {
-      if (iss.input === undefined) {
-        return 'Email address is required.';
-      }
-      if (iss.code === 'invalid_format') {
-        return 'Email address must be valid.';
-      }
-      // defer to Zod's default message (e.g. for non-string inputs)
-      return undefined;
-    }
-  }),
+  email: emailSchema,
   password: z.string({
     error: (iss) => (iss.input === undefined ? 'Password is required.' : undefined)
   })

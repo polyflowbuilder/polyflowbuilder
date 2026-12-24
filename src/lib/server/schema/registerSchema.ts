@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { emailSchema } from '$lib/server/schema/common';
 
 // validation schema for user registration data
 // TODO: add min/max constraints?
@@ -7,18 +8,7 @@ export const registerValidationSchema = z
     username: z.string({
       error: (iss) => (iss.input === undefined ? 'Username is required.' : undefined)
     }),
-    email: z.email({
-      error: (iss) => {
-        if (iss.input === undefined) {
-          return 'Email address is required.';
-        }
-        if (iss.code === 'invalid_format') {
-          return 'Email address must be valid.';
-        }
-        // defer to Zod's default message (e.g. for non-string inputs)
-        return undefined;
-      }
-    }),
+    email: emailSchema,
     password: z.string({
       error: (iss) => (iss.input === undefined ? 'Password is required.' : undefined)
     }),
