@@ -1,7 +1,7 @@
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { fail, redirect } from '@sveltejs/kit';
 import { redirectIfAuthenticated } from '$lib/server/util/authUtil';
-import type { z } from 'zod/v3';
+import type { z } from 'zod';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type { UserLoginData, loginValidationSchema } from '$lib/server/schema/loginSchema';
@@ -28,7 +28,9 @@ export const actions: Actions = {
         }
         case 400: {
           const resData = (await res.json()) as {
-            validationErrors: z.inferFlattenedErrors<typeof loginValidationSchema>['fieldErrors'];
+            validationErrors: z.core.$ZodFlattenedError<
+              z.output<typeof loginValidationSchema>
+            >['fieldErrors'];
           };
           return fail(400, {
             data: {
