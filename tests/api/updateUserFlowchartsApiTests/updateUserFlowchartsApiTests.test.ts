@@ -137,7 +137,7 @@ test.describe('update user flowchart api tests', () => {
     const expectedResponseBody = {
       message: 'Invalid input received.',
       validationErrors: {
-        updateChunks: ['Expected object, received string']
+        updateChunks: ['Invalid input: expected object, received string']
       }
     };
 
