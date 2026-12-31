@@ -41,7 +41,12 @@ export function convertDBFlowchartToFlowchart(flowchart: DBFlowchart): MutateFlo
     // be present in the DB, so safe to make this typecast
     // eslint-disable-next-line @typescript-eslint/non-nullable-type-assertion-style
     lastUpdatedUTC: flowchart.lastUpdatedUTC as Date,
-    ...(validationData && { validationData })
+    // zod 4 infers z.object({}) (the placeholder validationData schema) as
+    // Record<string, never>, where zod 3 inferred a loose {}. runtime behavior
+    // is identical (any plain object passes), so cast to bridge the inference gap
+    ...(validationData && {
+      validationData: validationData as Flowchart['validationData']
+    })
   };
 
   return {

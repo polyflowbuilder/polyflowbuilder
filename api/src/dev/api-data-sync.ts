@@ -1,6 +1,6 @@
 import fs from 'fs';
 import path from 'path';
-import { ZodError } from 'zod/v3';
+import { ZodError } from 'zod';
 import { apiRoot, getFiles } from './common';
 import { Prisma, PrismaClient } from '@prisma/client';
 import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';
