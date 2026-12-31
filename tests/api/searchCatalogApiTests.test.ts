@@ -101,7 +101,7 @@ test.describe('searchCatalog API tests', () => {
     const expectedResponseBody = {
       message: 'Invalid input received.',
       validationErrors: {
-        field: ["Invalid enum value. Expected 'id' | 'displayName', received 'invalid'"]
+        field: ['Invalid option: expected one of "id"|"displayName"']
       }
     };
 

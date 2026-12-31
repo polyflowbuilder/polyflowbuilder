@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { Prisma } from '@prisma/client';
 import { initLogger } from '$lib/common/config/loggerConfig';
@@ -52,7 +53,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         throw error;
       }
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {
