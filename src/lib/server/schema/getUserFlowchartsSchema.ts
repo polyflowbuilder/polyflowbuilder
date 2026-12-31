@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod';
 
 // validation schema for getUserFlowcharts payload
 export const getUserFlowchartsSchema = z.object({
