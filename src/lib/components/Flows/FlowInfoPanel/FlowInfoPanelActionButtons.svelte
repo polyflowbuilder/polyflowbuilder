@@ -5,10 +5,7 @@
   import { UserDataUpdateChunkType } from '$lib/types';
   import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
   import { FlowInfoPanelActionsDropdown } from '$lib/components/Flows/FlowInfoPanel';
-  import type {
-    FlowListChangeOrderEntry,
-    FlowListChangeOrderField
-  } from '$lib/common/schema/mutateUserDataSchema';
+  import type { FlowListChangeOrderEntry } from '$lib/common/schema/mutateUserDataSchema';
 
   function openNewFlowModal() {
     $newFlowModalOpen = true;
@@ -42,8 +39,8 @@
       submitUserDataUpdateChunk({
         type: UserDataUpdateChunkType.FLOW_LIST_CHANGE,
         data: {
-          // typecast safe here bc we check to make sure we have things to reorder
-          order: reorderEntries as FlowListChangeOrderField
+          // valid here bc we check to make sure we have things to reorder
+          order: reorderEntries
         }
       });
     }
