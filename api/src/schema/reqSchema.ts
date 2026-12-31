@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod';
 import type { APICourse } from '@prisma/client';
 
 // schema tightly couples w/ allCourseData bc don't know how to pass this data
