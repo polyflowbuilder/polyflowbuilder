@@ -12,8 +12,7 @@ export const resetPasswordSchema = z
       error: (iss) => (iss.input === undefined ? 'Password is required.' : undefined)
     }),
     passwordConfirm: z.string({
-      error: (iss) =>
-        iss.input === undefined ? 'Password confirmation is required.' : undefined
+      error: (iss) => (iss.input === undefined ? 'Password confirmation is required.' : undefined)
     })
   })
   .superRefine(({ passwordConfirm, password }, ctx) => {
