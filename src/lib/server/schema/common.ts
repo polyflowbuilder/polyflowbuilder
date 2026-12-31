@@ -1,9 +1,7 @@
-import { z } from 'zod/v3';
-import { z as z4 } from 'zod';
+import { z } from 'zod';
 
-// shared email field schema (zod v4)
-// NOTE: v4 schema - can only be embedded in schemas already migrated to zod 4
-export const emailSchema = z4.email({
+// shared email field schema
+export const emailSchema = z.email({
   error: (iss) => {
     if (iss.input === undefined) {
       return 'Email address is required.';
@@ -18,7 +16,7 @@ export const emailSchema = z4.email({
 
 export const startYearSchema = z
   .string({
-    required_error: 'Start year is required.'
+    error: (iss) => (iss.input === undefined ? 'Start year is required.' : undefined)
   })
   .refine((startYear) => {
     const num = Number(startYear);
@@ -27,7 +25,7 @@ export const startYearSchema = z
 
 export const catalogSchema = z
   .string({
-    required_error: 'Catalog is required.'
+    error: (iss) => (iss.input === undefined ? 'Catalog is required.' : undefined)
   })
   .refine((catalog) => {
     const parts = catalog.split('-').map((part) => Number(part));
