@@ -16,6 +16,10 @@ const combineMessageAndSplatFormat = format((info) => {
 function createLoggerConfig(source: string): LoggerOptions {
   return {
     level: 'verbose',
+    // winston's own type declarations (ConsoleTransportInstance extends the
+    // Transport namespace) don't satisfy TS 6's class instance-identity check;
+    // this is a false positive in winston's typings, not in our code
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     transports: [new transports.Console()],
     format: format.combine(
       combineMessageAndSplatFormat(),

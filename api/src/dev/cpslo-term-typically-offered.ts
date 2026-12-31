@@ -55,7 +55,7 @@ async function getTermTypicallyOfferedData() {
   // need to get all course data bc we need to match that to catalog since some courses
   // dont exist on some catalogs
   const allCourseData: APICourse[] = [];
-  const eligibleCatalogYears: string[] = JSON.parse(
+  const eligibleCatalogYears = JSON.parse(
     fs.readFileSync(`${apiRoot}/data/cpslo-catalog-years.json`, 'utf8')
   ) as string[];
   for (const c of eligibleCatalogYears) {

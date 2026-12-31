@@ -60,6 +60,16 @@ export default [
       }
     }
   },
+  {
+    files: ['**/*.test.ts'],
+    rules: {
+      // testing-library/svelte's `events` render option is deprecated in favor
+      // of Svelte 5 callback props, but migrating the components under test
+      // away from dispatch()-based events is a separate refactor
+      // TODO: migrate tests to callback props and re-enable this rule
+      '@typescript-eslint/no-deprecated': 'off'
+    }
+  },
   includeIgnoreFile(gitignorePath),
   {
     ignores: [

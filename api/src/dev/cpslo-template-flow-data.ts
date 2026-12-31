@@ -28,7 +28,7 @@ async function _scrapeTemplateFlowMetadataFromFlowchartsPage() {
   console.log('starting scrapeTemplateFlowMetadataFromFlowchartsPage ...');
 
   // only scrape links for catalogs that are eligible
-  const eligibleCatalogYears: string[] = JSON.parse(
+  const eligibleCatalogYears = JSON.parse(
     fs.readFileSync(`${apiRoot}/data/cpslo-catalog-years.json`, 'utf8')
   ) as string[];
 
@@ -121,7 +121,7 @@ async function _scrapeTemplateFlowMetadataFromFlowchartsPage() {
             catalog: cYearOptCleaned,
             majorName: curMajorName,
             concName: curConcName,
-            code: flowId || '',
+            code: flowId,
             dataLink: resultsDataArr[0]
           });
           console.log(`added dflow link [${resultsDataArr[0]}]`);

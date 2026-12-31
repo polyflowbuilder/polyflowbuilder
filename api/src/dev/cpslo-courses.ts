@@ -62,7 +62,7 @@ async function getAllProgramLinks(root: string, format: CatalogFormatType): Prom
     }
 
     if (namedItem.textContent.includes('courses')) {
-      programLinks.push(`http://catalog.calpoly.edu${String(namedItem.textContent)}`);
+      programLinks.push(`http://catalog.calpoly.edu${namedItem.textContent}`);
     }
   }
 
@@ -131,7 +131,7 @@ async function getAllCoursesCatalog(
 
         // description - need to be be able to handle any amount of paragraphs
         descriptionSelector.forEach((desc) => {
-          courseData.desc += `${String(desc.textContent)}\n`;
+          courseData.desc += `${desc.textContent}\n`;
         });
 
         // additional info - need to be able to handle any amount of paragraphs
@@ -139,7 +139,7 @@ async function getAllCoursesCatalog(
           courseData.addl = 'n/a';
         } else {
           addlSelector.forEach((addl) => {
-            courseData.addl += `${String(addl.textContent)}\n`;
+            courseData.addl += `${addl.textContent}\n`;
           });
         }
       } else {
@@ -188,7 +188,7 @@ async function getAllCoursesCatalog(
             addl.querySelectorAll('br').forEach((br) => {
               br.replaceWith('\n');
             });
-            courseData.addl += `${String(addl.textContent)}\n`;
+            courseData.addl += `${addl.textContent}\n`;
           });
         }
       }

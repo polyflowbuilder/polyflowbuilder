@@ -216,8 +216,11 @@ export function mutateUserFlowcharts(
         break;
       }
       default: {
-        // typecast since if we handle all known types above, chunk will resolve to type never
+        // typecast since if we handle all known types above, chunk will resolve to type never.
+        // the cast is defensive: chunk should be unreachable here, but if an unknown chunk
+        // type slips through at runtime we still want to report it
         errors.push(
+          // eslint-disable-next-line @typescript-eslint/no-unsafe-never
           `Unrecognized update chunk type ${(chunk as UserDataUpdateChunk).type.toString()}`
         );
         break;
