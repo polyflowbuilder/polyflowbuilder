@@ -2,6 +2,7 @@
 
 import path from 'path';
 import fs from 'fs';
+import { z } from 'zod';
 import { getFiles } from '../../api/src/dev/common';
 import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';
 import { convertFlowchartToDBFlowchart } from '$lib/server/util/flowDataUtil';
@@ -48,7 +49,7 @@ async function syncUserData() {
           if (!parseResults.success) {
             console.log(
               `user [${userMetadata.username}] flow [${flow.name}] failed validation with the following errors (will be skipped):`,
-              parseResults.error.flatten()
+              z.flattenError(parseResults.error)
             );
           } else {
             userDataUpload.flows.push(

@@ -2,47 +2,41 @@ import { z } from 'zod';
 import { catalogSchema } from '$lib/server/schema/common';
 
 // validation schema for api/data/queryAvailablePrograms endpoint
-// currently only support the following query types:
-// 1. id
-// 2. catalog+majorName
+// two query styles, explicitly discriminated by the queryType param:
+// 1. byId: id
+// 2. byMajor: catalog+majorName
+// NOTE: branch object-level errors get a generic message; field errors keep their own
+const INVALID_QUERY_ERROR = 'Invalid query for available programs.';
+
 export const queryAvailableProgramsSchema = z.object({
-  query: z.union(
+  query: z.discriminatedUnion(
+    'queryType',
     [
-      z
-        .object({
-          id: z
-            .string({
-              required_error: 'Program unique ID is required.'
-            })
-            .uuid('Invalid format for program unique ID.')
-        })
-        .strict({
-          message: 'Invalid query for available programs.'
-        }),
-      z
-        .object({
+      z.strictObject(
+        {
+          queryType: z.literal('byId'),
+          id: z.uuid({
+            error: (iss) =>
+              iss.input === undefined
+                ? 'Program unique ID is required.'
+                : 'Invalid format for program unique ID.'
+          })
+        },
+        { error: () => INVALID_QUERY_ERROR }
+      ),
+      z.strictObject(
+        {
+          queryType: z.literal('byMajor'),
           majorName: z
             .string({
-              required_error: 'Major name is required.'
+              error: (iss) => (iss.input === undefined ? 'Major name is required.' : undefined)
             })
             .min(1, 'Major name must not be empty.'),
           catalog: catalogSchema
-        })
-        .strict({
-          message: 'Invalid query for available programs.'
-        })
+        },
+        { error: () => INVALID_QUERY_ERROR }
+      )
     ],
-    {
-      errorMap: (issue, ctx) => {
-        if (issue.code === z.ZodIssueCode.invalid_union) {
-          return {
-            message: 'Invalid query for available programs.'
-          };
-        }
-        return {
-          message: ctx.defaultError
-        };
-      }
-    }
+    { error: () => INVALID_QUERY_ERROR }
   )
 });

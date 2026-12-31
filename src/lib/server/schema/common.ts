@@ -1,8 +1,22 @@
 import { z } from 'zod';
 
+// shared email field schema
+export const emailSchema = z.email({
+  error: (iss) => {
+    if (iss.input === undefined) {
+      return 'Email address is required.';
+    }
+    if (iss.code === 'invalid_format') {
+      return 'Email address must be valid.';
+    }
+    // defer to Zod's default message (e.g. for non-string inputs)
+    return undefined;
+  }
+});
+
 export const startYearSchema = z
   .string({
-    required_error: 'Start year is required.'
+    error: (iss) => (iss.input === undefined ? 'Start year is required.' : undefined)
   })
   .refine((startYear) => {
     const num = Number(startYear);
@@ -11,7 +25,7 @@ export const startYearSchema = z
 
 export const catalogSchema = z
   .string({
-    required_error: 'Catalog is required.'
+    error: (iss) => (iss.input === undefined ? 'Catalog is required.' : undefined)
   })
   .refine((catalog) => {
     const parts = catalog.split('-').map((part) => Number(part));

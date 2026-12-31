@@ -32,7 +32,9 @@ export const actions: Actions = {
         }
         case 400: {
           const resData = (await res.json()) as {
-            validationErrors: z.inferFlattenedErrors<typeof forgotPasswordSchema>['fieldErrors'];
+            validationErrors: z.core.$ZodFlattenedError<
+              z.output<typeof forgotPasswordSchema>
+            >['fieldErrors'];
           };
           return fail(400, {
             success: false,

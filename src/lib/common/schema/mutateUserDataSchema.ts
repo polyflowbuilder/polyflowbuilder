@@ -6,54 +6,58 @@ import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } fr
 
 const positionSchema = z
   .number({
-    required_error: 'Position field is required.'
+    error: (iss) => (iss.input === undefined ? 'Position field is required.' : undefined)
   })
   .nonnegative({
-    message: 'Position field must not be negative.'
+    error: 'Position field must not be negative.'
   });
 
 const flowListChangeOrderEntrySchema = z.object(
   {
-    id: z
-      .string({
-        required_error: 'ID for order entry is required.'
-      })
-      .uuid({
-        message: 'ID for order entry must be a UUID.'
-      }),
+    id: z.uuid({
+      error: (iss) =>
+        iss.input === undefined
+          ? 'ID for order entry is required.'
+          : 'ID for order entry must be a UUID.'
+    }),
     pos: positionSchema
   },
   {
-    required_error: 'Order entry is required.'
+    error: (iss) => (iss.input === undefined ? 'Order entry is required.' : undefined)
   }
 );
 
 const flowListChangeOrderFieldSchema = z
   .array(flowListChangeOrderEntrySchema, {
-    required_error: 'Order field for update chunk required.'
+    error: (iss) => (iss.input === undefined ? 'Order field for update chunk required.' : undefined)
   })
   .nonempty({
-    message: 'Order array must not be empty.'
+    error: 'Order array must not be empty.'
   });
 
 // validation schemas for user data mutation types
 const flowListChangeUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_LIST_CHANGE, {
-    required_error: 'Incorrect type field for FLOW_LIST_CHANGE update chunk.'
+    error: (iss) =>
+      iss.input === undefined
+        ? 'Incorrect type field for FLOW_LIST_CHANGE update chunk.'
+        : undefined
   }),
   data: z.object(
     {
       order: flowListChangeOrderFieldSchema
     },
     {
-      required_error: 'Data field for update chunk required.'
+      error: (iss) =>
+        iss.input === undefined ? 'Data field for update chunk required.' : undefined
     }
   )
 });
 
 const flowUpsertAllUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_UPSERT_ALL, {
-    required_error: 'Incorrect type field for FLOW_UPSERT_ALL update chunk.'
+    error: (iss) =>
+      iss.input === undefined ? 'Incorrect type field for FLOW_UPSERT_ALL update chunk.' : undefined
   }),
   data: z.object(
     {
@@ -61,51 +65,61 @@ const flowUpsertAllUpdateChunkSchema = z.object({
       pos: positionSchema
     },
     {
-      required_error: 'Data field for update chunk required.'
+      error: (iss) =>
+        iss.input === undefined ? 'Data field for update chunk required.' : undefined
     }
   )
 });
 
 const flowDeleteUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_DELETE, {
-    required_error: 'Incorrect type field for FLOW_DELETE update chunk.'
+    error: (iss) =>
+      iss.input === undefined ? 'Incorrect type field for FLOW_DELETE update chunk.' : undefined
   }),
   data: z.object(
     {
-      id: z
-        .string({
-          required_error: 'ID field for FLOW_DELETE update chunk required.'
-        })
-        .uuid('ID field for FLOW_DELETE update chunk must be a UUID.')
+      id: z.uuid({
+        error: (iss) =>
+          iss.input === undefined
+            ? 'ID field for FLOW_DELETE update chunk required.'
+            : 'ID field for FLOW_DELETE update chunk must be a UUID.'
+      })
     },
     {
-      required_error: 'Data field for update chunk required.'
+      error: (iss) =>
+        iss.input === undefined ? 'Data field for update chunk required.' : undefined
     }
   )
 });
 
 const termModUpdateCourseFromExistingSchema = z.object({
   from: z.literal(UserDataUpdateChunkTERM_MODCourseDataFrom.EXISTING, {
-    required_error: 'Incorrect type for from field for existing FLOW_TERM_MOD from fragment.'
+    error: (iss) =>
+      iss.input === undefined
+        ? 'Incorrect type for from field for existing FLOW_TERM_MOD from fragment.'
+        : undefined
   }),
   data: z.object({
     tIndex: flowchartTermDataSchema.shape.tIndex,
     cIndex: z
       .number({
-        required_error: 'Course index is required.'
+        error: (iss) => (iss.input === undefined ? 'Course index is required.' : undefined)
       })
       .int({
-        message: 'Course index must be an integer.'
+        error: 'Course index must be an integer.'
       })
       .nonnegative({
-        message: 'Course index must not be negative.'
+        error: 'Course index must not be negative.'
       })
   })
 });
 
 const termModUpdateCourseFromNewSchema = z.object({
   from: z.literal(UserDataUpdateChunkTERM_MODCourseDataFrom.NEW, {
-    required_error: 'Incorrect type for from field for new FLOW_TERM_MOD from fragment.'
+    error: (iss) =>
+      iss.input === undefined
+        ? 'Incorrect type for from field for new FLOW_TERM_MOD from fragment.'
+        : undefined
   }),
   data: courseSchema
 });
@@ -114,72 +128,78 @@ const termModUpdateTermDataEntrySchema = z.discriminatedUnion(
   'from',
   [termModUpdateCourseFromExistingSchema, termModUpdateCourseFromNewSchema],
   {
-    errorMap: (issue, ctx) => {
-      if (issue.code === z.ZodIssueCode.invalid_union_discriminator) {
-        return {
-          message: 'Invalid valid for from field in FLOW_TERM_MOD update chunk termData entry.'
-        };
-      }
-
-      return {
-        message: ctx.defaultError
-      };
-    }
+    error: () => 'Incorrect type for from field in FLOW_TERM_MOD update chunk termData entry.'
   }
 );
 
 const termModUpdateTermDataFieldSchema = z.array(termModUpdateTermDataEntrySchema, {
-  required_error: 'Term data field required for FLOW_TERM_MOD update chunk.'
+  error: (iss) =>
+    iss.input === undefined ? 'Term data field required for FLOW_TERM_MOD update chunk.' : undefined
 });
 
 const termModUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_TERM_MOD, {
-    required_error: 'Incorrect type field for FLOW_TERM_MOD update chunk.'
+    error: (iss) =>
+      iss.input === undefined ? 'Incorrect type field for FLOW_TERM_MOD update chunk.' : undefined
   }),
   data: z.object(
     {
-      id: z
-        .string({
-          required_error: 'ID field for FLOW_TERM_MOD update chunk required.'
-        })
-        .uuid('ID field for FLOW_TERM_MOD update chunk must be a UUID.'),
+      id: z.uuid({
+        error: (iss) =>
+          iss.input === undefined
+            ? 'ID field for FLOW_TERM_MOD update chunk required.'
+            : 'ID field for FLOW_TERM_MOD update chunk must be a UUID.'
+      }),
       tIndex: flowchartTermDataSchema.shape.tIndex,
       termData: termModUpdateTermDataFieldSchema
     },
     {
-      required_error: 'Data field for update chunk required.'
+      error: (iss) =>
+        iss.input === undefined ? 'Data field for update chunk required.' : undefined
     }
   )
 });
 
 const addTermsUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_TERMS_ADD, {
-    required_error: 'Incorrect type field for FLOW_TERMS_ADD update chunk.'
+    error: (iss) =>
+      iss.input === undefined ? 'Incorrect type field for FLOW_TERMS_ADD update chunk.' : undefined
   }),
   data: z.object({
-    id: z
-      .string({
-        required_error: 'ID field for FLOW_TERMS_ADD update chunk required.'
-      })
-      .uuid('ID field for FLOW_TERMS_ADD update chunk must be a UUID.'),
+    id: z.uuid({
+      error: (iss) =>
+        iss.input === undefined
+          ? 'ID field for FLOW_TERMS_ADD update chunk required.'
+          : 'ID field for FLOW_TERMS_ADD update chunk must be a UUID.'
+    }),
     tIndexes: z.array(flowchartTermDataSchema.shape.tIndex, {
-      required_error: 'tIndexes field is required for FLOW_TERMS_ADD update chunk.'
+      error: (iss) =>
+        iss.input === undefined
+          ? 'tIndexes field is required for FLOW_TERMS_ADD update chunk.'
+          : undefined
     })
   })
 });
 
 const deleteTermsUpdateChunkSchema = z.object({
   type: z.literal(UserDataUpdateChunkType.FLOW_TERMS_DELETE, {
-    required_error: 'Incorrect type field for FLOW_TERMS_DELETE update chunk.'
+    error: (iss) =>
+      iss.input === undefined
+        ? 'Incorrect type field for FLOW_TERMS_DELETE update chunk.'
+        : undefined
   }),
   data: z.object({
-    id: z
-      .string({
-        required_error: 'ID field for FLOW_TERMS_DELETE update chunk required.'
-      })
-      .uuid('ID field for FLOW_TERMS_DELETE update chunk must be a UUID.'),
+    id: z.uuid({
+      error: (iss) =>
+        iss.input === undefined
+          ? 'ID field for FLOW_TERMS_DELETE update chunk required.'
+          : 'ID field for FLOW_TERMS_DELETE update chunk must be a UUID.'
+    }),
     tIndexes: z.array(flowchartTermDataSchema.shape.tIndex, {
-      required_error: 'tIndexes field is required for FLOW_TERMS_DELETE update chunk.'
+      error: (iss) =>
+        iss.input === undefined
+          ? 'tIndexes field is required for FLOW_TERMS_DELETE update chunk.'
+          : undefined
     })
   })
 });

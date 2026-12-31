@@ -56,7 +56,7 @@ test.describe('feedback page tests', () => {
     await page.getByRole('button', { name: 'Submit Feedback' }).click();
 
     await expect(page.locator('#emailError')).toBeVisible();
-    await expect(page.locator('#emailError')).toHaveText('Email must be a valid email address.');
+    await expect(page.locator('#emailError')).toHaveText('Email address must be valid.');
   });
 
   test('feedback succeeds with valid email', async ({ page }) => {

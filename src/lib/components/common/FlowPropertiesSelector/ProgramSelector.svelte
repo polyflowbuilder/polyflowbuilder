@@ -117,7 +117,7 @@
     ) {
       dispatch('fetchingDataUpdate', true);
       const res = await fetch(
-        `/api/data/queryAvailablePrograms?catalog=${progCatalogYear}&majorName=${majorName}`
+        `/api/data/queryAvailablePrograms?queryType=byMajor&catalog=${progCatalogYear}&majorName=${majorName}`
       );
       const resJson = (await res.json()) as {
         message: string;

@@ -1,4 +1,5 @@
 import argon2 from 'argon2';
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { SESSION_MAX_AGE } from '$lib/server/config/envConfig';
@@ -68,7 +69,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
         );
       }
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {

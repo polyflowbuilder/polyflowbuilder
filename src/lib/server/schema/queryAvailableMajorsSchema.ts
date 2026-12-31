@@ -8,6 +8,6 @@ export const queryAvailableMajorsSchema = z.object(
     })
   },
   {
-    required_error: 'Query field is required.'
+    error: (iss) => (iss.input === undefined ? 'Query field is required.' : undefined)
   }
 );

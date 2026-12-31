@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { updateUserFlowchartsSchema } from '$lib/server/schema/updateUserFlowchartsSchema';
@@ -62,7 +63,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
         );
       }
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {

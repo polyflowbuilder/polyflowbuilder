@@ -28,7 +28,9 @@ export const actions: Actions = {
         }
         case 400: {
           const resData = (await res.json()) as {
-            validationErrors: z.inferFlattenedErrors<typeof loginValidationSchema>['fieldErrors'];
+            validationErrors: z.core.$ZodFlattenedError<
+              z.output<typeof loginValidationSchema>
+            >['fieldErrors'];
           };
           return fail(400, {
             data: {

@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { generateFlowchart } from '$lib/server/util/flowDataUtil';
@@ -87,7 +88,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         })
       });
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {

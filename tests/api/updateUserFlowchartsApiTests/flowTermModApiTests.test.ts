@@ -203,7 +203,9 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
     const expectedResponseBody = {
       message: 'Invalid input received.',
       validationErrors: {
-        updateChunks: ['Invalid valid for from field in FLOW_TERM_MOD update chunk termData entry.']
+        updateChunks: [
+          'Incorrect type for from field in FLOW_TERM_MOD update chunk termData entry.'
+        ]
       }
     };
 

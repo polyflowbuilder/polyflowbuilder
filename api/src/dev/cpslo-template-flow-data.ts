@@ -272,7 +272,7 @@ async function _updateTemplateFlowchartsToLatestDataVersion() {
         const validatedTemplateFlowData = flowchartValidationSchema.parse(templateFlowDataFile);
 
         const updatedTemplateFlowData = updateFlowchartDataModel(
-          '11111111-1111-1111-1111-111111111111',
+          '00000000-0000-0000-0000-000000000000',
           validatedTemplateFlowData
         );
         fs.writeFileSync(f, JSON.stringify(updatedTemplateFlowData, null, 2));

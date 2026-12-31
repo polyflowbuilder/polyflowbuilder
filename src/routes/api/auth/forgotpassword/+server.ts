@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { startPWResetRoutine } from '$lib/server/util/pwResetUtil';
@@ -25,7 +26,7 @@ export const POST: RequestHandler = async ({ request }) => {
         }
       );
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {

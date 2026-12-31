@@ -32,8 +32,8 @@ export const actions: Actions = {
         case 400: {
           const resBody = (await res.json()) as {
             message: string;
-            validationErrors?: z.inferFlattenedErrors<
-              typeof registerValidationSchema
+            validationErrors?: z.core.$ZodFlattenedError<
+              z.output<typeof registerValidationSchema>
             >['fieldErrors'];
           };
           if (resBody.message === 'An account with this email already exists.') {

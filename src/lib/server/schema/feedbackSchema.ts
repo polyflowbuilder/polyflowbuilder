@@ -1,25 +1,23 @@
-import { FEEDBACK_MESSAGE_MAX_LENGTH } from '$lib/common/config/feedbackConfig';
 import { z } from 'zod';
+import { emailSchema } from '$lib/server/schema/common';
+import { FEEDBACK_MESSAGE_MAX_LENGTH } from '$lib/common/config/feedbackConfig';
 
 // validation schema for feedback
 export const feedbackValidationSchema = z.object({
   subject: z.enum(['General Comment', 'Issue', 'Feature Request', 'Other'], {
-    required_error: 'Subject field is required.',
-    invalid_type_error: 'Invalid subject selected.'
+    error: (iss) =>
+      iss.input === undefined ? 'Subject field is required.' : 'Invalid subject selected.'
   }),
-  email: z
-    .string({ required_error: 'Email field is required.' })
-    .email({
-      message: 'Email must be a valid email address.'
-    })
-    .or(z.literal('')),
+  email: emailSchema.or(z.literal('')),
   feedback: z
-    .string({ required_error: 'Feedback text is required.' })
+    .string({
+      error: (iss) => (iss.input === undefined ? 'Feedback text is required.' : undefined)
+    })
     .min(1, {
-      message: 'Cannot submit empty feedback.'
+      error: 'Cannot submit empty feedback.'
     })
     .max(FEEDBACK_MESSAGE_MAX_LENGTH, {
-      message: `Feedback message too long, ${FEEDBACK_MESSAGE_MAX_LENGTH.toString()} character max.`
+      error: `Feedback message too long, ${FEEDBACK_MESSAGE_MAX_LENGTH.toString()} character max.`
     })
 });
 
