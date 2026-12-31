@@ -40,24 +40,19 @@ test.describe('queryAvailableProgramsTests tests', () => {
     expect(await res.json()).toStrictEqual(expectedResponseBody);
   });
 
-  test('program query with invalid combination of parameters has correct response', async ({
+  test('program query with invalid queryType or extra params has correct response', async ({
     request
   }) => {
     await performLoginBackend(request, userEmail, 'test');
 
-    // id+major
+    // legacy untagged mix of id + major params
     const res1 = await request.get(
       '/api/data/queryAvailablePrograms?id=c888a952-751b-4879-afa7-45dd17ba5804&majorName=test'
     );
 
-    // id+major+catalog
+    // unrecognized queryType value
     const res2 = await request.get(
-      '/api/data/queryAvailablePrograms?id=c888a952-751b-4879-afa7-45dd17ba5804&majorName=test&catalog=2015-2017'
-    );
-
-    // id+catalog
-    const res3 = await request.get(
-      '/api/data/queryAvailablePrograms?id=c888a952-751b-4879-afa7-45dd17ba5804&catalog=2015-2017'
+      '/api/data/queryAvailablePrograms?queryType=bogus&id=c888a952-751b-4879-afa7-45dd17ba5804'
     );
 
     const expectedResponseBody = {
@@ -69,16 +64,29 @@ test.describe('queryAvailableProgramsTests tests', () => {
 
     expect(res1.status()).toBe(400);
     expect(res2.status()).toBe(400);
-    expect(res3.status()).toBe(400);
     expect(await res1.json()).toStrictEqual(expectedResponseBody);
     expect(await res2.json()).toStrictEqual(expectedResponseBody);
-    expect(await res3.json()).toStrictEqual(expectedResponseBody);
+
+    // extra param alongside a valid queryType
+    const res3 = await request.get(
+      '/api/data/queryAvailablePrograms?queryType=byId&id=c888a952-751b-4879-afa7-45dd17ba5804&majorName=test'
+    );
+
+    expect(res3.status()).toBe(400);
+    expect(await res3.json()).toStrictEqual({
+      message: 'Invalid input received.',
+      validationErrors: {
+        query: ['Invalid query for available programs.']
+      }
+    });
   });
 
   test('program query with invalid id format handled correctly', async ({ request }) => {
     await performLoginBackend(request, userEmail, 'test');
 
-    const res = await request.get('/api/data/queryAvailablePrograms?id=thisisnotauuid');
+    const res = await request.get(
+      '/api/data/queryAvailablePrograms?queryType=byId&id=thisisnotauuid'
+    );
 
     const expectedResponseBody = {
       message: 'Invalid input received.',
@@ -94,7 +102,9 @@ test.describe('queryAvailableProgramsTests tests', () => {
   test('program query with invalid majorName format handled correctly', async ({ request }) => {
     await performLoginBackend(request, userEmail, 'test');
 
-    const res = await request.get('/api/data/queryAvailablePrograms?catalog=2015-2017&majorName=');
+    const res = await request.get(
+      '/api/data/queryAvailablePrograms?queryType=byMajor&catalog=2015-2017&majorName='
+    );
 
     const expectedResponseBody = {
       message: 'Invalid input received.',
@@ -110,13 +120,17 @@ test.describe('queryAvailableProgramsTests tests', () => {
   test('program query with invalid catalog format handled correctly', async ({ request }) => {
     await performLoginBackend(request, userEmail, 'test');
 
-    const res1 = await request.get('/api/data/queryAvailablePrograms?majorName=test&catalog=test');
-    const res2 = await request.get('/api/data/queryAvailablePrograms?majorName=test&catalog=15-17');
+    const res1 = await request.get(
+      '/api/data/queryAvailablePrograms?queryType=byMajor&majorName=test&catalog=test'
+    );
+    const res2 = await request.get(
+      '/api/data/queryAvailablePrograms?queryType=byMajor&majorName=test&catalog=15-17'
+    );
     const res3 = await request.get(
-      '/api/data/queryAvailablePrograms?majorName=test&catalog=2015-test'
+      '/api/data/queryAvailablePrograms?queryType=byMajor&majorName=test&catalog=2015-test'
     );
     const res4 = await request.get(
-      '/api/data/queryAvailablePrograms?majorName=test&catalog=2017-2015'
+      '/api/data/queryAvailablePrograms?queryType=byMajor&majorName=test&catalog=2017-2015'
     );
 
     const expectedResponseBody = {
@@ -140,7 +154,7 @@ test.describe('queryAvailableProgramsTests tests', () => {
     await performLoginBackend(request, userEmail, 'test');
 
     const res = await request.get(
-      '/api/data/queryAvailablePrograms?id=0017f92d-d73f-4819-9d59-8c658cd29be5'
+      '/api/data/queryAvailablePrograms?queryType=byId&id=0017f92d-d73f-4819-9d59-8c658cd29be5'
     );
 
     const expectedResponseBody = {
@@ -166,7 +180,7 @@ test.describe('queryAvailableProgramsTests tests', () => {
     await performLoginBackend(request, userEmail, 'test');
 
     const res = await request.get(
-      '/api/data/queryAvailablePrograms?id=c888a952-751b-4879-afa7-45dd17ba5804'
+      '/api/data/queryAvailablePrograms?queryType=byId&id=c888a952-751b-4879-afa7-45dd17ba5804'
     );
 
     const expectedResponseBody = {
@@ -182,7 +196,7 @@ test.describe('queryAvailableProgramsTests tests', () => {
     await performLoginBackend(request, userEmail, 'test');
 
     const res = await request.get(
-      '/api/data/queryAvailablePrograms?catalog=2015-2017&majorName=Computer Science'
+      '/api/data/queryAvailablePrograms?queryType=byMajor&catalog=2015-2017&majorName=Computer Science'
     );
 
     const expectedResponseBody = {
@@ -217,7 +231,7 @@ test.describe('queryAvailableProgramsTests tests', () => {
     await performLoginBackend(request, userEmail, 'test');
 
     const res = await request.get(
-      '/api/data/queryAvailablePrograms?catalog=2015-2017&majorName=nice'
+      '/api/data/queryAvailablePrograms?queryType=byMajor&catalog=2015-2017&majorName=nice'
     );
 
     const expectedResponseBody = {
@@ -230,7 +244,7 @@ test.describe('queryAvailableProgramsTests tests', () => {
   });
 
   test('401 case handled properly', async ({ request }) => {
-    const res = await request.get('/api/data/queryAvailablePrograms?id=test');
+    const res = await request.get('/api/data/queryAvailablePrograms?queryType=byId&id=test');
     const resData = (await res.json()) as unknown;
 
     expect(res.ok()).toBeFalsy();

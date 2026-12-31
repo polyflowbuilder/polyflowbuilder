@@ -31,7 +31,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     if (parseResults.success) {
       let results: Program[] = [];
 
-      if ('id' in parseResults.data.query) {
+      if (parseResults.data.query.queryType === 'byId') {
         // TODO: enable ability to fetch multiple programs?
         results = await getProgramsFromIds([parseResults.data.query.id]);
       } else {
