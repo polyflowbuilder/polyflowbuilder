@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { getUserFlowcharts } from '$lib/server/db/flowchart';
@@ -74,7 +75,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         status: 200
       });
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
       return json(
         {
