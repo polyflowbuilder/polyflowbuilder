@@ -1,4 +1,4 @@
-import { z } from 'zod/v3';
+import { z } from 'zod';
 import { catalogSchema } from '$lib/server/schema/common';
 
 export const queryAvailableMajorsSchema = z.object(
@@ -8,6 +8,6 @@ export const queryAvailableMajorsSchema = z.object(
     })
   },
   {
-    required_error: 'Query field is required.'
+    error: (iss) => (iss.input === undefined ? 'Query field is required.' : undefined)
   }
 );

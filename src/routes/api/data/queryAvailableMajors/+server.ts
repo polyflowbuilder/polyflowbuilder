@@ -1,3 +1,4 @@
+import { z } from 'zod';
 import { json } from '@sveltejs/kit';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import { queryAvailableMajorsSchema } from '$lib/server/schema/queryAvailableMajorsSchema';
@@ -34,7 +35,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         results
       });
     } else {
-      const { fieldErrors: validationErrors } = parseResults.error.flatten();
+      const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
       return json(
         {
           message: 'Invalid input received.',
