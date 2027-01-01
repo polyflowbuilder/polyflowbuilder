@@ -68,7 +68,9 @@
     "vitest": "^5.1.0"
   },
   "imports": {
-    "#lib/*": "./src/lib/*"
+    "#lib/*": "./src/lib/*",
+    "#src/*": "./src/*",
+    "#api/*": "./api/*"
   },
   "type": "module",
   "dependencies": {
