@@ -135,7 +135,7 @@
           alreadySelectedProgramIds={programIdInputs.filter((id, j) => id && j !== i)}
           {i}
           {fetchingData}
-          on:programIdUpdate={(e) => {
+          on:programIdUpdate={(e: CustomEvent<string>) => {
             programIdUpdateEventHandler(e, i);
           }}
           on:deleteProgram={deleteProgramEventHandler}

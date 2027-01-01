@@ -4,7 +4,6 @@ import { prisma } from '$lib/server/db/prisma';
 import { initLogger } from '$lib/common/config/loggerConfig';
 import type { User } from '@prisma/client';
 import type { TokenType } from '@prisma/client';
-import type { PrismaClient } from '@prisma/client';
 
 const logger = initLogger('DB/Token');
 
@@ -90,7 +89,7 @@ export async function validateToken(
 export async function clearTokensByEmail(
   email: string,
   type: TokenType,
-  prismaClient: PrismaClient = prisma
+  prismaClient = prisma
 ): Promise<void> {
   await prismaClient.token.deleteMany({
     where: {

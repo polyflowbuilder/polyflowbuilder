@@ -1,5 +1,8 @@
 {
   "extends": "./.svelte-kit/tsconfig.json",
+  // lets TypeScript 7.1 (@typescript/native, used via svelte-check --tsgo)
+  // type check .svelte files by mapping them through svelte2tsx
+  "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
   "compilerOptions": {
     "allowJs": true,
     "checkJs": true,
