@@ -1,6 +1,6 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import CourseItem from '../../FlowEditor/CourseItem.svelte';
+  import CourseItem from '#lib/components/Flows/FlowEditor/CourseItem.svelte';
   import MutableForEachContainer from '#lib/components/common/MutableForEachContainer.svelte';
   import CourseSearchOptionsSelector from './CourseSearchOptionsSelector.svelte';
   import { tooltip } from '#lib/client/util/tooltipUtil';

@@ -5,7 +5,8 @@
     // imports-field targets, so extensionless `#lib` specifiers need a paths
     // entry here too (mirroring the root tsconfig).
     "paths": {
-      "#lib/*": ["../../src/lib/*"]
+      "#lib/*": ["../../src/lib/*"],
+      "#api/*": ["../../api/*"]
     },
     "esModuleInterop": true,
     "isolatedModules": true,

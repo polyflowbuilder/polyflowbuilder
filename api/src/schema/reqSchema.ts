@@ -3,7 +3,7 @@ import type { APICourse } from '@prisma/client';
 
 // schema tightly couples w/ allCourseData bc don't know how to pass this data
 // into the schema validator otherwise
-import { allCourseData } from '../validation/validate-course-requisites';
+import { allCourseData } from '#api/src/validation/validate-course-requisites';
 
 // helper functions from old pfb2.0
 function setCharAt(str: string, index: number, chr: string) {

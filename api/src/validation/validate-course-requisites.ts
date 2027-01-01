@@ -1,7 +1,7 @@
 import fs from 'fs';
 
-import { apiRoot } from '../dev/common';
-import { requisiteValidationSchema } from '../schema/reqSchema';
+import { apiRoot } from '#api/src/dev/common';
+import { requisiteValidationSchema } from '#api/src/schema/reqSchema';
 
 import type { APICourse, CourseRequisite } from '@prisma/client';
 

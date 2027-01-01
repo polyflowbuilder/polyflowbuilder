@@ -1,8 +1,8 @@
 import { v4 as uuid } from 'uuid';
-import { selectedCourses } from '../stores/UIDataStore';
+import { selectedCourses } from '#lib/client/stores/UIDataStore';
 import { FLOW_NAME_MAX_LENGTH } from '#lib/common/config/flowDataConfig';
 import { submitUserDataUpdateChunk } from './mutateUserDataUtilClient';
-import { UPDATE_CHUNK_DELAY_TIME_MS } from '../config/editorConfig';
+import { UPDATE_CHUNK_DELAY_TIME_MS } from '#lib/client/config/editorConfig';
 import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } from '#lib/types';
 import type { Course, Flowchart, Term } from '#lib/common/schema/flowchartSchema';
 

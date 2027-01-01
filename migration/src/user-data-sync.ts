@@ -3,7 +3,7 @@
 import path from 'path';
 import fs from 'fs';
 import { z } from 'zod';
-import { getFiles } from '../../api/src/dev/common';
+import { getFiles } from '#api/src/dev/common';
 import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
 import { convertFlowchartToDBFlowchart } from '#lib/server/util/flowDataUtil';
 import { PrismaClient } from '@prisma/client';

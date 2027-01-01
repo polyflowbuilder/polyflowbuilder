@@ -3,7 +3,7 @@
 import fs from 'fs';
 import path from 'path';
 import * as apiDataConfig from '#lib/server/config/apiDataConfig';
-import { getFiles } from '../../api/src/dev/common';
+import { getFiles } from '#api/src/dev/common';
 import { v4 as uuid } from 'uuid';
 import { updateFlowchartDataModel } from '#lib/server/util/userDataModelSync';
 import type { User } from '@prisma/client';

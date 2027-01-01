@@ -5,7 +5,7 @@
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
   import { AlertError } from '#lib/components/common';
-  import type { ActionData, PageData } from './$types.js';
+  import type { ActionData, PageData } from './$types';
 
   export let form: ActionData;
   export let data: PageData;
