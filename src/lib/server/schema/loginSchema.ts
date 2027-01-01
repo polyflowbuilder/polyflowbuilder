@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailSchema } from '$lib/server/schema/common';
+import { emailSchema } from '#lib/server/schema/common';
 
 // validation schema for user login data
 export const loginValidationSchema = z.object({

@@ -1,5 +1,5 @@
-import { initLogger } from '$lib/common/config/loggerConfig';
-import type { EmailTemplateData } from '$lib/types/emailTemplateTypes';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import type { EmailTemplateData } from '#lib/types/emailTemplateTypes';
 
 const logger = initLogger('Util/EmailUtil');
 

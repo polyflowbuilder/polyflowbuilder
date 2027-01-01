@@ -1,12 +1,12 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
-import { generateCourseCacheFlowcharts } from '$lib/server/util/courseCacheUtil';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
+import { generateCourseCacheFlowcharts } from '#lib/server/util/courseCacheUtil';
 import {
   createCourseCacheFromEntries,
   verifyCourseCacheStrictEquality
 } from '$test/util/courseCacheUtil';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { ProgramCache } from '$lib/types';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { ProgramCache } from '#lib/types';
 
 // init API data
 await apiDataConfig.init();

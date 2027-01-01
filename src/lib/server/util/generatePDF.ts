@@ -6,15 +6,15 @@
 
 import ejs from 'ejs';
 import puppeteer from 'puppeteer';
-import pdfTemplateString from '$lib/../../api/data/flows/exports/flowexport.ejs?raw';
-import { generateTermString } from '$lib/common/util/flowTermUtilCommon';
+import pdfTemplateString from '#api/data/flows/exports/flowexport.ejs?raw';
+import { generateTermString } from '#lib/common/util/flowTermUtilCommon';
 import {
   getCourseFromCourseCache,
   computeCourseDisplayValues
-} from '$lib/common/util/courseDataUtilCommon';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache, ProgramCache } from '$lib/types';
-import type { FlowchartPDFData, FlowchartPDFTermData } from '$lib/types/generatePDFTypes';
+} from '#lib/common/util/courseDataUtilCommon';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache, ProgramCache } from '#lib/types';
+import type { FlowchartPDFData, FlowchartPDFTermData } from '#lib/types/generatePDFTypes';
 
 export function extractPDFDataFromFlowchart(
   flowchart: Flowchart,

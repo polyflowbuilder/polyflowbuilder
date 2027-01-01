@@ -1,14 +1,14 @@
 // performs any server-side user data mutation before sending data to client.
 // currently just includes updating flow data model versions before sending to client
 
-import { apiData } from '$lib/server/config/apiDataConfig';
+import { apiData } from '#lib/server/config/apiDataConfig';
 import { v4 as uuid } from 'uuid';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { dataModelVersion } from '$lib/common/schema/flowchartSchema';
-import { generateFlowHash } from '$lib/common/util/flowDataUtilCommon';
-import { FLOW_NAME_MAX_LENGTH } from '$lib/common/config/flowDataConfig';
-import { computeTermUnits, computeTotalUnits } from '$lib/common/util/unitCounterUtilCommon';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { dataModelVersion } from '#lib/common/schema/flowchartSchema';
+import { generateFlowHash } from '#lib/common/util/flowDataUtilCommon';
+import { FLOW_NAME_MAX_LENGTH } from '#lib/common/config/flowDataConfig';
+import { computeTermUnits, computeTotalUnits } from '#lib/common/util/unitCounterUtilCommon';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 const logger = initLogger('Util/UserDataModelSync');
 

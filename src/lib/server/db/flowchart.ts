@@ -1,12 +1,12 @@
 import { Prisma } from '@prisma/client';
-import { prisma } from '$lib/server/db/prisma';
-import { initLogger } from '$lib/common/config/loggerConfig';
+import { prisma } from '#lib/server/db/prisma';
+import { initLogger } from '#lib/common/config/loggerConfig';
 import {
   convertDBFlowchartToFlowchart,
   convertFlowchartToDBFlowchart
-} from '$lib/server/util/flowDataUtil';
+} from '#lib/server/util/flowDataUtil';
 import type { Program } from '@prisma/client';
-import type { MutateFlowchartData } from '$lib/types';
+import type { MutateFlowchartData } from '#lib/types';
 
 const logger = initLogger('DB/Flowchart');
 

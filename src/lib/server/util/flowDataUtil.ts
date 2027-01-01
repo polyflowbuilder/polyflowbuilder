@@ -1,22 +1,22 @@
-import { COLORS } from '$lib/common/config/colorConfig';
+import { COLORS } from '#lib/common/config/colorConfig';
 import { v4 as uuid } from 'uuid';
-import { getTemplateFlowcharts } from '$lib/server/db/templateFlowchart';
-import { generateCourseCacheFlowcharts } from '$lib/server/util/courseCacheUtil';
-import { computeTermUnits, computeTotalUnits } from '$lib/common/util/unitCounterUtilCommon';
+import { getTemplateFlowcharts } from '#lib/server/db/templateFlowchart';
+import { generateCourseCacheFlowcharts } from '#lib/server/util/courseCacheUtil';
+import { computeTermUnits, computeTotalUnits } from '#lib/common/util/unitCounterUtilCommon';
 import {
   generateFlowHash,
   getCatalogFromProgramID,
   mergeFlowchartsCourseData
-} from '$lib/common/util/flowDataUtilCommon';
+} from '#lib/common/util/flowDataUtilCommon';
 import {
   FLOW_NOTES_MAX_LENGTH,
   FLOW_DEFAULT_TERM_DATA,
   CURRENT_FLOW_DATA_VERSION
-} from '$lib/common/config/flowDataConfig';
+} from '#lib/common/config/flowDataConfig';
 import type { DBFlowchart } from '@prisma/client';
-import type { GenerateFlowchartData } from '$lib/server/schema/generateFlowchartSchema';
-import type { Course, Flowchart, Term } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache, MutateFlowchartData, ProgramCache } from '$lib/types';
+import type { GenerateFlowchartData } from '#lib/server/schema/generateFlowchartSchema';
+import type { Course, Flowchart, Term } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache, MutateFlowchartData, ProgramCache } from '#lib/types';
 
 export function convertDBFlowchartToFlowchart(flowchart: DBFlowchart): MutateFlowchartData {
   const {
