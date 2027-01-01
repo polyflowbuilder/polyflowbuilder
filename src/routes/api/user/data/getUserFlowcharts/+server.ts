@@ -1,11 +1,10 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { getUserFlowcharts } from '$lib/server/db/flowchart';
-import { getUserFlowchartsSchema } from '$lib/server/schema/getUserFlowchartsSchema';
-import { generateCourseCacheFlowcharts } from '$lib/server/util/courseCacheUtil';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { ProgramCache } from '$lib/types';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { getUserFlowcharts } from '#lib/server/db/flowchart';
+import { getUserFlowchartsSchema } from '#lib/server/schema/getUserFlowchartsSchema';
+import { generateCourseCacheFlowcharts } from '#lib/server/util/courseCacheUtil';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { ProgramCache } from '#lib/types';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/user/data/getUserFlowcharts)');
@@ -14,7 +13,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure user is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Request was unauthenticated. Please authenticate and try again.'
         },
@@ -49,7 +48,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         }
       });
 
-      return json({
+      return Response.json({
         message: 'User flowchart retrieval successful.',
         flowcharts,
         ...(parseResults.data.includeCourseCache && {
@@ -66,7 +65,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -78,7 +77,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while fetching user flowcharts, please try again a bit later.'
       },

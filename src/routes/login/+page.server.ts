@@ -1,10 +1,10 @@
-import { initLogger } from '$lib/common/config/loggerConfig';
+import { initLogger } from '#lib/common/config/loggerConfig';
 import { fail, redirect } from '@sveltejs/kit';
-import { redirectIfAuthenticated } from '$lib/server/util/authUtil';
+import { redirectIfAuthenticated } from '#lib/server/util/authUtil';
 import type { z } from 'zod';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
-import type { UserLoginData, loginValidationSchema } from '$lib/server/schema/loginSchema';
+import type { UserLoginData, loginValidationSchema } from '#lib/server/schema/loginSchema';
 
 const logger = initLogger('ServerRouteHandler (/login)');
 

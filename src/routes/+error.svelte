@@ -1,13 +1,13 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
   import { faExclamationTriangle, faExclamationCircle } from '@fortawesome/free-solid-svg-icons';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
 </script>
 
 <main class="container mx-auto text-center p-40 h-full">
   <div>
-    {#if $page.error?.message === 'Not Found'}
+    {#if page.error?.message === 'Not Found'}
       <div class="notFoundExclamation pb-4">
         <Fa icon={faExclamationTriangle} style="margin: auto;" />
       </div>

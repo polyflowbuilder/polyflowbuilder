@@ -1,9 +1,9 @@
 <script lang="ts">
-  import '$src/routes/layout.css';
+  import './layout.css';
   import { onMount } from 'svelte';
-  import { version } from '$app/environment';
-  import { Footer, Header } from '$lib/components/common';
-  import { PUBLIC_PFB_ANALYTICS_ID } from '$env/static/public';
+  import { version } from '$app/env';
+  import { Footer, Header } from '#lib/components/common';
+  import { PUBLIC_PFB_ANALYTICS_ID } from '$app/env/public';
 
   onMount(() => {
     console.log(

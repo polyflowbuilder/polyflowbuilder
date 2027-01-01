@@ -1,6 +1,5 @@
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { getStartYears } from '$lib/server/db/startYear';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { getStartYears } from '#lib/server/db/startYear';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/data/getAvailableStartYears)');
@@ -9,7 +8,7 @@ export const GET: RequestHandler = async ({ locals }) => {
   try {
     // ensure request is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Request must be authenticated.'
         },
@@ -20,12 +19,12 @@ export const GET: RequestHandler = async ({ locals }) => {
     }
 
     // return the data
-    return json({
+    return Response.json({
       startYears: await getStartYears()
     });
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message:
           'An error occurred while fetching available start years, please try again a bit later.'

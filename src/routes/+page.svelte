@@ -1,8 +1,8 @@
 <script>
   import { resolve } from '$app/paths';
-  import { HomeCarousel } from '$lib/components/Home';
-  import { homeCarouselImageData } from '$lib/common/config/homeCarouselConfig';
-  import { PUBLIC_PFB_DISCORD_LINK } from '$env/static/public';
+  import { HomeCarousel } from '#lib/components/Home';
+  import { homeCarouselImageData } from '#lib/common/config/homeCarouselConfig';
+  import { PUBLIC_PFB_DISCORD_LINK } from '$app/env/public';
 </script>
 
 <main class="container mx-auto text-center">

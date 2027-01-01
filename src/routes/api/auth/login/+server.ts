@@ -1,11 +1,10 @@
 import argon2 from 'argon2';
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { SESSION_MAX_AGE } from '$lib/server/config/envConfig';
-import { loginValidationSchema } from '$lib/server/schema/loginSchema';
-import { upsertToken, clearTokensByEmail } from '$lib/server/db/token';
-import { getUserByEmail, updateUser, deleteUser } from '$lib/server/db/user';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { SESSION_MAX_AGE } from '#lib/server/config/envConfig';
+import { loginValidationSchema } from '#lib/server/schema/loginSchema';
+import { upsertToken, clearTokensByEmail } from '#lib/server/db/token';
+import { getUserByEmail, updateUser, deleteUser } from '#lib/server/db/user';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/auth/login)');
@@ -20,7 +19,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
       // user existence + password auth
       const user = await getUserByEmail(parseResults.data.email);
       if (!user || !(await argon2.verify(user.password, parseResults.data.password))) {
-        return json(
+        return Response.json(
           {
             message: 'Incorrect email address or password.'
           },
@@ -48,7 +47,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
 
         logger.info('login attempt for user', parseResults.data.email, 'successful');
 
-        return json(
+        return Response.json(
           {
             message: 'User authentication successful.'
           },
@@ -59,7 +58,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
       } else {
         logger.error('an error occurred while creating session');
 
-        return json(
+        return Response.json(
           {
             message: 'An error occurred while creating the user session, please try again later.'
           },
@@ -71,7 +70,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -84,7 +83,7 @@ export const POST: RequestHandler = async ({ request, cookies }) => {
   } catch (error) {
     logger.error('an internal error occurred', error);
 
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while authenticating user, please try again later.'
       },
@@ -116,7 +115,7 @@ export const DELETE: RequestHandler = async ({ url, locals, cookies }) => {
         }.`
       );
 
-      return json(
+      return Response.json(
         {
           message: `User successfully logged out${
             deleteAcc ? ' and account has been deleted' : ''
@@ -129,7 +128,7 @@ export const DELETE: RequestHandler = async ({ url, locals, cookies }) => {
     } else {
       logger.warn('Attempted logout on nonexistent session');
 
-      return json(
+      return Response.json(
         {
           message: 'The session either does not exist or is not valid.'
         },
@@ -141,7 +140,7 @@ export const DELETE: RequestHandler = async ({ url, locals, cookies }) => {
   } catch (error) {
     logger.error('an internal error occurred', error);
 
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while deleting user account, please try again later.'
       },
