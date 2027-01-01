@@ -56,7 +56,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .flowInfoPanel.card {
     @apply shadow-sm border-base-300 ml-2 mt-0 rounded-xs;

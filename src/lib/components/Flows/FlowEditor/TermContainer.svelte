@@ -120,7 +120,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .termContainerHeader {
     height: 2rem;

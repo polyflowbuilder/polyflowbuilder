@@ -69,7 +69,7 @@
   },
   "imports": {
     "#lib/*": "./src/lib/*",
-    "#src/*": "./src/*",
+    "#app.css": "./src/app.css",
     "#api/*": "./api/*",
     "#test/*": "./tests/*"
   },

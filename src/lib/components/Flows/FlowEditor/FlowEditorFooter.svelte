@@ -176,7 +176,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .unitCounterSquare {
     @apply border border-neutral/62.5;

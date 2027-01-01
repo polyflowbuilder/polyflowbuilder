@@ -1,5 +1,5 @@
 <script lang="ts">
-  import './layout.css';
+  import '../app.css';
   import { onMount } from 'svelte';
   import { version } from '$app/env';
   import { Footer, Header } from '#lib/components/common';

@@ -57,7 +57,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .courseItem {
     border: 1px solid rgba(128, 128, 128, 0.375);

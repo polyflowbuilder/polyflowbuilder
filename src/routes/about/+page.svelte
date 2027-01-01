@@ -44,7 +44,7 @@
 </main>
 
 <style>
-  @reference '../layout.css';
+  @reference '#app.css';
 
   p {
     @apply my-6 mx-4;

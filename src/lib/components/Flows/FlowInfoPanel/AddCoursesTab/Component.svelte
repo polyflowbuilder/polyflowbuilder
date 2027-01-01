@@ -160,7 +160,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .invalidSearchIcon {
     @apply text-red-600;

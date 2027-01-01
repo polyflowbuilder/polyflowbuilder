@@ -64,7 +64,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .card {
     transition: background 0.15s ease-in;

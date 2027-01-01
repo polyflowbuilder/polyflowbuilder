@@ -30,7 +30,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .flowViewer.card {
     @apply shadow-sm border-base-300 mx-2 mt-0 rounded-xs;

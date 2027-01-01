@@ -78,7 +78,7 @@
 </div>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .pseudoHidden {
     @apply text-white select-none;

@@ -79,7 +79,7 @@
 </a>
 
 <style>
-  @reference '#src/routes/layout.css';
+  @reference '#app.css';
 
   .colorSelectorSquare {
     @apply rounded-xs border border-neutral/62.5;
