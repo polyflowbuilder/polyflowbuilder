@@ -49,6 +49,15 @@
     return outputInternalItemsData;
   }
 
+  // re-dispatch the inner component's itemEvent instead of forwarding it with
+  // a bare `on:itemEvent` on <svelte:component>: svelte2tsx (0.7.68) generates
+  // unparseable TS for bare event forwarding on svelte:component (it leaks the
+  // `svelte:component` internal name into the generated code), which breaks the
+  // TS 7.1 content mapper. Listeners receive the same event detail either way.
+  function forwardItemEvent(event: CustomEvent) {
+    dispatch('itemEvent', event.detail);
+  }
+
   // handle dragging updates
   function handleConsider(e: CustomEvent<DndEvent<MutableForEachContainerItemInternal>>) {
     internalItemsData = e.detail.items;
@@ -79,7 +88,11 @@
     >
       {#each internalItemsData as internalItem (internalItem.id)}
         <div animate:flip={{ duration: flipDurationMs }} class={itemClass} style={itemStyle}>
-          <svelte:component this={component} item={internalItem.item} on:itemEvent />
+          <svelte:component
+            this={component}
+            item={internalItem.item}
+            on:itemEvent={forwardItemEvent}
+          />
         </div>
       {/each}
     </section>
@@ -90,7 +103,11 @@
     <section class={containerClass} style={containerStyle}>
       {#each internalItemsData as internalItem (internalItem.id)}
         <div class={itemClass} style={itemStyle}>
-          <svelte:component this={component} item={internalItem.item} on:itemEvent />
+          <svelte:component
+            this={component}
+            item={internalItem.item}
+            on:itemEvent={forwardItemEvent}
+          />
         </div>
       {/each}
     </section>
