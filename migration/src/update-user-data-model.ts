@@ -1,13 +1,13 @@
 // utility script to update user data model to the latest version
 
-import path from 'path';
 import fs from 'fs';
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
+import path from 'path';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import { getFiles } from '../../api/src/dev/common';
 import { v4 as uuid } from 'uuid';
-import { updateFlowchartDataModel } from '$lib/server/util/userDataModelSync';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import { updateFlowchartDataModel } from '#lib/server/util/userDataModelSync';
 import type { User } from '@prisma/client';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 // first init apidata
 await apiDataConfig.init();
