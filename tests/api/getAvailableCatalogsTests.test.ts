@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginBackend } from '$test/util/userTestUtil';
 
 test.describe('getAvailableCatalogsTests tests', () => {

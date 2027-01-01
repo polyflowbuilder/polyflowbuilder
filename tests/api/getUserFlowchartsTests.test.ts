@@ -1,17 +1,17 @@
-import { ObjectMap } from '$lib/common/util/ObjectMap';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
-import { getUserFlowcharts } from '$lib/server/db/flowchart';
-import { createUser, deleteUser } from '$lib/server/db/user';
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
+import { getUserFlowcharts } from '#lib/server/db/flowchart';
+import { createUser, deleteUser } from '#lib/server/db/user';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
 import { cloneAndDeleteNestedProperty } from '$test/util/testUtil';
 import {
   createCourseCacheFromEntries,
   verifyCourseCacheStrictEquality
 } from '$test/util/courseCacheUtil';
 import { getUserEmailString, performLoginBackend } from '$test/util/userTestUtil';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { APICourseFull } from '$lib/types';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { APICourseFull } from '#lib/types';
 
 interface GetUserFlowchartsExpectedReturnType {
   message: string;

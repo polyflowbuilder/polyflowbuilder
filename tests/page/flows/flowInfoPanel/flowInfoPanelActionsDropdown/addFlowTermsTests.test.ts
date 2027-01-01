@@ -1,8 +1,8 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { populateFlowcharts } from '$test/util/userDataTestUtil';
-import { incrementRangedUnits } from '$lib/common/util/unitCounterUtilCommon';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { incrementRangedUnits } from '#lib/common/util/unitCounterUtilCommon';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { dragAndDrop, skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
 import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
 import {

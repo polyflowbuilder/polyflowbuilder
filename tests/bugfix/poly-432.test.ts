@@ -1,4 +1,4 @@
-import { deleteUser } from '$lib/server/db/user';
+import { deleteUser } from '#lib/server/db/user';
 import { expect, test } from '@playwright/test';
 import { getUserEmailString } from '$test/util/userTestUtil';
 

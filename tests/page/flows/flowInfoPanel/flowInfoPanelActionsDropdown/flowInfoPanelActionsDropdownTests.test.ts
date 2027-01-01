@@ -1,10 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
-import { getUserFlowcharts } from '$lib/server/db/flowchart';
+import { getUserFlowcharts } from '#lib/server/db/flowchart';
 import { populateFlowcharts } from '$test/util/userDataTestUtil';
 import { skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
-import { FLOW_TERM_COUNT_MAX } from '$lib/common/config/flowDataConfig';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { FLOW_TERM_COUNT_MAX } from '#lib/common/config/flowDataConfig';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
 import {
   FLOW_LIST_ITEM_SELECTOR,

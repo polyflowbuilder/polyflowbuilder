@@ -2,7 +2,7 @@ import { PrismaClient } from '@prisma/client';
 import { expect, test } from '@playwright/test';
 import { skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '$test/util/userDataTestUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { FLOW_LIST_ITEM_SELECTOR } from '$test/util/selectorTestUtil';
 import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
 

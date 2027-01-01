@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
 import { skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
 
 test.describe('flows page header tests', () => {

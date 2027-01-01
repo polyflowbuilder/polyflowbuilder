@@ -1,5 +1,5 @@
-import { incrementRangedUnits } from '$lib/common/util/unitCounterUtilCommon';
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
+import { incrementRangedUnits } from '#lib/common/util/unitCounterUtilCommon';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
 import type { PrismaClient } from '@prisma/client';
 
 export async function populateFlowcharts(

@@ -1,10 +1,10 @@
 import crypto from 'crypto';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
 import { expect, test } from '@playwright/test';
-import { FLOW_NAME_MAX_LENGTH } from '$lib/common/config/flowDataConfig';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { FLOW_NAME_MAX_LENGTH } from '#lib/common/config/flowDataConfig';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { deleteObjectProperties } from '$test/util/testUtil';
-import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';
+import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
 import { verifyCourseCacheStrictEquality } from '$test/util/courseCacheUtil';
 import { getUserEmailString, performLoginBackend } from '$test/util/userTestUtil';
 import {
@@ -12,8 +12,8 @@ import {
   responsePayload2,
   responsePayload3
 } from '$test/api/generateFlowchartApiTests/expectedResponsePayloads';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { APICourseFull } from '$lib/types/apiDataTypes';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { APICourseFull } from '#lib/types/apiDataTypes';
 
 // see API for expected return type
 interface GenerateFlowchartExpectedReturnType {

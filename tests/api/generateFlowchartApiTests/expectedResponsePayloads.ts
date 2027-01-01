@@ -1,4 +1,4 @@
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
 import { createCourseCacheFromEntries } from '$test/util/courseCacheUtil';
 
 export const responsePayload1 = {

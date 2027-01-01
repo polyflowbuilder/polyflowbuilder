@@ -1,7 +1,7 @@
-import { ObjectMap } from '$lib/common/util/ObjectMap';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
 import { expect as pwExpect } from '@playwright/test';
 import { cloneAndDeleteNestedProperty } from './testUtil';
-import type { APICourseFull, CourseCache } from '$lib/types';
+import type { APICourseFull, CourseCache } from '#lib/types';
 
 async function assertToStrictEqual(
   exp: unknown,

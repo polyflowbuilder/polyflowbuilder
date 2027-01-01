@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
 import type { Page } from '@playwright/test';
 

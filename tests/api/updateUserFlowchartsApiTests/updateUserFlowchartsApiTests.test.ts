@@ -1,10 +1,10 @@
 import { PrismaClient } from '@prisma/client';
 import { expect, test } from '@playwright/test';
-import { createUser, deleteUser } from '$lib/server/db/user';
-import { UserDataUpdateChunkType } from '$lib/types/mutateUserDataTypes';
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
+import { createUser, deleteUser } from '#lib/server/db/user';
+import { UserDataUpdateChunkType } from '#lib/types/mutateUserDataTypes';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
 import { getUserEmailString, performLoginBackend } from '$test/util/userTestUtil';
-import type { UserDataUpdateChunk } from '$lib/common/schema/mutateUserDataSchema';
+import type { UserDataUpdateChunk } from '#lib/common/schema/mutateUserDataSchema';
 
 test.describe('update user flowchart api tests', () => {
   const prisma = new PrismaClient();
@@ -57,7 +57,7 @@ test.describe('update user flowchart api tests', () => {
   });
 
   test('request returns 401 without authorization', async ({ request }) => {
-    const res = await request.post('/api/user/data/updateUserFlowcharts');
+    const res = await request.post('/api/user/data/updateUserFlowcharts', { data: {} });
 
     const expectedResponseBody = {
       message: 'Request was unauthenticated. Please authenticate and try again.'
@@ -206,7 +206,12 @@ test.describe('update user flowchart api tests', () => {
   test('send garbage request results in 500', async ({ request }) => {
     await performLoginBackend(request, userEmail, 'test');
 
-    const res = await request.post('/api/user/data/updateUserFlowcharts', {});
+    const res = await request.post('/api/user/data/updateUserFlowcharts', {
+      // explicit content-type so the request passes Kit 3's CSRF check
+      // (which rejects origin-less, content-type-less mutations with 403)
+      data: Buffer.from('this is not valid json'),
+      headers: { 'content-type': 'application/json' }
+    });
 
     const expectedResponseBody = {
       message: 'An error occurred while updating user flowcharts, please try again a bit later.'
