@@ -1,5 +1,5 @@
 import FlowListItem from './FlowListItem.svelte';
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import userEvent from '@testing-library/user-event';
 import { render, screen } from '@testing-library/svelte';
 

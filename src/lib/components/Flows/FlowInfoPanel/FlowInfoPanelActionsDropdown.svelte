@@ -1,30 +1,30 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { Toggle } from '$lib/components/common';
+  import { Toggle } from '#lib/components/common';
   import { faSortDown } from '@fortawesome/free-solid-svg-icons';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { FLOW_TERM_COUNT_MAX } from '$lib/common/config/flowDataConfig';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { FLOW_TERM_COUNT_MAX } from '#lib/common/config/flowDataConfig';
   import {
     FlowInfoPanelActionsGeneratePDF,
     FlowInfoPanelActionsColorSelector
-  } from '$lib/components/Flows/FlowInfoPanel';
+  } from '#lib/components/Flows/FlowInfoPanel';
   import {
     duplicateFlowchart,
     colorSelectedCourses,
     deleteSelectedCourses
-  } from '$lib/client/util/flowActionsUtil';
+  } from '#lib/client/util/flowActionsUtil';
   import {
     selectedColor,
     selectedCourses,
     viewingCreditBin,
     selectedFlowIndex
-  } from '$lib/client/stores/UIDataStore';
+  } from '#lib/client/stores/UIDataStore';
   import {
     addTermsModalOpen,
     deleteTermsModalOpen,
     customizeCoursesModalOpen,
     editFlowPropertiesModalOpen
-  } from '$lib/client/stores/modalStateStore';
+  } from '#lib/client/stores/modalStateStore';
 
   export let actionsButtonDisabled: boolean;
 

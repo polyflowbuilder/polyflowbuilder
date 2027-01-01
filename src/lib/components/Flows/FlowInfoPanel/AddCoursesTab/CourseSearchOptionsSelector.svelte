@@ -1,13 +1,13 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { tooltip } from '$lib/client/util/tooltipUtil';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
+  import { tooltip } from '#lib/client/util/tooltipUtil';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
   import { faQuestionCircle } from '@fortawesome/free-solid-svg-icons';
-  import { flowListUIData, selectedFlowIndex } from '$lib/client/stores/UIDataStore';
+  import { flowListUIData, selectedFlowIndex } from '#lib/client/stores/UIDataStore';
   import {
     fieldSelectorTooltipConfig,
     programSelectorTooltipConfig
-  } from '$lib/client/config/catalogSearchConfigClient';
+  } from '#lib/client/config/catalogSearchConfigClient';
 
   export let searchProgramIndex = -1;
   export let query = '';

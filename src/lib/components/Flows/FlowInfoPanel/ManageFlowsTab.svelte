@@ -1,12 +1,12 @@
 <script lang="ts">
-  import MutableForEachContainer from '$lib/components/common/MutableForEachContainer.svelte';
-  import { UserDataUpdateChunkType } from '$lib/types';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { buildFlowListContainerItemsData } from '$lib/client/util/flowListItemUtil';
-  import { flowListUIData, selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { FlowInfoPanelActionButtons, FlowListItem } from '$lib/components/Flows/FlowInfoPanel';
-  import type { FlowListItemData } from '$lib/types';
-  import type { FlowListChangeOrderEntry } from '$lib/common/schema/mutateUserDataSchema';
+  import MutableForEachContainer from '#lib/components/common/MutableForEachContainer.svelte';
+  import { UserDataUpdateChunkType } from '#lib/types';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { buildFlowListContainerItemsData } from '#lib/client/util/flowListItemUtil';
+  import { flowListUIData, selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { FlowInfoPanelActionButtons, FlowListItem } from '#lib/components/Flows/FlowInfoPanel';
+  import type { FlowListItemData } from '#lib/types';
+  import type { FlowListChangeOrderEntry } from '#lib/common/schema/mutateUserDataSchema';
 
   $: items = buildFlowListContainerItemsData($flowListUIData);
 
