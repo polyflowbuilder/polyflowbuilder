@@ -1,7 +1,8 @@
-import { loadEnv } from '$lib/server/config/envConfig';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { getValidTokenUser } from '$lib/server/db/token';
-import type { Handle, RequestEvent, HandleServerError } from '@sveltejs/kit';
+import { loadEnv } from '#lib/server/config/envConfig';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { getValidTokenUser } from '#lib/server/db/token';
+import type { RequestEvent } from '@sveltejs/kit';
+import type { Handle, HandleServerError } from '@sveltejs/kit/hooks';
 
 const logger = initLogger('Hooks');
 
