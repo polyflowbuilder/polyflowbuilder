@@ -1,6 +1,6 @@
 // types for mutating user data
 
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 export enum UserDataUpdateChunkType {
   FLOW_LIST_CHANGE,
