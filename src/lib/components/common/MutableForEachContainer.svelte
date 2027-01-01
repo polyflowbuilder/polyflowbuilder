@@ -9,7 +9,7 @@
   import { createEventDispatcher } from 'svelte';
   import type { DndEvent } from 'svelte-dnd-action';
   import type { SvelteComponent } from 'svelte';
-  import type { MutableForEachContainerItemInternal } from '$lib/types';
+  import type { MutableForEachContainerItemInternal } from '#lib/types';
 
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   const dispatch = createEventDispatcher();
