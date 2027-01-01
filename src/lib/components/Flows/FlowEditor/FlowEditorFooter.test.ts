@@ -1,6 +1,6 @@
 import FlowEditorFooter from './FlowEditorFooter.svelte';
 import { render, screen } from '@testing-library/svelte';
-import type { FlowEditorFooterUnitCounts } from '$lib/types';
+import type { FlowEditorFooterUnitCounts } from '#lib/types';
 
 // will test responsiveness of footer in PlayWright tests
 // these are just basic tests to make sure unit values are being

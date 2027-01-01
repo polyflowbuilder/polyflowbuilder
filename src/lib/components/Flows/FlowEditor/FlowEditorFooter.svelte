@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { COLORS } from '$lib/common/config/colorConfig';
+  import { COLORS } from '#lib/common/config/colorConfig';
   import { onMount } from 'svelte';
-  import type { FlowEditorFooterUnitCounts } from '$lib/types';
+  import type { FlowEditorFooterUnitCounts } from '#lib/types';
 
   export let unitCounts: FlowEditorFooterUnitCounts;
 
@@ -176,7 +176,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#src/routes/layout.css';
 
   .unitCounterSquare {
     @apply border border-neutral/62.5;

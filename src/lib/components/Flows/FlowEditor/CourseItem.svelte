@@ -1,9 +1,9 @@
 <script lang="ts">
   import 'tippy.js/dist/tippy.css';
   import 'tippy.js/themes/light.css';
-  import { tooltip } from '$lib/client/util/tooltipUtil';
+  import { tooltip } from '#lib/client/util/tooltipUtil';
   import { createEventDispatcher } from 'svelte';
-  import type { CourseItemData } from '$lib/types';
+  import type { CourseItemData } from '#lib/types';
 
   // eslint-disable-next-line @typescript-eslint/no-deprecated
   const dispatch = createEventDispatcher();
@@ -57,7 +57,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#src/routes/layout.css';
 
   .courseItem {
     border: 1px solid rgba(128, 128, 128, 0.375);

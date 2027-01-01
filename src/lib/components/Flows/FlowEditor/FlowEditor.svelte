@@ -1,15 +1,15 @@
 <script lang="ts">
   import { afterUpdate } from 'svelte';
-  import { computeGroupUnits } from '$lib/client/util/unitCounterUtilClient';
-  import { generateTermString } from '$lib/common/util/flowTermUtilCommon';
-  import { TERM_CONTAINER_WIDTH_PX } from '$lib/client/config/uiConfig';
-  import { courseCache, programCache } from '$lib/client/stores/apiDataStore';
+  import { computeGroupUnits } from '#lib/client/util/unitCounterUtilClient';
+  import { generateTermString } from '#lib/common/util/flowTermUtilCommon';
+  import { TERM_CONTAINER_WIDTH_PX } from '#lib/client/config/uiConfig';
+  import { courseCache, programCache } from '#lib/client/stores/apiDataStore';
   import {
     FlowEditorHeader,
     FlowEditorFooter,
     TermContainer
-  } from '$lib/components/Flows/FlowEditor';
-  import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+  } from '#lib/components/Flows/FlowEditor';
+  import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
   // props
   export let flowchart: Flowchart;
