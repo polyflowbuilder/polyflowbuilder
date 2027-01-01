@@ -60,6 +60,19 @@ export default [
       }
     }
   },
+  {
+    files: ['**/*.test.ts'],
+    rules: {
+      // testing-library/svelte's `events` render option is deprecated in favor
+      // of Svelte 5 callback props. the components under test
+      // (FlowPropertiesSelector/Component, FlowPropertiesSelector/ProgramSelector,
+      // FlowEditor/FlowEditorHeader) still use Svelte 4 createEventDispatcher,
+      // so the tests can't move to callback props until they do
+      // TODO: migrate those components to Svelte 5 callback props, update the
+      // tests, and re-enable this rule
+      '@typescript-eslint/no-deprecated': 'off'
+    }
+  },
   includeIgnoreFile(gitignorePath),
   {
     ignores: [

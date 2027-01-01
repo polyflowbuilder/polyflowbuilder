@@ -4,13 +4,12 @@
       "$lib": ["../../src/lib"],
       "$lib/*": ["../../src/lib/*"]
     },
-    "baseUrl": "./",
     "esModuleInterop": true,
     "verbatimModuleSyntax": true,
     "isolatedModules": true,
     "strictNullChecks": true,
     "lib": ["esnext", "DOM", "DOM.Iterable"],
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "module": "esnext",
     "target": "esnext"
   }

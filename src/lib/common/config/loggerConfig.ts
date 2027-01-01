@@ -16,6 +16,14 @@ const combineMessageAndSplatFormat = format((info) => {
 function createLoggerConfig(source: string): LoggerOptions {
   return {
     level: 'verbose',
+    // confirmed bug in the rule, not in winston's typings: with esModuleInterop,
+    // TS clones the class symbol for each `import * as` of an `export =` class
+    // (winston-transport), so the rule's identity comparison fails for every
+    // winston transport. tracked upstream in
+    // typescript-eslint/typescript-eslint#13234 (fix attempt: PR #13461,
+    // closed unmerged 2026-12-31; a follow-up PR was promised).
+    // TODO: remove this disable once the rule fix is released
+    // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
     transports: [new transports.Console()],
     format: format.combine(
       combineMessageAndSplatFormat(),

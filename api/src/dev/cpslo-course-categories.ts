@@ -181,7 +181,7 @@ function findGWRUSCPGECoursesAllCatalogs() {
   // will sniff out GWR & USCP courses in all catalogs
   // ***MAKE SURE TO STILL MANUALLY VERIFY!***
 
-  const catalogYears: string[] = JSON.parse(
+  const catalogYears = JSON.parse(
     fs.readFileSync(`${apiRoot}/data/cpslo-catalog-years.json`, 'utf8')
   ) as string[];
 

@@ -67,7 +67,11 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
       logger.info(`Flowchart PDF generation for flowchart ${flowchart.id} was successful`);
 
-      return new Response(pdfBuffer, {
+      // TS 6+ DOM types require the Response body to be backed by an
+      // ArrayBuffer (BufferSource = ArrayBufferView<ArrayBuffer> | ArrayBuffer),
+      // but Node's Buffer is backed by ArrayBufferLike. Wrap it in a plain
+      // Uint8Array, which is guaranteed ArrayBuffer-backed.
+      return new Response(new Uint8Array(pdfBuffer), {
         headers: {
           'Content-Type': 'application/pdf',
           'Content-Length': pdfBuffer.length.toString()

@@ -248,8 +248,8 @@ function updateFlowchartDataVersionToV6(flow: FlowchartV5Model): FlowchartV6Mode
       return;
     }
 
-    const tIndex: number = parseInt(String(qtrData.qIndex));
-    const tUnits: string = qtrData.qUnitsMax
+    const tIndex = parseInt(String(qtrData.qIndex));
+    const tUnits = qtrData.qUnitsMax
       ? `${qtrData.qUnits.toString()}-${qtrData.qUnitsMax.toString()}`
       : qtrData.qUnits.toString();
     const classes = [] as FlowchartV6ModelQuarter['classes'];
@@ -301,7 +301,9 @@ function updateFlowchartDataVersionToV6(flow: FlowchartV5Model): FlowchartV6Mode
     flowStartYear: String(flow.flowStartYear),
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion
     flowUnitTotal: String(flow.flowUnitTotal),
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion
+    // flowNotes is typed as string, but keep the String()/|| '' guards as
+    // defense against legacy records missing the field during migration
+    // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-conversion, @typescript-eslint/no-unnecessary-condition
     flowNotes: String(flow.flowNotes || ''),
     data: newFlowData,
     publishedID: null,
