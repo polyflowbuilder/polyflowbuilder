@@ -11,7 +11,7 @@ import {
   mockMajorOptionsCacheStore,
   mockAvailableFlowchartCatalogsStore,
   mockAvailableFlowchartStartYearsStore
-} from '$test/util/storeMocks';
+} from '#test/util/storeMocks';
 
 // load necessary API data
 await apiDataConfig.init();

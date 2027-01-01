@@ -1,11 +1,28 @@
-import { sveltekit } from '@sveltejs/kit/vite';
-import { configDefaults } from 'vitest/config';
-import { svelteTesting } from '@testing-library/svelte/vite';
+import adapter from '@sveltejs/adapter-node';
 import tailwindcss from '@tailwindcss/vite';
+import { execSync } from 'node:child_process';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { svelteTesting } from '@testing-library/svelte/vite';
+import { configDefaults } from 'vitest/config';
 import type { UserConfig } from 'vite';
 
 const config: UserConfig = {
-  plugins: [sveltekit(), svelteTesting(), tailwindcss()],
+  plugins: [
+    sveltekit({
+      adapter: adapter(),
+      csp: {
+        mode: 'auto',
+        directives: {
+          'script-src': ['self', 'https://analytics.polyflowbuilder.io']
+        }
+      },
+      version: {
+        name: execSync('git rev-parse --short HEAD').toString().trim()
+      }
+    }),
+    svelteTesting(),
+    tailwindcss()
+  ],
   test: {
     // need to enable globals for auto-cleanup of rendered DOM resources
     globals: true,

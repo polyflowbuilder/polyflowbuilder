@@ -70,7 +70,8 @@
   "imports": {
     "#lib/*": "./src/lib/*",
     "#src/*": "./src/*",
-    "#api/*": "./api/*"
+    "#api/*": "./api/*",
+    "#test/*": "./tests/*"
   },
   "type": "module",
   "dependencies": {

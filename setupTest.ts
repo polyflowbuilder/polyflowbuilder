@@ -1,23 +1,26 @@
 // see https://github.com/davipon/svelte-component-test-recipes#setup
 
 import '@testing-library/jest-dom/vitest';
-import * as environment from '$app/environment';
-import * as navigation from '$app/navigation';
-import * as stores from '$app/stores';
 import { vi } from 'vitest';
-import { readable } from 'svelte/store';
-import type { Navigation, Page } from '@sveltejs/kit';
 
-// Mock SvelteKit runtime module $app/environment
-vi.mock('$app/environment', (): typeof environment => ({
-  browser: false,
-  dev: true,
-  building: false,
-  version: 'any'
-}));
+// Mock Kit's generated public env module. In a real app these values are
+// inlined from the declarations in src/env.ts at build time; the generated
+// dev module also reads `globalThis.__sveltekit_dev`, which doesn't exist
+// under vitest. Stub values are fine — no tests assert on them.
+// Derived from src/env.ts so the mock can't drift when vars are added/removed
+// there. The factory is async (dynamic import) because vi.mock is hoisted
+// above static imports.
+vi.mock('$app/env/public', async () => {
+  const { variables } = await import('./src/env');
+  return Object.fromEntries(
+    Object.entries(variables)
+      .filter(([, config]) => config.public)
+      .map(([name]) => [name, ''])
+  );
+});
 
 // Mock SvelteKit runtime module $app/navigation
-vi.mock('$app/navigation', (): typeof navigation => ({
+vi.mock('$app/navigation', () => ({
   afterNavigate: () => {
     return;
   },
@@ -30,6 +33,7 @@ vi.mock('$app/navigation', (): typeof navigation => ({
   goto: () => Promise.resolve(),
   invalidate: () => Promise.resolve(),
   invalidateAll: () => Promise.resolve(),
+  refreshAll: () => Promise.resolve(),
   onNavigate: () => {
     return;
   },
@@ -42,52 +46,6 @@ vi.mock('$app/navigation', (): typeof navigation => ({
     return;
   }
 }));
-
-// Mock SvelteKit runtime module $app/stores
-vi.mock('$app/stores', (): typeof stores => {
-  const getStores: typeof stores.getStores = () => {
-    const navigating = readable<Navigation | null>(null);
-    const page = readable<Page>({
-      url: new URL('http://localhost'),
-      params: {},
-      route: {
-        id: null
-      },
-      status: 200,
-      error: null,
-      data: {},
-      form: undefined,
-      state: ''
-    });
-    const updated = { subscribe: readable(false).subscribe, check: async () => false };
-
-    return { navigating, page, updated };
-  };
-
-  const page: typeof stores.page = {
-    subscribe(fn) {
-      return getStores().page.subscribe(fn);
-    }
-  };
-  const navigating: typeof stores.navigating = {
-    subscribe(fn) {
-      return getStores().navigating.subscribe(fn);
-    }
-  };
-  const updated: typeof stores.updated = {
-    subscribe(fn) {
-      return getStores().updated.subscribe(fn);
-    },
-    check: async () => false
-  };
-
-  return {
-    getStores,
-    navigating,
-    page,
-    updated
-  };
-});
 
 // TODO: jsdom (vitest runtime) doesn't support HTMLDialogElement yet,
 // so this code is to mock HTMLDialogElement functions for tests to pass

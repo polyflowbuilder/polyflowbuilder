@@ -1,12 +1,12 @@
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
-import { TEST_FLOWCHART_SINGLE_PROGRAM_2 } from '$test/util/testFlowcharts';
+import { TEST_FLOWCHART_SINGLE_PROGRAM_2 } from '#test/util/testFlowcharts';
 import { act, render, screen, within } from '@testing-library/svelte';
 import {
   mockModalOpenStore,
   mockSelectedFlowIndexStore,
   mockUserFlowchartsStore
-} from '$test/util/storeMocks';
+} from '#test/util/storeMocks';
 
 // wire required stores for components under test
 vi.mock('#lib/client/stores/modalStateStore', () => {
