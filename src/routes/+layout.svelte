@@ -1,8 +1,9 @@
 <script lang="ts">
   import '#app.css';
+  import Footer from '#lib/components/layout/Footer.svelte';
+  import Header from '#lib/components/layout/Header.svelte';
   import { onMount } from 'svelte';
   import { version } from '$app/env';
-  import { Footer, Header } from '#lib/components/common';
   import { PUBLIC_PFB_ANALYTICS_ID } from '$app/env/public';
 
   onMount(() => {
