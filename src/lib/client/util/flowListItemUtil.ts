@@ -1,5 +1,5 @@
-import { browser } from '$app/environment';
-import type { FlowListItemData, FlowListUIData } from '$lib/types';
+import { browser } from '$app/env';
+import type { FlowListItemData, FlowListUIData } from '#lib/types';
 
 export function buildFlowListContainerItemsData(
   flowListUIData: FlowListUIData[]

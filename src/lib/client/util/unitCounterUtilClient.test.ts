@@ -1,6 +1,6 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { computeGroupUnits } from '$lib/client/util/unitCounterUtilClient';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { computeGroupUnits } from '#lib/client/util/unitCounterUtilClient';
 import { TEST_FLOWCHART_SINGLE_PROGRAM_1 } from '$test/util/testFlowcharts';
 
 // init api data

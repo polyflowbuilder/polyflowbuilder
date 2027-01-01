@@ -1,22 +1,22 @@
 // client utility functions for course cards
 
-import { browser } from '$app/environment';
-import { UserDataUpdateChunkType, UserDataUpdateChunkTERM_MODCourseDataFrom } from '$lib/types';
+import { browser } from '$app/env';
+import { UserDataUpdateChunkType, UserDataUpdateChunkTERM_MODCourseDataFrom } from '#lib/types';
 import {
   getCourseFromCourseCache,
   computeCourseDisplayValues
-} from '$lib/common/util/courseDataUtilCommon';
-import type { Term } from '$lib/common/schema/flowchartSchema';
+} from '#lib/common/util/courseDataUtilCommon';
+import type { Term } from '#lib/common/schema/flowchartSchema';
 import type {
   UserDataUpdateChunk,
   TermModChangeTermDataEntry
-} from '$lib/common/schema/mutateUserDataSchema';
+} from '#lib/common/schema/mutateUserDataSchema';
 import type {
   CourseCache,
   ProgramCache,
   CourseItemData,
   ComputedCourseItemDisplayData
-} from '$lib/types';
+} from '#lib/types';
 
 export function buildTermCourseItemsData(
   flowProgramId: string[],
