@@ -1,7 +1,7 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
-import { computeCourseDisplayValues } from '$lib/common/util/courseDataUtilCommon';
-import type { Course } from '$lib/common/schema/flowchartSchema';
-import type { APICourseFull, ComputedCourseItemDisplayData } from '$lib/types';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
+import { computeCourseDisplayValues } from '#lib/common/util/courseDataUtilCommon';
+import type { Course } from '#lib/common/schema/flowchartSchema';
+import type { APICourseFull, ComputedCourseItemDisplayData } from '#lib/types';
 
 // init API data
 await apiDataConfig.init();

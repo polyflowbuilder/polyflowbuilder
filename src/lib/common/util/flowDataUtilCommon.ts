@@ -1,7 +1,7 @@
 import hash from 'object-hash';
-import { computeTermUnits } from '$lib/common/util/unitCounterUtilCommon';
-import type { Flowchart, Term } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache, ProgramCache } from '$lib/types';
+import { computeTermUnits } from '#lib/common/util/unitCounterUtilCommon';
+import type { Flowchart, Term } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache, ProgramCache } from '#lib/types';
 
 // wrapper function to make sure hashes are being generated correctly in different contexts
 // will take the form of [flowMetadataHash].[flowContentHash]

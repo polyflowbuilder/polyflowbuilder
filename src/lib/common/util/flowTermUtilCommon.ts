@@ -1,7 +1,7 @@
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { computeTotalUnits } from '$lib/common/util/unitCounterUtilCommon';
-import { FLOW_TERM_COUNT_MAX } from '$lib/common/config/flowDataConfig';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { computeTotalUnits } from '#lib/common/util/unitCounterUtilCommon';
+import { FLOW_TERM_COUNT_MAX } from '#lib/common/config/flowDataConfig';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 export function performAddTerms(termAddIdxs: number[], flowchart: Flowchart): Flowchart {
   const newFlowchart = flowchart;

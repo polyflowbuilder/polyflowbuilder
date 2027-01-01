@@ -1,13 +1,13 @@
 // handles common functionality with course data
 
-import { getCatalogFromProgramID } from '$lib/common/util/flowDataUtilCommon';
-import type { Course } from '$lib/common/schema/flowchartSchema';
+import { getCatalogFromProgramID } from '#lib/common/util/flowDataUtilCommon';
+import type { Course } from '#lib/common/schema/flowchartSchema';
 import type {
   CourseCache,
   ProgramCache,
   APICourseFull,
   ComputedCourseItemDisplayData
-} from '$lib/types';
+} from '#lib/types';
 
 export function getCourseFromCourseCache(
   course: Course,
