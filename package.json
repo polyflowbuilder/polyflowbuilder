@@ -29,9 +29,10 @@
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@playwright/test": "^1.28.1",
     "@simonwep/pickr": "^1.8.2",
-    "@sveltejs/adapter-node": "^5.0.1",
-    "@sveltejs/kit": "^2.0.0",
+    "@sveltejs/adapter-node": "^6.0.9",
+    "@sveltejs/kit": "^3.7.1",
     "@sveltejs/ts-content-mapper": "^0.2.2",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
     "@tailwindcss/vite": "^4.3.5",
     "@testing-library/dom": "^10.4.0",
     "@testing-library/jest-dom": "^7.0.1",
@@ -66,8 +67,8 @@
     "vite": "^8.0.3",
     "vitest": "^5.1.0"
   },
-  "peerDependencies": {
-    "@sveltejs/vite-plugin-svelte": "^7.0.0"
+  "imports": {
+    "#lib/*": "./src/lib/*"
   },
   "type": "module",
   "dependencies": {
@@ -81,9 +82,6 @@
     "uuid": "^14.0.1",
     "winston": "^3.8.2",
     "zod": "^4.6.7"
-  },
-  "overrides": {
-    "cookie": "^1.0.2"
   },
   "allowScripts": {
     "@prisma/client@5.19.1": true,
