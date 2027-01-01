@@ -1,15 +1,15 @@
 <script lang="ts">
-  import FlowPropertiesSelector from '$lib/components/common/FlowPropertiesSelector';
+  import FlowPropertiesSelector from '#lib/components/common/FlowPropertiesSelector';
   import { tick } from 'svelte';
-  import { modal } from '$lib/client/util/modalUtil';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { MODAL_CLOSE_TIME_MS } from '$lib/client/config/uiConfig';
-  import { FLOW_NOTES_MAX_LENGTH } from '$lib/common/config/flowDataConfig';
-  import { UserDataUpdateChunkType } from '$lib/types';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { editFlowPropertiesModalOpen } from '$lib/client/stores/modalStateStore';
-  import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+  import { modal } from '#lib/client/util/modalUtil';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { MODAL_CLOSE_TIME_MS } from '#lib/client/config/uiConfig';
+  import { FLOW_NOTES_MAX_LENGTH } from '#lib/common/config/flowDataConfig';
+  import { UserDataUpdateChunkType } from '#lib/types';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { editFlowPropertiesModalOpen } from '#lib/client/stores/modalStateStore';
+  import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
   // TODO: add support for editing programs
 

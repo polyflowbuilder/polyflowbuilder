@@ -9,17 +9,17 @@ import {
 } from '$test/util/storeMocks';
 
 // wire required stores for components under test
-vi.mock('$lib/client/stores/modalStateStore', () => {
+vi.mock('#lib/client/stores/modalStateStore', () => {
   return {
     addTermsModalOpen: mockModalOpenStore
   };
 });
-vi.mock('$lib/client/stores/userDataStore', () => {
+vi.mock('#lib/client/stores/userDataStore', () => {
   return {
     userFlowcharts: mockUserFlowchartsStore
   };
 });
-vi.mock('$lib/client/stores/UIDataStore', () => {
+vi.mock('#lib/client/stores/UIDataStore', () => {
   return {
     selectedFlowIndex: mockSelectedFlowIndexStore
   };

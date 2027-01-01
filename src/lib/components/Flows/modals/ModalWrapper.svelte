@@ -6,7 +6,7 @@
     EditFlowPropertiesModal,
     CustomizeCourseModal,
     WelcomeModal
-  } from '$lib/components/Flows/modals';
+  } from '#lib/components/Flows/modals';
 </script>
 
 <div>

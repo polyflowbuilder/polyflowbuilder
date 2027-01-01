@@ -1,9 +1,9 @@
 <script lang="ts">
-  import { modal } from '$lib/client/util/modalUtil';
+  import { modal } from '#lib/client/util/modalUtil';
   import { resolve } from '$app/paths';
   import { onMount } from 'svelte';
-  import { welcomeModalOpen } from '$lib/client/stores/modalStateStore';
-  import { PUBLIC_PFB_DISCORD_LINK, PUBLIC_PFB_GITHUB_LINK } from '$env/static/public';
+  import { welcomeModalOpen } from '#lib/client/stores/modalStateStore';
+  import { PUBLIC_PFB_DISCORD_LINK, PUBLIC_PFB_GITHUB_LINK } from '$app/env/public';
 
   onMount(() => {
     const modalSeen = localStorage.getItem('pfb_welcomeModalOpened');

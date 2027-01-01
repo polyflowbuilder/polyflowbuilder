@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { modal } from '$lib/client/util/modalUtil';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { addTermsModalOpen } from '$lib/client/stores/modalStateStore';
-  import { UserDataUpdateChunkType } from '$lib/types';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { generateMissingTermStrings } from '$lib/client/util/flowTermUtilClient';
+  import { modal } from '#lib/client/util/modalUtil';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { addTermsModalOpen } from '#lib/client/stores/modalStateStore';
+  import { UserDataUpdateChunkType } from '#lib/types';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { generateMissingTermStrings } from '#lib/client/util/flowTermUtilClient';
 
   let selectedTermValues: number[] = [];
 

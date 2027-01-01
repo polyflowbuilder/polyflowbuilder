@@ -1,4 +1,4 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { render, screen } from '@testing-library/svelte';
@@ -17,12 +17,12 @@ import {
 await apiDataConfig.init();
 
 // wire local API data to required stores for components under test
-vi.mock('$lib/client/stores/modalStateStore', () => {
+vi.mock('#lib/client/stores/modalStateStore', () => {
   return {
     newFlowModalOpen: mockModalOpenStore
   };
 });
-vi.mock('$lib/client/stores/apiDataStore', () => {
+vi.mock('#lib/client/stores/apiDataStore', () => {
   return {
     courseCache: mockCourseCacheStore,
     programCache: mockProgramCacheStore,

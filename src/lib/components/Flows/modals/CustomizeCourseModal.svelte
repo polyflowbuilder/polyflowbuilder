@@ -1,19 +1,19 @@
 <script lang="ts">
-  import { modal } from '$lib/client/util/modalUtil';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { updateCourseData } from '$lib/client/util/flowActionsUtil';
-  import { validateUnitString } from '$lib/client/util/unitCounterUtilClient';
-  import { getCourseFromCourseCache } from '$lib/common/util/courseDataUtilCommon';
-  import { courseCache, programCache } from '$lib/client/stores/apiDataStore';
-  import { customizeCoursesModalOpen } from '$lib/client/stores/modalStateStore';
-  import { UPDATE_CHUNK_DELAY_TIME_MS } from '$lib/client/config/editorConfig';
-  import { selectedCourses, selectedFlowIndex } from '$lib/client/stores/UIDataStore';
+  import { modal } from '#lib/client/util/modalUtil';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { updateCourseData } from '#lib/client/util/flowActionsUtil';
+  import { validateUnitString } from '#lib/client/util/unitCounterUtilClient';
+  import { getCourseFromCourseCache } from '#lib/common/util/courseDataUtilCommon';
+  import { courseCache, programCache } from '#lib/client/stores/apiDataStore';
+  import { customizeCoursesModalOpen } from '#lib/client/stores/modalStateStore';
+  import { UPDATE_CHUNK_DELAY_TIME_MS } from '#lib/client/config/editorConfig';
+  import { selectedCourses, selectedFlowIndex } from '#lib/client/stores/UIDataStore';
   import {
     CUSTOM_COURSE_DESC_MAX_LENGTH,
     CUSTOM_COURSE_DISPLAY_NAME_MAX_LENGTH,
     CUSTOM_COURSE_NAME_MAX_LENGTH
-  } from '$lib/common/config/flowDataConfig';
-  import type { Course } from '$lib/common/schema/flowchartSchema';
+  } from '#lib/common/config/flowDataConfig';
+  import type { Course } from '#lib/common/schema/flowchartSchema';
 
   let newCourseName = '';
   let newCourseDisplayName = '';
