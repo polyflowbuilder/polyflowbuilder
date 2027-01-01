@@ -7,7 +7,7 @@ import {
   CUSTOM_COURSE_NAME_MAX_LENGTH,
   CUSTOM_COURSE_DISPLAY_NAME_MAX_LENGTH,
   CUSTOM_COURSE_DESC_MAX_LENGTH
-} from '$lib/common/config/flowDataConfig';
+} from '#lib/common/config/flowDataConfig';
 
 // validation schema for user-level flowchart
 
