@@ -108,9 +108,9 @@
         required
         bind:value={flowStartYear}
       >
-        <option selected disabled={disableSelectingDefaultOption} value=""
-          >{defaultOptionText}</option
-        >
+        <option selected disabled={disableSelectingDefaultOption} value="">
+          {defaultOptionText}
+        </option>
         {#each $availableFlowchartStartYears as startYear, i (i)}
           <option value={startYear}>{startYear}</option>
         {/each}
@@ -154,10 +154,10 @@
       </div>
 
       {#if programIdInputs.length === FLOW_PROGRAMS_MAX_COUNT}
-        <small class="text-red-600 flex justify-center mt-4"
-          >Max program count reached. If you need more for your flowchart, please reach out to us
-          about your use case.</small
-        >
+        <small class="text-red-600 flex justify-center mt-4">
+          Max program count reached. If you need more for your flowchart, please reach out to us
+          about your use case.
+        </small>
       {/if}
 
       <div class="divider my-2"></div>

@@ -79,9 +79,9 @@
             />
           </label>
           {#if form?.data?.forgotPasswordValidationErrors.email}
-            <small id="emailError" class="formRow text-red-600 text-xs"
-              >{form.data.forgotPasswordValidationErrors.email[0]}</small
-            >
+            <small id="emailError" class="formRow text-red-600 text-xs">
+              {form.data.forgotPasswordValidationErrors.email[0]}
+            </small>
           {/if}
 
           <button class="btn btn-accent btn-block mt-6" disabled={loading} type="submit">

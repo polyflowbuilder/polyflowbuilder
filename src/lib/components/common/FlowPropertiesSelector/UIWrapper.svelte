@@ -37,9 +37,9 @@
       <div class="infoBadge mt-0.5">PRIMARY</div>
     {:else}
       <div class="warningBadge mt-0.5">ADDITIONAL</div>
-      <button class="btn btn-xs redButton" on:click={() => dispatch('deleteProgram', i)}
-        >REMOVE</button
-      >
+      <button class="btn btn-xs redButton" on:click={() => dispatch('deleteProgram', i)}>
+        REMOVE
+      </button>
     {/if}
   </div>
   <ProgramSelector

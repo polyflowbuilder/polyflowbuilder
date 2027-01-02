@@ -35,9 +35,11 @@
           href="https://old.polyflowbuilder.io"
           rel="external"
           class="hyperlink"
-          target="_blank">original version of PolyFlowBuilder</a
-        > was something thrown together as a summer project and it's frankly a miracle it has been stable
-        for as long as it has.
+          target="_blank"
+        >
+          original version of PolyFlowBuilder
+        </a> was something thrown together as a summer project and it's frankly a miracle it has been
+        stable for as long as it has.
       </p>
       <p class="mb-4">
         Also, note that PolyFlowBuilder has been made open source to ensure the project's longevity!
@@ -45,8 +47,10 @@
           href={PUBLIC_PFB_GITHUB_LINK}
           rel="external"
           class="hyperlink"
-          target="_blank">GitHub repository</a
-        > to view the source code for the project.
+          target="_blank"
+        >
+          GitHub repository
+        </a> to view the source code for the project.
       </p>
       <p class="mb-4">
         PolyFlowBuilder will continue to be actively supported and maintained going forward. If you
@@ -59,23 +63,29 @@
             href={PUBLIC_PFB_GITHUB_LINK}
             rel="external"
             class="hyperlink"
-            target="_blank">GitHub</a
+            target="_blank"
           >
+            GitHub
+          </a>
         </li>
         <li>
           PolyFlowBuilder Discord Server: <a
             href={PUBLIC_PFB_DISCORD_LINK}
             rel="external"
             class="hyperlink"
-            target="_blank">Discord Server</a
+            target="_blank"
           >
+            Discord Server
+          </a>
         </li>
         <li>
           PolyFlowBuilder Official Feedback Form: <a
             href={resolve('/feedback')}
             class="hyperlink"
-            target="_blank">Feedback Form</a
+            target="_blank"
           >
+            Feedback Form
+          </a>
         </li>
       </ul>
       <p class="mb-4">

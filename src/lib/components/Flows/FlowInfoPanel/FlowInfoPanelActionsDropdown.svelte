@@ -55,16 +55,20 @@
         href="#"
         class:a-disabled={actionsButtonDisabled || disableAddTerms}
         aria-disabled={actionsButtonDisabled || disableAddTerms}
-        on:click|preventDefault={() => ($addTermsModalOpen = true)}>Add Terms</a
+        on:click|preventDefault={() => ($addTermsModalOpen = true)}
       >
+        Add Terms
+      </a>
     </li>
     <li>
       <a
         href="#"
         class:a-disabled={actionsButtonDisabled || disableDeleteTerms}
         aria-disabled={actionsButtonDisabled || disableDeleteTerms}
-        on:click|preventDefault={() => ($deleteTermsModalOpen = true)}>Remove Terms</a
+        on:click|preventDefault={() => ($deleteTermsModalOpen = true)}
       >
+        Remove Terms
+      </a>
     </li>
     <li>
       <a
@@ -72,8 +76,9 @@
         class:a-disabled={actionsButtonDisabled}
         aria-disabled={actionsButtonDisabled}
         on:click|preventDefault={() => ($editFlowPropertiesModalOpen = true)}
-        >Edit Flow Properties</a
       >
+        Edit Flow Properties
+      </a>
     </li>
     <li>
       <a
@@ -104,8 +109,10 @@
         on:click|preventDefault={() => {
           $selectedCourses.clear();
           $selectedCourses = $selectedCourses;
-        }}>Clear Course Selections</a
+        }}
       >
+        Clear Course Selections
+      </a>
     </li>
     <li>
       <FlowInfoPanelActionsColorSelector
@@ -123,8 +130,10 @@
             $userFlowcharts[$selectedFlowIndex]?.termData,
             $selectedCourses
           );
-        }}>Delete Selected Courses</a
+        }}
       >
+        Delete Selected Courses
+      </a>
     </li>
     <li>
       <a
@@ -138,16 +147,20 @@
             $selectedCourses,
             $selectedColor
           );
-        }}>Colorize Selected Courses</a
+        }}
       >
+        Colorize Selected Courses
+      </a>
     </li>
     <li>
       <a
         href="#"
         class:a-disabled={actionsButtonDisabled || !$selectedCourses.size}
         aria-disabled={actionsButtonDisabled || !$selectedCourses.size}
-        on:click|preventDefault={() => ($customizeCoursesModalOpen = true)}>Edit Selected Courses</a
+        on:click|preventDefault={() => ($customizeCoursesModalOpen = true)}
       >
+        Edit Selected Courses
+      </a>
     </li>
     <div class="divider my-0 py-0 px-2"></div>
     <li>
@@ -157,8 +170,10 @@
         aria-disabled={actionsButtonDisabled}
         on:click|preventDefault={() => {
           duplicateFlowchart($userFlowcharts[$selectedFlowIndex], $userFlowcharts.length);
-        }}>Duplicate Flow</a
+        }}
       >
+        Duplicate Flow
+      </a>
     </li>
     <FlowInfoPanelActionsGeneratePDF disabled={actionsButtonDisabled} />
   </ul>

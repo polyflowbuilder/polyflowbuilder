@@ -67,9 +67,9 @@
             Let us know how to get in touch with you for a follow-up if necessary!
           </small>
           {#if form?.feedbackValidationErrors?.email}
-            <small id="emailError" class="formRow text-red-600 text-xs"
-              >{form.feedbackValidationErrors.email[0]}</small
-            >
+            <small id="emailError" class="formRow text-red-600 text-xs">
+              {form.feedbackValidationErrors.email[0]}
+            </small>
           {/if}
 
           <label for="feedback" class="font-semibold formRow text-lg">
@@ -78,7 +78,8 @@
               class="text-sm font-normal"
               class:text-red-600={!feedbackText.length}
               class:text-green-700={feedbackText.length}
-              >({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
+            >
+              ({feedbackText.length}/{FEEDBACK_MESSAGE_MAX_LENGTH})
             </span>
           </label>
           <textarea
@@ -90,9 +91,9 @@
             required
             bind:value={feedbackText}></textarea>
           {#if form?.feedbackValidationErrors?.feedback}
-            <small id="feedbackError" class="formRow text-red-600 text-xs"
-              >{form.feedbackValidationErrors.feedback[0]}</small
-            >
+            <small id="feedbackError" class="formRow text-red-600 text-xs">
+              {form.feedbackValidationErrors.feedback[0]}
+            </small>
           {/if}
 
           <button

@@ -35,9 +35,9 @@
     <div class="divider"></div>
 
     <label class="formRow" for="addTerms">
-      <span class="text-base"
-        >Select the terms you wish to add to your flowchart (multiple terms can be selected):</span
-      >
+      <span class="text-base">
+        Select the terms you wish to add to your flowchart (multiple terms can be selected):
+      </span>
     </label>
     <select
       class="w-full select"
@@ -56,8 +56,10 @@
       <button
         class="btn btn-almostmd btn-accent flex-1"
         disabled={selectedTermValues.length === 0}
-        on:click={addNewTerms}>Add Terms to Flowchart</button
+        on:click={addNewTerms}
       >
+        Add Terms to Flowchart
+      </button>
       <div class="divider divider-horizontal"></div>
       <button class="btn btn-almostmd flex-1" on:click={closeModal}>Cancel</button>
     </div>

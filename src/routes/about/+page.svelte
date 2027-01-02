@@ -20,8 +20,10 @@
         href="http://polyflows.com"
         target="_blank"
         rel="external noopener noreferrer"
-        class="hyperlink">PolyFlows</a
-      > (which I used myself until I developed PolyFlowBuilder). My goal is to improve on the original
+        class="hyperlink"
+      >
+        PolyFlows
+      </a> (which I used myself until I developed PolyFlowBuilder). My goal is to improve on the original
       ideas PolyFlows has and add my own twist to it, while providing a (hopefully) useful tool for other
       Cal Poly SLO students to use to help plan the academic side of their stay here! (I'm not too sure
       what's going on with Degree Planner, anyways...)
@@ -30,12 +32,14 @@
       This is my first full-stack web project, so if there are any bugs/issues/concerns you have
       about it (or you would like to help contribute!), please let me know on the <a
         href={resolve('/feedback')}
-        class="hyperlink">Feedback</a
+        class="hyperlink"
       >
+        Feedback
+      </a>
       page or the
-      <a href={PUBLIC_PFB_DISCORD_LINK} rel="external" class="hyperlink"
-        >PolyFlowBuilder Discord server</a
-      >!
+      <a href={PUBLIC_PFB_DISCORD_LINK} rel="external" class="hyperlink">
+        PolyFlowBuilder Discord server
+      </a>!
     </p>
   </div>
   <div class="text-center">

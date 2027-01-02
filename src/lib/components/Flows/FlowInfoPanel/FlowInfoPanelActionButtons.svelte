@@ -49,9 +49,9 @@
 
 <div>
   <div class="flex justify-center">
-    <button class="flex-1 mx-1 btn btn-almostmd btn-accent" on:click={openNewFlowModal}
-      >New Flow</button
-    >
+    <button class="flex-1 mx-1 btn btn-almostmd btn-accent" on:click={openNewFlowModal}>
+      New Flow
+    </button>
     <FlowInfoPanelActionsDropdown actionsButtonDisabled={$selectedFlowIndex === -1} />
     <button
       class="flex-1 mx-1 btn btn-almostmd border-none not-disabled:text-white not-disabled:bg-red-500 not-disabled:hover:bg-red-600"
@@ -64,7 +64,9 @@
         ) {
           deleteFlow();
         }
-      }}>Delete Flow</button
+      }}
     >
+      Delete Flow
+    </button>
   </div>
 </div>
