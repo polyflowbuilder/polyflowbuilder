@@ -1,39 +1,38 @@
 import fs from 'fs';
 import path from 'path';
 import { ZodError } from 'zod';
+import { prismaClient } from '#lib/server/db/prisma';
 import { apiRoot, getFiles } from './common';
-import { Prisma, PrismaClient } from '@prisma/client';
 import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
 import type {
+  Prisma,
   Program,
   GECourse,
   APICourse,
   CourseRequisite,
   TemplateFlowchart,
   TermTypicallyOffered
-} from '@prisma/client';
+} from '#prisma-generated';
 
 interface TemplateFlowchartMetadata {
   flows: Program[];
   cSheets: Program[];
 }
 
-const prisma = new PrismaClient();
-
 async function clearAPIData() {
   console.log('clearing API data from database ...');
-  await prisma.$transaction([
-    prisma.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 0;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE Flowchart;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE TermTypicallyOffered;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE GECourse;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE CourseRequisite;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE Course;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE TemplateFlowchart;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE Program;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE StartYear;'),
-    prisma.$executeRawUnsafe('TRUNCATE TABLE Catalog;'),
-    prisma.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 1;')
+  await prismaClient.$transaction([
+    prismaClient.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Flowchart;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE TermTypicallyOffered;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE GECourse;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE CourseRequisite;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Course;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE TemplateFlowchart;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Program;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE StartYear;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Catalog;`,
+    prismaClient.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`
   ]);
 }
 
@@ -47,7 +46,7 @@ async function syncCatalogStartYears() {
     fs.readFileSync(`${apiRoot}/data/cpslo-start-years.json`, 'utf8')
   ) as string[];
 
-  await prisma.catalog.createMany({
+  await prismaClient.catalog.createMany({
     data: catalogYears.map((catalog) => {
       return {
         catalog
@@ -56,7 +55,7 @@ async function syncCatalogStartYears() {
     skipDuplicates: true
   });
 
-  await prisma.startYear.createMany({
+  await prismaClient.startYear.createMany({
     data: startYears.map((year) => {
       return {
         year
@@ -91,7 +90,7 @@ async function syncCourseData() {
       )
     ) as CourseRequisite[];
 
-    await prisma.aPICourse.createMany({
+    await prismaClient.aPICourse.createMany({
       data: courseData,
       skipDuplicates: true
     });
@@ -110,7 +109,7 @@ async function syncCourseData() {
 
       for (const course of courseOverrideData) {
         console.log('update course', course.id);
-        await prisma.aPICourse.update({
+        await prismaClient.aPICourse.update({
           data: {
             desc: course.desc,
             addl: course.addl
@@ -125,10 +124,10 @@ async function syncCourseData() {
       }
     }
 
-    await prisma.gECourse.createMany({
+    await prismaClient.gECourse.createMany({
       data: geCourseData
     });
-    await prisma.courseRequisite.createMany({
+    await prismaClient.courseRequisite.createMany({
       data: reqCourseData.map((data) => {
         return {
           catalog: data.catalog,
@@ -162,7 +161,7 @@ async function syncProgramData() {
   const programData = programDataExistingCatalogs.flows.concat(programData20262028Catalog.flows);
 
   console.log('syncing program data with db ...');
-  await prisma.program.createMany({
+  await prismaClient.program.createMany({
     data: programData
   });
   console.log('program sync complete');
@@ -174,7 +173,7 @@ async function syncTermTypicallyOfferedData() {
   ) as TermTypicallyOffered[];
 
   console.log('syncing term typically offered data with db ...');
-  await prisma.termTypicallyOffered.createMany({
+  await prismaClient.termTypicallyOffered.createMany({
     data: termTypicallyOfferedData
   });
   console.log('term typically offered sync complete');
@@ -234,7 +233,7 @@ async function syncTemplateFlowcharts() {
   console.log('setup default flows, uploading ...');
   // fs.writeFileSync('allDFlowsOut.json', JSON.stringify(defaultFlows, null, 2));
 
-  await prisma.templateFlowchart.createMany({
+  await prismaClient.templateFlowchart.createMany({
     data: defaultFlows
   });
 
@@ -258,16 +257,22 @@ if (process.env.API_DATA_SYNC_SETTINGS) {
 
   if (options.includes('templateFlowcharts')) {
     console.log('syncing templateFlowcharts');
-    await prisma.templateFlowchart.deleteMany();
+    await prismaClient.templateFlowchart.deleteMany();
     await syncTemplateFlowcharts();
   }
 
   if (options.includes('catalogStartYears')) {
     console.log('syncing catalogStartYears');
-    await prisma.startYear.deleteMany();
+    await prismaClient.startYear.deleteMany();
     await syncCatalogStartYears();
   }
 } else {
   console.log('no sync settings found, executing full replace');
-  void syncAllAPIData();
+  await syncAllAPIData();
 }
+
+// Prisma 7 runs queries through the mariadb driver adapter, whose connection
+// pool keeps the Node event loop alive. Without disconnecting, the script
+// finishes its work but the process hangs instead of exiting.
+// (Prisma 5/6 ran queries in a separate engine process, so this wasn't needed.)
+await prismaClient.$disconnect();

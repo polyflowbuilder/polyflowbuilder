@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { expect, test } from '@playwright/test';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
@@ -10,7 +10,6 @@ import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUti
 // reorganize the tests
 
 test.describe('create flow routine tests', () => {
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -28,7 +27,7 @@ test.describe('create flow routine tests', () => {
     }
 
     // create test flow to verify creation behavior in frontend
-    await populateFlowcharts(prisma, id, 10);
+    await populateFlowcharts(prismaClient, id, 10);
   });
 
   test.beforeEach(async ({ page }) => {

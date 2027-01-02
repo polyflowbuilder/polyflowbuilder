@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { expect, test } from '@playwright/test';
 import { getUserFlowcharts } from '#lib/server/db/flowchart';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
@@ -17,7 +17,6 @@ interface GetUserFlowchartsExpectedReturnType {
 }
 
 test.describe('FLOW_LIST_CHANGE payload tests for updateUserFlowcharts API', () => {
-  const prisma = new PrismaClient();
   const flowsMain: MutateFlowchartData[] = [];
   let flowIdOther: string;
   let userEmail1: string;
@@ -52,11 +51,11 @@ test.describe('FLOW_LIST_CHANGE payload tests for updateUserFlowcharts API', () 
     }
 
     // create flows for main account
-    await populateFlowcharts(prisma, userIdMain, 3);
+    await populateFlowcharts(prismaClient, userIdMain, 3);
     flowsMain.push(...(await getUserFlowcharts(userIdMain)));
 
     // create flows for other account
-    flowIdOther = (await populateFlowcharts(prisma, userIdOther, 1))[0];
+    flowIdOther = (await populateFlowcharts(prismaClient, userIdOther, 1))[0];
 
     // need to wait here bc we only track lastUpdatedUTC w/ second precision,
     // so if flows are created and updated in less than 1 second, lastUpdatedUTC

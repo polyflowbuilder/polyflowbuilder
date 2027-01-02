@@ -13,7 +13,7 @@ import {
   FLOW_DEFAULT_TERM_DATA,
   CURRENT_FLOW_DATA_VERSION
 } from '#lib/common/config/flowDataConfig';
-import type { DBFlowchart } from '@prisma/client';
+import type { DBFlowchart } from '#prisma-generated';
 import type { GenerateFlowchartData } from '#lib/server/schema/generateFlowchartSchema';
 import type { Course, Flowchart, Term } from '#lib/common/schema/flowchartSchema';
 import type { CourseCache, MutateFlowchartData, ProgramCache } from '#lib/types';

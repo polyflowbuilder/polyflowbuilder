@@ -4,13 +4,11 @@ import path from 'path';
 import fs from 'fs';
 import { z } from 'zod';
 import { getFiles } from '#api/src/dev/common';
+import { prismaClient } from '#lib/server/db/prisma';
 import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
 import { convertFlowchartToDBFlowchart } from '#lib/server/util/flowDataUtil';
-import { PrismaClient } from '@prisma/client';
 import type { Flowchart } from '#lib/common/schema/flowchartSchema';
-import type { DBFlowchart, User } from '@prisma/client';
-
-const prisma = new PrismaClient();
+import type { DBFlowchart, User } from '#prisma-generated';
 
 async function syncUserData() {
   console.log('starting sync of user data to database ...');
@@ -73,10 +71,10 @@ async function syncUserData() {
 
   for (const user of dataToUpload) {
     console.log('syncing user data for', user.user.username);
-    await prisma.user.create({
+    await prismaClient.user.create({
       data: user.user
     });
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       // @ts-expect-error this works
       data: user.flows.map((flow) => {
         // see https://stackoverflow.com/questions/70787660/generated-types-in-prisma-do-not-have-optional-fields-as-defined-in-the-schema
@@ -93,4 +91,7 @@ async function syncUserData() {
   console.log('finished syncing user data to db');
 }
 
-void syncUserData();
+await syncUserData();
+
+// Prisma 7's driver adapter pool keeps the event loop alive; disconnect so the process exits
+await prismaClient.$disconnect();

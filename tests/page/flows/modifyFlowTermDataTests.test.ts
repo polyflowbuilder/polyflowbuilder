@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { dragAndDrop, skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
@@ -16,7 +16,6 @@ import {
 // TODO: include credit bin tests once we add visibility toggle
 
 test.describe('FLOW_TERM_MOD update tests', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -42,14 +41,14 @@ test.describe('FLOW_TERM_MOD update tests', () => {
 
   test.beforeEach(async ({ page }) => {
     await skipWelcomeMessage(page);
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
 
     // create flowcharts to mess around in
-    await populateFlowcharts(prisma, userId, 1, [
+    await populateFlowcharts(prismaClient, userId, 1, [
       {
         idx: 0,
         info: {

@@ -9,7 +9,7 @@ import {
   mockMajorOptionsCacheStore,
   mockAvailableFlowchartCatalogsStore
 } from '#test/util/storeMocks';
-import type { Program } from '@prisma/client';
+import type { Program } from '#prisma-generated';
 
 // see https://github.com/davipon/svelte-component-test-recipes
 

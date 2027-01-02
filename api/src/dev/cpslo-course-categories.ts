@@ -3,7 +3,7 @@ import fs from 'fs';
 import { apiRoot } from './common';
 
 // API data types
-import type { APICourse, GECourse } from '@prisma/client';
+import type { APICourse, GECourse } from '#prisma-generated';
 
 function sniffGWRCourses(inFile: string, outFile: string) {
   console.log(`starting sniffGWRcourses, infile ${inFile}, outFile ${outFile}`);

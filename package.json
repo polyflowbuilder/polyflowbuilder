@@ -54,7 +54,7 @@
     "mysql2": "^3.2.0",
     "prettier": "^3.0.0",
     "prettier-plugin-svelte": "^4.1.1",
-    "prisma": "^5.0.0",
+    "prisma": "^7.10.1",
     "svelte": "^5.55.0",
     "svelte-check": "^4.8.2",
     "svelte-dnd-action": "^0.9.22",
@@ -71,11 +71,13 @@
     "#lib/*": "./src/lib/*",
     "#app.css": "./src/app.css",
     "#api/*": "./api/*",
-    "#test/*": "./tests/*"
+    "#test/*": "./tests/*",
+    "#prisma-generated": "./src/lib/server/db/generated/prisma/client.ts"
   },
   "type": "module",
   "dependencies": {
-    "@prisma/client": "^5.0.0",
+    "@prisma/adapter-mariadb": "^7.10.1",
+    "@prisma/client": "^7.10.1",
     "argon2": "^0.45.2",
     "dotenv": "^18.0.9",
     "ejs": "^3.1.9",
@@ -87,10 +89,9 @@
     "zod": "^4.6.7"
   },
   "allowScripts": {
-    "@prisma/client@5.19.1": true,
-    "@prisma/engines@5.19.1": true,
+    "@prisma/engines@7.10.1": true,
     "argon2@0.45.2": true,
-    "prisma@5.19.1": true,
+    "prisma@7.10.1": true,
     "puppeteer@25.16.0": true
   }
 }

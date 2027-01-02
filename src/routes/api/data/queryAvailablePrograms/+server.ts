@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { initLogger } from '#lib/common/config/loggerConfig';
 import { queryAvailableProgramsSchema } from '#lib/server/schema/queryAvailableProgramsSchema';
 import { getProgramsFromCatalogMajor, getProgramsFromIds } from '#lib/server/db/program';
-import type { Program } from '@prisma/client';
+import type { Program } from '#prisma-generated';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/data/queryAvailablePrograms)');

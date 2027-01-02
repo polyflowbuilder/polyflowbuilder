@@ -15,7 +15,7 @@ import type {
   DBNotification,
   CourseRequisite,
   TermTypicallyOffered
-} from '@prisma/client';
+} from '#prisma-generated';
 
 export const API_DATA_ROOT = '../../';
 

@@ -1,5 +1,5 @@
 import type { Props } from 'tippy.js';
-import type { TermTypicallyOffered } from '@prisma/client';
+import type { TermTypicallyOffered } from '#prisma-generated';
 
 // MutableForEachContainer
 export interface MutableForEachContainerItemInternal {

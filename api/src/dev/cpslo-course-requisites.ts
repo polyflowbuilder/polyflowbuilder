@@ -7,7 +7,7 @@ import fs from 'fs';
 
 import { apiRoot } from './common';
 
-import type { APICourse, CourseRequisite } from '@prisma/client';
+import type { APICourse, CourseRequisite } from '#prisma-generated';
 
 // - concurrent classes
 function generateCourseRequisiteData(catalogYearString: string) {

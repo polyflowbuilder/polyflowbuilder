@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { APICourse } from '@prisma/client';
+import type { APICourse } from '#prisma-generated';
 
 // schema tightly couples w/ allCourseData bc don't know how to pass this data
 // into the schema validator otherwise

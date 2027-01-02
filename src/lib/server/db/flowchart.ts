@@ -1,11 +1,11 @@
-import { Prisma } from '@prisma/client';
-import { prisma } from '#lib/server/db/prisma';
+import { Prisma } from '#prisma-generated';
 import { initLogger } from '#lib/common/config/loggerConfig';
+import { prismaClient } from '#lib/server/db/prisma';
 import {
   convertDBFlowchartToFlowchart,
   convertFlowchartToDBFlowchart
 } from '#lib/server/util/flowDataUtil';
-import type { Program } from '@prisma/client';
+import type { Program } from '#prisma-generated';
 import type { MutateFlowchartData } from '#lib/types';
 
 const logger = initLogger('DB/Flowchart');
@@ -20,7 +20,7 @@ export async function getUserFlowcharts(
     programMetadata?: Program[];
   })[]
 > {
-  const res = await prisma.dBFlowchart.findMany({
+  const res = await prismaClient.dBFlowchart.findMany({
     where: {
       ownerId: userId,
       ...(ids.length && {
@@ -83,7 +83,7 @@ export async function upsertFlowcharts(flowcharts: MutateFlowchartData[]): Promi
   });
 
   // perform interactive transaction to update relevant flowcharts
-  await prisma.$transaction(async (tx) => {
+  await prismaClient.$transaction(async (tx) => {
     for (const { id, dbFlow } of flowTransactionQueryPieces) {
       // termData should never be falsy, always array-type and at minimum []
       if (!dbFlow.termData) {
@@ -127,7 +127,7 @@ export async function upsertFlowcharts(flowcharts: MutateFlowchartData[]): Promi
 }
 
 export async function deleteFlowcharts(ids: string[]): Promise<void> {
-  await prisma.dBFlowchart.deleteMany({
+  await prismaClient.dBFlowchart.deleteMany({
     where: {
       id: {
         in: ids

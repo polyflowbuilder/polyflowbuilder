@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
@@ -9,7 +9,6 @@ import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUti
 // put these tests here instead of w/ component bc this component uses
 // a lot of stores and setting up state is easier when doing it in an e2e env
 test.describe('CourseSearchOptionsSelector tests', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -33,7 +32,7 @@ test.describe('CourseSearchOptionsSelector tests', () => {
     userId = id;
 
     // create flowcharts to mess around in
-    await populateFlowcharts(prisma, userId, 2, [
+    await populateFlowcharts(prismaClient, userId, 2, [
       {
         idx: 1,
         info: {

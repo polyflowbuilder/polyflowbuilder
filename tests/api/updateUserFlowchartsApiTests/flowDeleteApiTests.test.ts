@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { UserDataUpdateChunkType } from '#lib/types/mutateUserDataTypes';
@@ -15,7 +15,6 @@ interface GetUserFlowchartsExpectedReturnType {
 }
 
 test.describe('FLOW_DELETE payload tests for updateUserFlowcharts API', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let flowId: string;
   let userEmail: string;
@@ -40,7 +39,7 @@ test.describe('FLOW_DELETE payload tests for updateUserFlowcharts API', () => {
     userId = id;
 
     // create existing flow to test with
-    flowId = (await populateFlowcharts(prisma, userId, 1))[0];
+    flowId = (await populateFlowcharts(prismaClient, userId, 1))[0];
   });
 
   test.afterAll(async () => {

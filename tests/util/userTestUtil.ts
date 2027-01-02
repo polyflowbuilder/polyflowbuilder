@@ -1,11 +1,9 @@
 // testing utilities related to user manipulation
 
 import { expect } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import type { Page, TestInfo } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
-
-const prisma = new PrismaClient();
 
 export function getUserEmailString(email: string, testInfo: TestInfo) {
   return `${testInfo.project.name}_${email}`;
@@ -20,7 +18,7 @@ export async function performLoginFrontend(page: Page, email: string, password: 
   await expect(page.locator('button')).toBeVisible();
 
   // get previous lastlogindate
-  const prevLastLoginTimeUTC = await prisma.user.findFirst({
+  const prevLastLoginTimeUTC = await prismaClient.user.findFirst({
     where: {
       email
     },
@@ -46,7 +44,7 @@ export async function performLoginFrontend(page: Page, email: string, password: 
   await expect(page).not.toHaveURL(/.*login/);
 
   // make sure that lastlogindate was updated
-  const lastLoginTimeUTC = await prisma.user.findFirst({
+  const lastLoginTimeUTC = await prismaClient.user.findFirst({
     where: {
       email
     },

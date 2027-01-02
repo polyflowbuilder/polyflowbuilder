@@ -5,8 +5,9 @@ import path from 'path';
 import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import { getFiles } from '#api/src/dev/common';
 import { v4 as uuid } from 'uuid';
+import { prismaClient } from '#lib/server/db/prisma';
 import { updateFlowchartDataModel } from '#lib/server/util/userDataModelSync';
-import type { User } from '@prisma/client';
+import type { User } from '#prisma-generated';
 import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 // first init apidata
@@ -66,4 +67,7 @@ async function updateUserFlowchartDataModels() {
   }
 }
 
-void updateUserFlowchartDataModels();
+await updateUserFlowchartDataModels();
+
+// Prisma 7's driver adapter pool keeps the event loop alive; disconnect so the process exits
+await prismaClient.$disconnect();

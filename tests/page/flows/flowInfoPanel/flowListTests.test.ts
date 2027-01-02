@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { dragAndDrop, skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
@@ -12,7 +12,6 @@ import {
 test.describe('flow list tests', () => {
   let userId: string;
   let userEmail: string;
-  const prisma = new PrismaClient();
 
   // eslint-disable-next-line no-empty-pattern
   test.beforeAll(async ({}, testInfo) => {
@@ -32,7 +31,7 @@ test.describe('flow list tests', () => {
 
   test.beforeEach(async ({ page }) => {
     await skipWelcomeMessage(page);
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
@@ -54,7 +53,7 @@ test.describe('flow list tests', () => {
   });
 
   test('ui for single flowchart in flow list correct', async ({ page }) => {
-    await populateFlowcharts(prisma, userId, 1);
+    await populateFlowcharts(prismaClient, userId, 1);
     await page.reload();
 
     await expect(
@@ -67,7 +66,7 @@ test.describe('flow list tests', () => {
   });
 
   test('ui for multiple flows in flow list correct (no overflow)', async ({ page }) => {
-    await populateFlowcharts(prisma, userId, 3);
+    await populateFlowcharts(prismaClient, userId, 3);
     await page.reload();
 
     await expect(
@@ -91,7 +90,7 @@ test.describe('flow list tests', () => {
   });
 
   test('ui for multiple flows in flow list correct (overflow)', async ({ page }) => {
-    await populateFlowcharts(prisma, userId, 10);
+    await populateFlowcharts(prismaClient, userId, 10);
     await page.reload();
 
     await expect(
@@ -139,7 +138,7 @@ test.describe('flow list tests', () => {
   });
 
   test('reordering flows in flow list correct', async ({ page }, testInfo) => {
-    await populateFlowcharts(prisma, userId, 4);
+    await populateFlowcharts(prismaClient, userId, 4);
     await page.reload();
 
     await expect(
@@ -205,7 +204,7 @@ test.describe('flow list tests', () => {
   test('dragging but not reordering flows works as expected (poly-533)', async ({
     page
   }, testInfo) => {
-    await populateFlowcharts(prisma, userId, 4);
+    await populateFlowcharts(prismaClient, userId, 4);
     await page.reload();
 
     await expect(
@@ -260,7 +259,7 @@ test.describe('flow list tests', () => {
   });
 
   test('flow selection works', async ({ page }, testInfo) => {
-    await populateFlowcharts(prisma, userId, 4);
+    await populateFlowcharts(prismaClient, userId, 4);
     await page.reload();
 
     await expect(

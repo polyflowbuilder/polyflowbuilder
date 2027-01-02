@@ -1,5 +1,5 @@
 import { createToken } from '#test/util/tokenTestUtil';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { expect, test } from '@playwright/test';
 import { clearTokensByEmail } from '#lib/server/db/token';
 import { getUserEmailString } from '#test/util/userTestUtil';
@@ -41,7 +41,6 @@ test.describe('reset password page tests (no token)', () => {
 });
 
 test.describe('reset password page tests (token)', () => {
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -55,7 +54,7 @@ test.describe('reset password page tests (token)', () => {
     });
 
     // set up token in DB
-    await createToken(prisma, userEmail, 'PASSWORD_RESET');
+    await createToken(prismaClient, userEmail, 'PASSWORD_RESET');
   });
 
   test.beforeEach(async ({ page }) => {
@@ -108,7 +107,7 @@ test.describe('reset password page tests (token)', () => {
 
   test('token gets deleted before reset can happen', async ({ page }) => {
     // delete token from DB side
-    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prisma);
+    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prismaClient);
 
     // fill and submit
     await page.getByPlaceholder('Password', { exact: true }).fill('test');
@@ -121,13 +120,13 @@ test.describe('reset password page tests (token)', () => {
     );
 
     // recreate the token
-    await createToken(prisma, userEmail, 'PASSWORD_RESET');
+    await createToken(prismaClient, userEmail, 'PASSWORD_RESET');
   });
 
   test('token expires before reset can happen', async ({ page }) => {
     // create token that instantly expired
-    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prisma);
-    await createToken(prisma, userEmail, 'PASSWORD_RESET', true);
+    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prismaClient);
+    await createToken(prismaClient, userEmail, 'PASSWORD_RESET', true);
 
     // wait 1 second bc time precision is 1 second, so need to wait 1 second
     // for instant expiry to take effect
@@ -144,8 +143,8 @@ test.describe('reset password page tests (token)', () => {
     );
 
     // reset token
-    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prisma);
-    await createToken(prisma, userEmail, 'PASSWORD_RESET');
+    await clearTokensByEmail(userEmail, 'PASSWORD_RESET', prismaClient);
+    await createToken(prismaClient, userEmail, 'PASSWORD_RESET');
   });
 
   test('500 failure case', async ({ page }) => {

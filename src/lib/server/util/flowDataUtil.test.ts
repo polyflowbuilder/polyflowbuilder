@@ -4,7 +4,7 @@ import {
   convertFlowchartToDBFlowchart
 } from '#lib/server/util/flowDataUtil';
 import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
-import type { DBFlowchart } from '@prisma/client';
+import type { DBFlowchart } from '#prisma-generated';
 import type { Flowchart, Term } from '#lib/common/schema/flowchartSchema';
 
 // generateFlowchart will be tested in API and e2e tests

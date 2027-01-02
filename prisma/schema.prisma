@@ -1,11 +1,11 @@
 generator client {
-  provider = "prisma-client-js"
-  previewFeatures = ["fullTextSearch", "fullTextIndex"]
+  provider        = "prisma-client"
+  output          = "../src/lib/server/db/generated/prisma"
+  previewFeatures = ["relationJoins"]
 }
 
 datasource db {
   provider = "mysql"
-  url      = env("DATABASE_URL")
 }
 
 model User {

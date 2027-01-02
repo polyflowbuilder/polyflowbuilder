@@ -1,8 +1,8 @@
-import { prisma } from '#lib/server/db/prisma';
-import type { Program } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
+import type { Program } from '#prisma-generated';
 
 export async function getProgramsFromIds(programIds: string[]): Promise<Program[]> {
-  const res = await prisma.program.findMany({
+  const res = await prismaClient.program.findMany({
     where: {
       id: {
         in: programIds
@@ -37,23 +37,27 @@ export async function getProgramsFromIds(programIds: string[]): Promise<Program[
 }
 
 export async function getProgramMajorsFromCatalog(catalog: string): Promise<string[]> {
-  // use raw query bc Prisma by default uses SELECT + in-memory post-processing
-  // for distinct instead of SELECT DISTINCT (which is not ideal in our case)
-  // see https://www.prisma.io/docs/concepts/components/prisma-client/aggregation-grouping-summarizing#select-distinct
-  return (
-    await prisma.$queryRaw<
-      {
-        majorName: string;
-      }[]
-    >`SELECT DISTINCT majorName FROM Program WHERE catalog = ${catalog} ORDER BY majorName ASC;`
-  ).map(({ majorName }) => majorName);
+  // uses groupBy for a server-side SELECT DISTINCT, since Prisma's
+  // `distinct` fetches all rows and dedups in memory instead
+  // see https://www.prisma.io/docs/orm/prisma-client/queries/aggregation-grouping-summarizing
+  const majors = await prismaClient.program.groupBy({
+    by: ['majorName'],
+    where: {
+      catalog
+    },
+    orderBy: {
+      majorName: 'asc'
+    }
+  });
+
+  return majors.map(({ majorName }) => majorName);
 }
 
 export async function getProgramsFromCatalogMajor(
   catalog: string,
   majorName: string
 ): Promise<Program[]> {
-  return await prisma.program.findMany({
+  return await prismaClient.program.findMany({
     where: {
       catalog,
       majorName

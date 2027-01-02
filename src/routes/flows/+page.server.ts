@@ -1,7 +1,7 @@
 import { getCatalogs } from '#lib/server/db/catalog';
 import { getStartYears } from '#lib/server/db/startYear';
 import { redirectIfAnonymous } from '#lib/server/util/authUtil';
-import type { Program } from '@prisma/client';
+import type { Program } from '#prisma-generated';
 import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 import type { RequestEvent } from './$types';
 import type { APICourseFull } from '#lib/types';

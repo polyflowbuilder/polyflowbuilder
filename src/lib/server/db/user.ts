@@ -1,8 +1,8 @@
 // CRUD operations regarding user data
 import argon2 from 'argon2';
-import { prisma } from '#lib/server/db/prisma';
 import { initLogger } from '#lib/common/config/loggerConfig';
-import type { Prisma, User } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
+import type { Prisma, User } from '#prisma-generated';
 
 const logger = initLogger('DB/User');
 
@@ -11,7 +11,7 @@ export async function createUser(registerData: {
   email: string;
   password: string;
 }): Promise<string | null> {
-  const user = await prisma.user.findUnique({
+  const user = await prismaClient.user.findUnique({
     where: {
       email: registerData.email
     }
@@ -21,7 +21,7 @@ export async function createUser(registerData: {
     logger.info('New user attempted to register with existing email');
     return null;
   } else {
-    const newUser = await prisma.user.create({
+    const newUser = await prismaClient.user.create({
       data: {
         username: registerData.username,
         password: await argon2.hash(registerData.password, { type: argon2.argon2id }),
@@ -37,7 +37,7 @@ export async function createUser(registerData: {
 export async function getUserByEmail(email: string): Promise<User | null> {
   // TODO: reconsider cache
 
-  const user = await prisma.user.findUnique({
+  const user = await prismaClient.user.findUnique({
     where: {
       email
     }
@@ -47,7 +47,7 @@ export async function getUserByEmail(email: string): Promise<User | null> {
 }
 
 export async function updateUser(email: string, data: Prisma.UserUpdateInput): Promise<void> {
-  await prisma.user.update({
+  await prismaClient.user.update({
     where: {
       email
     },
@@ -57,7 +57,7 @@ export async function updateUser(email: string, data: Prisma.UserUpdateInput): P
 
 export async function deleteUser(email: string): Promise<void> {
   // deleteMany bc idempotent
-  await prisma.user.deleteMany({
+  await prismaClient.user.deleteMany({
     where: {
       email
     }

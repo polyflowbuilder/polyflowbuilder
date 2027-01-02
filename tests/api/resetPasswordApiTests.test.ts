@@ -1,6 +1,6 @@
 import { createToken } from '#test/util/tokenTestUtil';
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { getUserEmailString } from '#test/util/userTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 
@@ -113,8 +113,7 @@ test.describe('reset password api tests', () => {
       password: 'test'
     });
     // create token
-    const prisma = new PrismaClient();
-    await createToken(prisma, userEmail, 'PASSWORD_RESET');
+    await createToken(prismaClient, userEmail, 'PASSWORD_RESET');
 
     const res = await request.post('/api/auth/resetpassword', {
       data: {

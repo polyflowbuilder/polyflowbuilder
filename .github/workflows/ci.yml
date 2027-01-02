@@ -26,6 +26,7 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci
+      - run: npx svelte-kit sync && npx prisma generate
       - run: npm run check
       - run: npm run lint
 
@@ -45,6 +46,7 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci && npm i -g tsx
+      - run: npx svelte-kit sync && npx prisma generate
       - run: npx prisma migrate deploy
       - run: cd api/src/dev && npx tsx api-data-sync && cd ../../..
       - run: npm run test:unit:coverage
@@ -81,7 +83,7 @@ jobs:
           node-version: 24
           cache: 'npm'
       - run: npm ci && npm i -g tsx
-      - run: npx svelte-kit sync
+      - run: npx svelte-kit sync && npx prisma generate
       - run: npx playwright install --with-deps ${{ matrix.project }}
       - run: npx prisma migrate deploy
       - run: cd api/src/dev && npx tsx api-data-sync && cd ../../..

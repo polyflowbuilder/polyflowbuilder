@@ -1,4 +1,4 @@
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { expect, test } from '@playwright/test';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { UserDataUpdateChunkType } from '#lib/types/mutateUserDataTypes';
@@ -7,7 +7,6 @@ import { getUserEmailString, performLoginBackend } from '#test/util/userTestUtil
 import type { UserDataUpdateChunk } from '#lib/common/schema/mutateUserDataSchema';
 
 test.describe('update user flowchart api tests', () => {
-  const prisma = new PrismaClient();
   let flowId: string;
   let userEmail: string;
 
@@ -30,7 +29,7 @@ test.describe('update user flowchart api tests', () => {
 
     // create dummy flowcharts to tinker with
     flowId = (
-      await prisma.dBFlowchart.create({
+      await prismaClient.dBFlowchart.create({
         data: {
           hash: '1',
           name: 'test1',

@@ -1,12 +1,11 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUtil';
 
 test.describe('flows page header tests', () => {
   test.describe.configure({ mode: 'serial' });
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -86,7 +85,7 @@ test.describe('flows page header tests', () => {
     await expect(page.getByText('Sign In')).toBeVisible();
 
     // check that account was deleted
-    const res = await prisma.user.findFirst({
+    const res = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       }

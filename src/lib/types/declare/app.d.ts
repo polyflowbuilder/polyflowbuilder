@@ -1,8 +1,6 @@
 // See https://kit.svelte.dev/docs/types#app
 // for information about these interfaces
 
-import type { PrismaClient } from '@prisma/client';
-
 // and what to do when importing types
 declare global {
   namespace App {
@@ -23,10 +21,6 @@ declare global {
     }
     // interface Platform {}
   }
-
-  // need var so the client is defined globally
-  // TODO: find a way to remove this
-  var prisma_DO_NOT_IMPORT: PrismaClient | undefined;
 }
 
 export {};

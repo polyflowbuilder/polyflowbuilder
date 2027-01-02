@@ -1,11 +1,11 @@
-import { prisma } from '#lib/server/db/prisma';
 import { initLogger } from '#lib/common/config/loggerConfig';
-import type { TemplateFlowchart } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
+import type { TemplateFlowchart } from '#prisma-generated';
 
 const logger = initLogger('DB/TemplateFlowchart');
 
 export async function getTemplateFlowcharts(programIds: string[]): Promise<TemplateFlowchart[]> {
-  const res = await prisma.templateFlowchart.findMany({
+  const res = await prismaClient.templateFlowchart.findMany({
     where: {
       programId: {
         in: programIds

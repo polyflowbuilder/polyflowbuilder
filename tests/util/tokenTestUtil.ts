@@ -1,4 +1,4 @@
-import type { PrismaClient, TokenType } from '@prisma/client';
+import type { PrismaClient, TokenType } from '#prisma-generated';
 
 export async function createToken(
   prisma: PrismaClient,

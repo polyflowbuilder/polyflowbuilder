@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '#prisma-generated';
 import { initLogger } from '#lib/common/config/loggerConfig';
 import { searchCatalog } from '#lib/server/db/course';
+import { isMySqlSyntaxError } from '#lib/server/util/prismaErrorUtil';
 import { searchCatalogSchema } from '#lib/server/schema/searchCatalogSchema';
 import type { RequestHandler } from '@sveltejs/kit';
 
@@ -39,7 +40,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
       } catch (error) {
         // query valid check bc some queries can be invalid
         // see https://dev.mysql.com/doc/refman/8.0/en/fulltext-boolean.html
-        if (error instanceof Prisma.PrismaClientKnownRequestError && error.meta?.code === '1064') {
+        if (error instanceof Prisma.PrismaClientKnownRequestError && isMySqlSyntaxError(error)) {
           return Response.json(
             {
               message: 'The search query is invalid.'
