@@ -5,7 +5,7 @@ import type {
   APICourse,
   CourseRequisite,
   TermTypicallyOffered
-} from '@prisma/client';
+} from '#prisma-generated';
 
 export type APICourseFull = APICourse & {
   dynamicTerms: Omit<Omit<TermTypicallyOffered, 'id'>, 'catalog'> | null;

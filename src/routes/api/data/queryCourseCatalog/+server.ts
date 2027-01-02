@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '#prisma-generated';
 import { initLogger } from '#lib/common/config/loggerConfig';
 import { searchCatalog } from '#lib/server/db/course';
 import { searchCatalogSchema } from '#lib/server/schema/searchCatalogSchema';
