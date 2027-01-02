@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
@@ -36,7 +36,6 @@ async function computeDistanceToShrink(page: Page) {
 }
 
 test.describe('flow page footer tests', () => {
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -54,7 +53,7 @@ test.describe('flow page footer tests', () => {
     }
 
     // create flowchart to mess around in
-    await populateFlowcharts(prisma, id, 1, [
+    await populateFlowcharts(prismaClient, id, 1, [
       {
         idx: 0,
         info: {

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 
 const FEEDBACK_CONTENT = 'test_feedback_pfb_+wledkcvmwlekm32rj498r3fmkldmclkmlkc';
 
@@ -7,7 +7,6 @@ test.describe('feedback page tests', () => {
   test.describe.configure({
     mode: 'serial'
   });
-  const prisma = new PrismaClient();
 
   test.beforeEach(async ({ page }) => {
     await page.goto('/feedback');
@@ -15,7 +14,7 @@ test.describe('feedback page tests', () => {
 
   test.afterAll(async () => {
     console.log('deleting test feedback submissions');
-    await prisma.feedbackReport.deleteMany({
+    await prismaClient.feedbackReport.deleteMany({
       where: {
         feedback: FEEDBACK_CONTENT
       }
@@ -67,7 +66,7 @@ test.describe('feedback page tests', () => {
     await expect(page.locator('.alert-success')).toBeVisible();
 
     // check for existence in DB
-    const res = await prisma.feedbackReport.findFirst({
+    const res = await prismaClient.feedbackReport.findFirst({
       where: {
         feedback: FEEDBACK_CONTENT
       },

@@ -1,11 +1,10 @@
 import { createUser } from '#lib/server/db/user';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { getUserEmailString } from '#test/util/userTestUtil';
 import { expect, request, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
 
 test.describe('login api tests (POST, DELETE)', () => {
-  const prisma = new PrismaClient();
   let sessionRequestContext: APIRequestContext;
   let userEmail: string;
 
@@ -182,7 +181,7 @@ test.describe('login api tests (POST, DELETE)', () => {
     expect(res.headers()['set-cookie']).toEqual('sId=; Max-Age=0; Path=/; HttpOnly; SameSite=Lax');
 
     // check that user was indeed deleted
-    const userCheck = await prisma.user.findFirst({
+    const userCheck = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       }

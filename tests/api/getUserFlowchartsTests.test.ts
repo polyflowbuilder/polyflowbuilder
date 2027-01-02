@@ -1,6 +1,6 @@
 import { ObjectMap } from '#lib/common/util/ObjectMap';
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { getUserFlowcharts } from '#lib/server/db/flowchart';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
@@ -20,7 +20,6 @@ interface GetUserFlowchartsExpectedReturnType {
 }
 
 test.describe('getUserFlowcharts API tests', () => {
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -87,7 +86,7 @@ test.describe('getUserFlowcharts API tests', () => {
 
   test('authenticated request succeeds with 200 nonempty flowcharts list', async ({ request }) => {
     // create flowcharts
-    const id = await prisma.user.findFirst({
+    const id = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       },
@@ -99,7 +98,7 @@ test.describe('getUserFlowcharts API tests', () => {
       throw new Error('id is null');
     }
 
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       data: [
         {
           hash: '1',
@@ -153,7 +152,7 @@ test.describe('getUserFlowcharts API tests', () => {
     request
   }) => {
     // create flowcharts
-    const id = await prisma.user.findFirst({
+    const id = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       },
@@ -165,7 +164,7 @@ test.describe('getUserFlowcharts API tests', () => {
       throw new Error('id is null');
     }
 
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       data: [
         {
           hash: '1',
@@ -350,7 +349,7 @@ test.describe('getUserFlowcharts API tests', () => {
     request
   }) => {
     // create flowcharts
-    const id = await prisma.user.findFirst({
+    const id = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       },
@@ -362,7 +361,7 @@ test.describe('getUserFlowcharts API tests', () => {
       throw new Error('id is null');
     }
 
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       data: [
         {
           hash: '1',
@@ -474,7 +473,7 @@ test.describe('getUserFlowcharts API tests', () => {
     request
   }) => {
     // create flowcharts
-    const id = await prisma.user.findFirst({
+    const id = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       },
@@ -486,7 +485,7 @@ test.describe('getUserFlowcharts API tests', () => {
       throw new Error('id is null');
     }
 
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       data: [
         {
           hash: '1',
@@ -629,7 +628,7 @@ test.describe('getUserFlowcharts API tests', () => {
     request
   }) => {
     // create flowcharts
-    const id = await prisma.user.findFirst({
+    const id = await prismaClient.user.findFirst({
       where: {
         email: userEmail
       },
@@ -641,7 +640,7 @@ test.describe('getUserFlowcharts API tests', () => {
       throw new Error('id is null');
     }
 
-    await prisma.dBFlowchart.createMany({
+    await prismaClient.dBFlowchart.createMany({
       data: [
         {
           hash: '1',

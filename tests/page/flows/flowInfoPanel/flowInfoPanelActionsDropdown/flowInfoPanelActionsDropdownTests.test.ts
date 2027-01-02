@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { getUserFlowcharts } from '#lib/server/db/flowchart';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
@@ -16,7 +16,6 @@ import {
 // dropdown entries that open modals will be tested separately
 test.describe('FlowInfoPanelActionsDropdown tests', () => {
   test.describe.configure({ mode: 'serial' });
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -40,7 +39,7 @@ test.describe('FlowInfoPanelActionsDropdown tests', () => {
     userId = id;
 
     // populate a flowchart
-    await populateFlowcharts(prisma, userId, 3, [
+    await populateFlowcharts(prismaClient, userId, 3, [
       {
         idx: 0,
         info: {

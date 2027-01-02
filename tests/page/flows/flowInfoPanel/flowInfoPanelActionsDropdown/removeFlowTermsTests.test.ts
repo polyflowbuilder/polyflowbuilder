@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { incrementRangedUnits } from '#lib/common/util/unitCounterUtilCommon';
@@ -182,7 +182,6 @@ async function verifyRemoveTermFailure(
 }
 
 test.describe('remove flowchart terms tests', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -206,7 +205,7 @@ test.describe('remove flowchart terms tests', () => {
     userId = id;
 
     // populate some flowcharts
-    await populateFlowcharts(prisma, userId, 3, [
+    await populateFlowcharts(prismaClient, userId, 3, [
       {
         idx: 0,
         info: {

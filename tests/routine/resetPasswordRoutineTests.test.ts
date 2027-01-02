@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUtil';
 
@@ -7,7 +7,6 @@ test.describe('reset password routine tests', () => {
   test.describe.configure({
     mode: 'serial'
   });
-  const prisma = new PrismaClient();
   let userEmail: string;
 
   // eslint-disable-next-line no-empty-pattern
@@ -59,7 +58,7 @@ test.describe('reset password routine tests', () => {
 
   test('user navigates to reset password link and resets password', async ({ page }) => {
     // get the token from the DB
-    const res = await prisma.token.findFirst({
+    const res = await prismaClient.token.findFirst({
       where: {
         email: userEmail,
         type: 'PASSWORD_RESET'

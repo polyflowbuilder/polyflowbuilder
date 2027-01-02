@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { getUserEmailString, performLoginBackend } from '#test/util/userTestUtil';
@@ -18,7 +18,6 @@ interface GetUserFlowchartsExpectedReturnType {
 }
 
 test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -422,13 +421,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('improperly formatted flow term mod chunk returns 400 (#9)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {
@@ -475,13 +474,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('improperly formatted flow term mod chunk returns 400 (#10)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {
@@ -529,13 +528,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('valid term mod chunk returns 200 (rearrange in single term)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {
@@ -600,13 +599,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('valid term mod chunk returns 200 (rearrange from multiple terms)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {
@@ -687,13 +686,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('valid term mod chunk returns 200 (new course)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {
@@ -769,13 +768,13 @@ test.describe('FLOW_TERM_MOD payload tests for updateUserFlowcharts API', () => 
 
   test('valid term mod chunk returns 200 (rearrange + new course)', async ({ request }) => {
     // create a flow to test with
-    await prisma.dBFlowchart.deleteMany({
+    await prismaClient.dBFlowchart.deleteMany({
       where: {
         ownerId: userId
       }
     });
     const flowId = (
-      await populateFlowcharts(prisma, userId, 1, [
+      await populateFlowcharts(prismaClient, userId, 1, [
         {
           idx: 0,
           info: {

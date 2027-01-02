@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
@@ -7,7 +7,6 @@ import { FLOW_LIST_ITEM_SELECTOR } from '#test/util/selectorTestUtil';
 import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUtil';
 
 test.describe('flowchart viewer tests', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -28,7 +27,7 @@ test.describe('flowchart viewer tests', () => {
     userId = id;
 
     // create flowcharts to mess around in
-    await populateFlowcharts(prisma, userId, 4, [
+    await populateFlowcharts(prismaClient, userId, 4, [
       {
         idx: 2,
         info: {

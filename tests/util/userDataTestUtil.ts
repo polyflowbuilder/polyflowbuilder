@@ -1,6 +1,6 @@
 import { incrementRangedUnits } from '#lib/common/util/unitCounterUtilCommon';
 import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
-import type { PrismaClient } from '@prisma/client';
+import type { PrismaClient } from '#prisma-generated';
 
 export async function populateFlowcharts(
   prisma: PrismaClient,

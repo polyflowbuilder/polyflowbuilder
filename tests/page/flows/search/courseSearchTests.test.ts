@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { PrismaClient } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
 import { populateFlowcharts } from '#test/util/userDataTestUtil';
 import { createUser, deleteUser } from '#lib/server/db/user';
 import { dragAndDrop, skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
@@ -143,7 +143,6 @@ async function assertCorrectCatalogSearch(
 }
 
 test.describe('course search tests', () => {
-  const prisma = new PrismaClient();
   let userId: string;
   let userEmail: string;
 
@@ -164,7 +163,7 @@ test.describe('course search tests', () => {
     userId = id;
 
     // create flowcharts to mess around in
-    await populateFlowcharts(prisma, userId, 2, [
+    await populateFlowcharts(prismaClient, userId, 2, [
       {
         idx: 1,
         info: {
