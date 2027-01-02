@@ -1,5 +1,5 @@
 import tippy from 'tippy.js';
-import { MAX_TOOLTIP_WIDTH_PX } from '$lib/client/config/uiConfig';
+import { MAX_TOOLTIP_WIDTH_PX } from '#lib/client/config/uiConfig';
 import type { Props } from 'tippy.js';
 
 function mergeDefaultTooltipParams(params: Partial<Props>): Partial<Props> {

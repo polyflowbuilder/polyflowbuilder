@@ -1,6 +1,6 @@
-import { deleteUser } from '$lib/server/db/user';
+import { deleteUser } from '#lib/server/db/user';
 import { expect, test } from '@playwright/test';
-import { getUserEmailString } from '$test/util/userTestUtil';
+import { getUserEmailString } from '#test/util/userTestUtil';
 
 test.describe('registration page tests', () => {
   let userEmail: string;
@@ -152,11 +152,11 @@ test.describe('registration page tests', () => {
 
   test('500 case with valid registration data', async ({ page }) => {
     // mock 500 invalid response
-    await page.route('/register', async (route) => {
+    await page.route(/\/register$/, async (route) => {
       await route.fulfill({
-        status: 200,
+        status: 500,
         contentType: 'application/json',
-        body: String.raw`{"type":"failure","status":500,"data":"[{\"error\":1},true]"}`
+        body: String.raw`{"type":"failure","status":500,"location":"/register"}`
       });
     });
 

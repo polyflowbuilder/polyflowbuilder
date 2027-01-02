@@ -1,9 +1,8 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
 import { Prisma } from '@prisma/client';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { searchCatalog } from '$lib/server/db/course';
-import { searchCatalogSchema } from '$lib/server/schema/searchCatalogSchema';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { searchCatalog } from '#lib/server/db/course';
+import { searchCatalogSchema } from '#lib/server/schema/searchCatalogSchema';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/data/queryCourseCatalog)');
@@ -12,7 +11,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure user is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Request was unauthenticated. Please authenticate and try again.'
         },
@@ -33,7 +32,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
           parseResults.data.field
         );
 
-        return json({
+        return Response.json({
           message: 'Catalog search request successful.',
           results: searchResults
         });
@@ -41,7 +40,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         // query valid check bc some queries can be invalid
         // see https://dev.mysql.com/doc/refman/8.0/en/fulltext-boolean.html
         if (error instanceof Prisma.PrismaClientKnownRequestError && error.meta?.code === '1064') {
-          return json(
+          return Response.json(
             {
               message: 'The search query is invalid.'
             },
@@ -55,7 +54,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -67,7 +66,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while performing catalog search, please try again a bit later.'
       },

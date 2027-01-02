@@ -1,9 +1,9 @@
-import { prisma } from '$lib/server/db/prisma';
+import { prisma } from '#lib/server/db/prisma';
 import { Prisma } from '@prisma/client';
-import { MAX_SEARCH_RESULTS_RETURN_COUNT } from '$lib/common/config/catalogSearchConfig';
+import { MAX_SEARCH_RESULTS_RETURN_COUNT } from '#lib/common/config/catalogSearchConfig';
 import type { APICourse } from '@prisma/client';
-import type { CatalogSearchValidFields } from '$lib/server/schema/searchCatalogSchema';
-import type { APICourseFull, CatalogSearchResults } from '$lib/types';
+import type { CatalogSearchValidFields } from '#lib/server/schema/searchCatalogSchema';
+import type { APICourseFull, CatalogSearchResults } from '#lib/types';
 
 function mapDBFullCourseDataRawToAPICourseFull(
   courses: (APICourse & {

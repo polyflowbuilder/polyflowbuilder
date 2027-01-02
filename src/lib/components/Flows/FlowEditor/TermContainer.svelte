@@ -1,17 +1,17 @@
 <script lang="ts">
   import CourseItem from './CourseItem.svelte';
-  import MutableForEachContainer from '$lib/components/common/MutableForEachContainer.svelte';
-  import { selectedCourses } from '$lib/client/stores/UIDataStore';
-  import { courseCache, programCache } from '$lib/client/stores/apiDataStore';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { UPDATE_CHUNK_DELAY_TIME_MS } from '$lib/client/config/editorConfig';
-  import { COURSE_ITEM_SIZE_PX, TERM_CONTAINER_WIDTH_PX } from '$lib/client/config/uiConfig';
+  import MutableForEachContainer from '#lib/components/common/MutableForEachContainer.svelte';
+  import { selectedCourses } from '#lib/client/stores/UIDataStore';
+  import { courseCache, programCache } from '#lib/client/stores/apiDataStore';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { UPDATE_CHUNK_DELAY_TIME_MS } from '#lib/client/config/editorConfig';
+  import { COURSE_ITEM_SIZE_PX, TERM_CONTAINER_WIDTH_PX } from '#lib/client/config/uiConfig';
   import {
     buildTermCourseItemsData,
     buildTermModUpdateChunkFromCourseItems
-  } from '$lib/client/util/courseItemUtil';
-  import type { Term } from '$lib/common/schema/flowchartSchema';
-  import type { CourseItemData, SelectedCourse } from '$lib/types';
+  } from '#lib/client/util/courseItemUtil';
+  import type { Term } from '#lib/common/schema/flowchartSchema';
+  import type { CourseItemData, SelectedCourse } from '#lib/types';
 
   export let flowId: string;
   export let flowProgramId: string[];
@@ -120,7 +120,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .termContainerHeader {
     height: 2rem;

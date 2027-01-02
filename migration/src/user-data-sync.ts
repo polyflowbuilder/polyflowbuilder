@@ -3,11 +3,11 @@
 import path from 'path';
 import fs from 'fs';
 import { z } from 'zod';
-import { getFiles } from '../../api/src/dev/common';
-import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';
-import { convertFlowchartToDBFlowchart } from '$lib/server/util/flowDataUtil';
+import { getFiles } from '#api/src/dev/common';
+import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
+import { convertFlowchartToDBFlowchart } from '#lib/server/util/flowDataUtil';
 import { PrismaClient } from '@prisma/client';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 import type { DBFlowchart, User } from '@prisma/client';
 
 const prisma = new PrismaClient();

@@ -1,6 +1,6 @@
-import { deleteUser } from '$lib/server/db/user';
+import { deleteUser } from '#lib/server/db/user';
 import { expect, test } from '@playwright/test';
-import { getUserEmailString } from '$test/util/userTestUtil';
+import { getUserEmailString } from '#test/util/userTestUtil';
 
 test.describe('register api tests', () => {
   test.describe.configure({ mode: 'serial' });
@@ -152,7 +152,12 @@ test.describe('register api tests', () => {
 
   test('send garbage request results in 500', async ({ request }) => {
     // honestly not sure why this triggers 500 but will roll with it
-    const res = await request.post('/api/auth/register', {});
+    const res = await request.post('/api/auth/register', {
+      // explicit content-type so the request passes Kit 3's CSRF check
+      // (which rejects origin-less, content-type-less mutations with 403)
+      data: Buffer.from('this is not valid json'),
+      headers: { 'content-type': 'application/json' }
+    });
 
     const expectedResponseBody = {
       message: 'An error occurred while creating the new account, please try again later.'

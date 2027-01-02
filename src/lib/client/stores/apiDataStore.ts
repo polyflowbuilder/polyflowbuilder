@@ -1,7 +1,7 @@
 import { writable } from 'svelte/store';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { writeOnceStore } from '$lib/client/stores/util';
-import type { ConcOptionsCache, CourseCache, MajorOptionsCache, ProgramCache } from '$lib/types';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { writeOnceStore } from '#lib/client/stores/util';
+import type { ConcOptionsCache, CourseCache, MajorOptionsCache, ProgramCache } from '#lib/types';
 
 // API data for flowcharts
 export const availableFlowchartStartYears = writeOnceStore<string[]>([]);

@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
-import { version } from '$app/environment';
-import { initLogger } from '$lib/common/config/loggerConfig';
+import { version } from '$app/env';
+import { initLogger } from '#lib/common/config/loggerConfig';
 
 const logger = initLogger('Config/EnvConfig');
 

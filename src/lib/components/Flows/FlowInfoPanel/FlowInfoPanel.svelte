@@ -2,9 +2,9 @@
 <script lang="ts">
   import { tweened } from 'svelte/motion';
   import { cubicOut } from 'svelte/easing';
-  import { viewingFlowInfoPanel } from '$lib/client/stores/UIDataStore';
-  import { AddCoursesTab, ManageFlowsTab } from '$lib/components/Flows/FlowInfoPanel';
-  import { PANEL_SIZE_CLOSED, PANEL_SIZE_OPEN } from '$lib/client/config/uiConfig';
+  import { viewingFlowInfoPanel } from '#lib/client/stores/UIDataStore';
+  import { AddCoursesTab, ManageFlowsTab } from '#lib/components/Flows/FlowInfoPanel';
+  import { PANEL_SIZE_CLOSED, PANEL_SIZE_OPEN } from '#lib/client/config/uiConfig';
 
   // collapsible side panel logic
   // eslint-disable-next-line @typescript-eslint/no-deprecated
@@ -56,7 +56,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .flowInfoPanel.card {
     @apply shadow-sm border-base-300 ml-2 mt-0 rounded-xs;

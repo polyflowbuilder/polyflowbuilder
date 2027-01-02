@@ -1,18 +1,18 @@
 <script lang="ts">
-  import FlowPropertiesSelector from '$lib/components/common/FlowPropertiesSelector';
+  import FlowPropertiesSelector from '#lib/components/common/FlowPropertiesSelector';
   import { tick } from 'svelte';
-  import { modal } from '$lib/client/util/modalUtil';
-  import { Toggle } from '$lib/components/common';
-  import { courseCache } from '$lib/client/stores/apiDataStore';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { newFlowModalOpen } from '$lib/client/stores/modalStateStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { MODAL_CLOSE_TIME_MS } from '$lib/client/config/uiConfig';
-  import { UserDataUpdateChunkType } from '$lib/types';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { UPDATE_CHUNK_DELAY_TIME_MS } from '$lib/client/config/editorConfig';
-  import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-  import type { APICourseFull, CourseCacheKey } from '$lib/types';
+  import { modal } from '#lib/client/util/modalUtil';
+  import { Toggle } from '#lib/components/common';
+  import { courseCache } from '#lib/client/stores/apiDataStore';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { newFlowModalOpen } from '#lib/client/stores/modalStateStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { MODAL_CLOSE_TIME_MS } from '#lib/client/config/uiConfig';
+  import { UserDataUpdateChunkType } from '#lib/types';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { UPDATE_CHUNK_DELAY_TIME_MS } from '#lib/client/config/editorConfig';
+  import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+  import type { APICourseFull, CourseCacheKey } from '#lib/types';
 
   // data props
 

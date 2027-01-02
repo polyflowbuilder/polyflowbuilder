@@ -1,11 +1,11 @@
-import { courseCache } from '$lib/client/stores/apiDataStore';
-import { activeSearchResults, searchCache } from '$lib/client/stores/catalogSearchStore';
+import { courseCache } from '#lib/client/stores/apiDataStore';
+import { activeSearchResults, searchCache } from '#lib/client/stores/catalogSearchStore';
 import {
   SEARCH_DELAY_TIME_MS,
   BOOLEAN_SEARCH_OPERATORS_REGEX
-} from '$lib/client/config/catalogSearchConfigClient';
-import type { CatalogSearchValidFields } from '$lib/server/schema/searchCatalogSchema';
-import type { CatalogSearchResults, CourseCache, SearchCache } from '$lib/types';
+} from '#lib/client/config/catalogSearchConfigClient';
+import type { CatalogSearchValidFields } from '#lib/server/schema/searchCatalogSchema';
+import type { CatalogSearchResults, CourseCache, SearchCache } from '#lib/types';
 
 let delayingBeforeSearch = false;
 let beforeSearchTimer: ReturnType<typeof setTimeout>;

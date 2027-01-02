@@ -1,13 +1,13 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { createCourseCacheFromEntries } from '$test/util/courseCacheUtil';
-import { TEST_FLOWCHART_SINGLE_PROGRAM_1 } from '$test/util/testFlowcharts';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { createCourseCacheFromEntries } from '#test/util/courseCacheUtil';
+import { TEST_FLOWCHART_SINGLE_PROGRAM_1 } from '#test/util/testFlowcharts';
 import {
   computeTermUnits,
   computeTotalUnits,
   incrementRangedUnits
-} from '$lib/common/util/unitCounterUtilCommon';
-import type { Course } from '$lib/common/schema/flowchartSchema';
+} from '#lib/common/util/unitCounterUtilCommon';
+import type { Course } from '#lib/common/schema/flowchartSchema';
 
 // init API data
 await apiDataConfig.init();

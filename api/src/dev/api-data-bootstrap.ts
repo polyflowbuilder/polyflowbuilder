@@ -6,8 +6,8 @@
 // option to load from FS instead of DB
 
 import fs from 'fs';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import type { APICourseFull, APIData } from '$lib/types';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import type { APICourseFull, APIData } from '#lib/types';
 import type {
   Program,
   GECourse,

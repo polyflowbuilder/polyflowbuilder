@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { queryAvailableMajorsSchema } from '$lib/server/schema/queryAvailableMajorsSchema';
-import { getProgramMajorsFromCatalog } from '$lib/server/db/program';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { queryAvailableMajorsSchema } from '#lib/server/schema/queryAvailableMajorsSchema';
+import { getProgramMajorsFromCatalog } from '#lib/server/db/program';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/data/queryAvailableMajors)');
@@ -11,7 +10,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure request is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Available majors query request must be authenticated.'
         },
@@ -30,13 +29,13 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     if (parseResults.success) {
       const results = await getProgramMajorsFromCatalog(parseResults.data.query.catalog);
 
-      return json({
+      return Response.json({
         message: 'Available majors query successful.',
         results
       });
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -48,7 +47,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while querying available majors, please try again a bit later.'
       },

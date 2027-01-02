@@ -1,16 +1,19 @@
 {
   "compilerOptions": {
+    // `#lib/*` subpath imports resolve at runtime via the "imports" field in the
+    // root package.json. TypeScript does not apply extension inference to
+    // imports-field targets, so extensionless `#lib` specifiers need a paths
+    // entry here too (mirroring the root tsconfig).
     "paths": {
-      "$lib": ["../../src/lib"],
-      "$lib/*": ["../../src/lib/*"]
+      "#lib/*": ["../../src/lib/*"],
+      "#api/*": ["../../api/*"]
     },
-    "baseUrl": "./",
     "esModuleInterop": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
     "strictNullChecks": true,
     "lib": ["esnext", "DOM", "DOM.Iterable"],
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "module": "esnext",
     "target": "esnext"
   }

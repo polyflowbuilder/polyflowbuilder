@@ -1,9 +1,9 @@
-import { COLORS } from '$lib/common/config/colorConfig';
-import { SANITIZE_REGEX } from '$lib/common/config/catalogSearchConfig';
-import { incrementRangedUnits } from '$lib/common/util/unitCounterUtilCommon';
-import { getCourseFromCourseCache } from '$lib/common/util/courseDataUtilCommon';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache, FlowEditorFooterUnitCounts, ProgramCache } from '$lib/types';
+import { COLORS } from '#lib/common/config/colorConfig';
+import { SANITIZE_REGEX } from '#lib/common/config/catalogSearchConfig';
+import { incrementRangedUnits } from '#lib/common/util/unitCounterUtilCommon';
+import { getCourseFromCourseCache } from '#lib/common/util/courseDataUtilCommon';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache, FlowEditorFooterUnitCounts, ProgramCache } from '#lib/types';
 
 // TODO: combine with unitCounterUtilCommon?
 // since we're traversing the entire unit tree in both cases

@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
-import { populateFlowcharts } from '$test/util/userDataTestUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
-import { getUserEmailString, performLoginBackend } from '$test/util/userTestUtil';
+import { populateFlowcharts } from '#test/util/userDataTestUtil';
+import { createUser, deleteUser } from '#lib/server/db/user';
+import { getUserEmailString, performLoginBackend } from '#test/util/userTestUtil';
 import {
   UserDataUpdateChunkType,
   UserDataUpdateChunkTERM_MODCourseDataFrom
-} from '$lib/types/mutateUserDataTypes';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache } from '$lib/types/apiDataTypes';
+} from '#lib/types/mutateUserDataTypes';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache } from '#lib/types/apiDataTypes';
 
 // see API route for expected return type
 interface GetUserFlowchartsExpectedReturnType {

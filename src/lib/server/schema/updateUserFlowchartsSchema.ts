@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { UserDataUpdateChunkSchema } from '$lib/common/schema/mutateUserDataSchema';
+import { UserDataUpdateChunkSchema } from '#lib/common/schema/mutateUserDataSchema';
 
 // validation schema for updateUserFlowcharts payload
 export const updateUserFlowchartsSchema = z.object({

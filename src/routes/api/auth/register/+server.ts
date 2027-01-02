@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { createUser } from '$lib/server/db/user';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { registerValidationSchema } from '$lib/server/schema/registerSchema';
+import { createUser } from '#lib/server/db/user';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { registerValidationSchema } from '#lib/server/schema/registerSchema';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/auth/register');
@@ -22,7 +21,7 @@ export const POST: RequestHandler = async ({ request }) => {
       });
 
       if (createUserResult === null) {
-        return json(
+        return Response.json(
           {
             message: 'An account with this email already exists.'
           },
@@ -31,7 +30,7 @@ export const POST: RequestHandler = async ({ request }) => {
           }
         );
       } else {
-        return json(
+        return Response.json(
           {
             message: 'Account successfully created.'
           },
@@ -43,7 +42,7 @@ export const POST: RequestHandler = async ({ request }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -56,7 +55,7 @@ export const POST: RequestHandler = async ({ request }) => {
   } catch (error) {
     logger.error('an internal error occurred', error);
 
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while creating the new account, please try again later.'
       },

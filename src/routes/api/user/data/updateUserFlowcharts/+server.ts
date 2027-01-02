@@ -1,9 +1,8 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { updateUserFlowchartsSchema } from '$lib/server/schema/updateUserFlowchartsSchema';
-import { persistUserDataChangesServer } from '$lib/server/util/mutateUserDataUtilServer';
-import { applyTransformToNestedObjectProperties } from '$lib/common/util/objectUtilCommon';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { updateUserFlowchartsSchema } from '#lib/server/schema/updateUserFlowchartsSchema';
+import { persistUserDataChangesServer } from '#lib/server/util/mutateUserDataUtilServer';
+import { applyTransformToNestedObjectProperties } from '#lib/common/util/objectUtilCommon';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/user/data/updateUserFlowcharts)');
@@ -12,7 +11,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
   try {
     // ensure user is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Request was unauthenticated. Please authenticate and try again.'
         },
@@ -44,7 +43,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
       );
 
       if (success) {
-        return json(
+        return Response.json(
           {
             message: 'User flowchart data changes successfully persisted.'
           },
@@ -53,7 +52,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
           }
         );
       } else {
-        return json(
+        return Response.json(
           {
             message: 'Requested user flowchart updates are not valid for these data.'
           },
@@ -65,7 +64,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -77,7 +76,7 @@ export const POST: RequestHandler = async ({ request, locals }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while updating user flowcharts, please try again a bit later.'
       },

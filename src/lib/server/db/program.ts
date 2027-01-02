@@ -1,4 +1,4 @@
-import { prisma } from '$lib/server/db/prisma';
+import { prisma } from '#lib/server/db/prisma';
 import type { Program } from '@prisma/client';
 
 export async function getProgramsFromIds(programIds: string[]): Promise<Program[]> {

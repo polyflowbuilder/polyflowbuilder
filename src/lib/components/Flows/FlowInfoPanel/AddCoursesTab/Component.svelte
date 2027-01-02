@@ -1,23 +1,23 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import CourseItem from '../../FlowEditor/CourseItem.svelte';
-  import MutableForEachContainer from '$lib/components/common/MutableForEachContainer.svelte';
+  import CourseItem from '#lib/components/Flows/FlowEditor/CourseItem.svelte';
+  import MutableForEachContainer from '#lib/components/common/MutableForEachContainer.svelte';
   import CourseSearchOptionsSelector from './CourseSearchOptionsSelector.svelte';
-  import { tooltip } from '$lib/client/util/tooltipUtil';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { COURSE_ITEM_SIZE_PX } from '$lib/client/config/uiConfig';
-  import { getCatalogFromProgramID } from '$lib/common/util/flowDataUtilCommon';
-  import { searchHelpTooltipConfig } from '$lib/client/config/catalogSearchConfigClient';
-  import { buildTermCourseItemsData } from '$lib/client/util/courseItemUtil';
-  import { courseCache, programCache } from '$lib/client/stores/apiDataStore';
-  import { initSearch, transformRawQuery } from '$lib/client/util/courseSearchUtil';
-  import { MAX_SEARCH_RESULTS_RETURN_COUNT } from '$lib/common/config/catalogSearchConfig';
-  import { activeSearchResults, searchCache } from '$lib/client/stores/catalogSearchStore';
+  import { tooltip } from '#lib/client/util/tooltipUtil';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { COURSE_ITEM_SIZE_PX } from '#lib/client/config/uiConfig';
+  import { getCatalogFromProgramID } from '#lib/common/util/flowDataUtilCommon';
+  import { searchHelpTooltipConfig } from '#lib/client/config/catalogSearchConfigClient';
+  import { buildTermCourseItemsData } from '#lib/client/util/courseItemUtil';
+  import { courseCache, programCache } from '#lib/client/stores/apiDataStore';
+  import { initSearch, transformRawQuery } from '#lib/client/util/courseSearchUtil';
+  import { MAX_SEARCH_RESULTS_RETURN_COUNT } from '#lib/common/config/catalogSearchConfig';
+  import { activeSearchResults, searchCache } from '#lib/client/stores/catalogSearchStore';
   import { faExclamationCircle, faFileCircleXmark } from '@fortawesome/free-solid-svg-icons';
-  import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-  import type { CourseItemData } from '$lib/types';
-  import type { CatalogSearchValidFields } from '$lib/server/schema/searchCatalogSchema';
+  import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+  import type { CourseItemData } from '#lib/types';
+  import type { CatalogSearchValidFields } from '#lib/server/schema/searchCatalogSchema';
 
   // search options
   let searchProgramIndex = -1;
@@ -160,7 +160,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .invalidSearchIcon {
     @apply text-red-600;

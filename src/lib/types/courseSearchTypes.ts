@@ -1,5 +1,5 @@
-import type { ObjectMap } from '$lib/common/util/ObjectMap';
-import type { APICourseFull } from '$lib/types';
+import type { ObjectMap } from '#lib/common/util/ObjectMap';
+import type { APICourseFull } from '#lib/types';
 
 export interface CatalogSearchResults {
   searchResults: APICourseFull[];

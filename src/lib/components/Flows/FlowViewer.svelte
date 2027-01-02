@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { FlowEditor } from '$lib/components/Flows/FlowEditor';
-  import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+  import { FlowEditor } from '#lib/components/Flows/FlowEditor';
+  import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
   export let flowchart: Flowchart | null;
   export let displayCreditBin = false;
@@ -30,7 +30,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .flowViewer.card {
     @apply shadow-sm border-base-300 mx-2 mt-0 rounded-xs;

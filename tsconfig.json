@@ -1,5 +1,5 @@
 {
-  "extends": "./.svelte-kit/tsconfig.json",
+  "extends": "$app/tsconfig",
   // lets TypeScript 7.1 (@typescript/native, used via svelte-check --tsgo)
   // type check .svelte files by mapping them through svelte2tsx
   "contentMappers": [{ "package": "@sveltejs/ts-content-mapper" }],
@@ -12,10 +12,35 @@
     "skipLibCheck": true,
     "sourceMap": true,
     "strict": true,
-    "types": ["vitest/globals", "./node_modules/@testing-library/jest-dom/types/vitest"]
-  }
-  // Path aliases are handled by https://kit.svelte.dev/docs/configuration#alias
-  //
-  // If you want to overwrite includes/excludes, make sure to copy over the relevant includes/excludes
-  // from the referenced tsconfig.json - TypeScript does not merge them in
+    "types": [
+      "$app/types",
+      "vitest/globals",
+      "./node_modules/@testing-library/jest-dom/types/vitest"
+    ],
+    // `paths` fully replaces the ones from $app/tsconfig (they do not merge).
+    // These entries duplicate the package.json `imports` field because
+    // Playwright's test runner resolves specifiers through tsconfig paths only,
+    // and TypeScript applies no extension inference to imports-field targets.
+    // All specifiers are extensionless (Vite/TS resolve them to .ts); keep in
+    // sync with the `imports` field.
+    "paths": {
+      "#lib/*": ["./src/lib/*"],
+      "#test/*": ["./tests/*"]
+    }
+  },
+  // $app/tsconfig does not specify include/exclude, so we must
+  "include": [
+    ".svelte-kit/ambient.d.ts",
+    ".svelte-kit/env.d.ts",
+    ".svelte-kit/non-ambient.d.ts",
+    ".svelte-kit/types/**/$types.d.ts",
+    "vite.config.ts",
+    "src/**/*.js",
+    "src/**/*.ts",
+    "src/**/*.svelte",
+    "tests/**/*.js",
+    "tests/**/*.ts",
+    "tests/**/*.svelte"
+  ],
+  "exclude": ["node_modules/**", "src/service-worker/**"]
 }

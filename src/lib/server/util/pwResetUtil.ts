@@ -1,8 +1,8 @@
 import argon2 from 'argon2';
 import { sendEmail } from './emailUtil';
-import { updateUser } from '$lib/server/db/user';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { clearTokensByEmail, upsertToken } from '$lib/server/db/token';
+import { updateUser } from '#lib/server/db/user';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { clearTokensByEmail, upsertToken } from '#lib/server/db/token';
 
 const logger = initLogger('Util/PWResetUtil');
 

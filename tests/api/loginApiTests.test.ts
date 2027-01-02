@@ -1,6 +1,6 @@
-import { createUser } from '$lib/server/db/user';
+import { createUser } from '#lib/server/db/user';
 import { PrismaClient } from '@prisma/client';
-import { getUserEmailString } from '$test/util/userTestUtil';
+import { getUserEmailString } from '#test/util/userTestUtil';
 import { expect, request, test } from '@playwright/test';
 import type { APIRequestContext } from '@playwright/test';
 
@@ -104,7 +104,10 @@ test.describe('login api tests (POST, DELETE)', () => {
   test('authentication successful with 200 response', async () => {
     // init session context here so we can use cookies to logout
     sessionRequestContext = await request.newContext({
-      baseURL: 'http://localhost:4173'
+      baseURL: 'http://localhost:4173',
+      // browser-like Origin header so bodyless DELETE requests pass Kit 3's
+      // CSRF check (see note in the garbage-request tests)
+      extraHTTPHeaders: { origin: 'http://localhost:4173' }
     });
 
     const res = await sessionRequestContext.post('/api/auth/login', {
@@ -191,7 +194,12 @@ test.describe('login api tests (POST, DELETE)', () => {
     // honestly not sure why this triggers 500 but will roll with it
 
     // POST
-    const res = await request.post('/api/auth/login', {});
+    const res = await request.post('/api/auth/login', {
+      // explicit content-type so the request passes Kit 3's CSRF check
+      // (which rejects origin-less, content-type-less mutations with 403)
+      data: Buffer.from('this is not valid json'),
+      headers: { 'content-type': 'application/json' }
+    });
 
     const expectedResponseBody = {
       message: 'An error occurred while authenticating user, please try again later.'

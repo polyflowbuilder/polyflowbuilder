@@ -1,14 +1,14 @@
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
-import { getUserFlowcharts } from '$lib/server/db/flowchart';
-import { skipWelcomeMessage } from '$test/util/frontendInteractionUtil';
-import { populateFlowcharts } from '$test/util/userDataTestUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
-import { getUserEmailString, performLoginFrontend } from '$test/util/userTestUtil';
+import { getUserFlowcharts } from '#lib/server/db/flowchart';
+import { skipWelcomeMessage } from '#test/util/frontendInteractionUtil';
+import { populateFlowcharts } from '#test/util/userDataTestUtil';
+import { createUser, deleteUser } from '#lib/server/db/user';
+import { getUserEmailString, performLoginFrontend } from '#test/util/userTestUtil';
 import {
   FLOW_LIST_ITEM_SELECTOR,
   FLOW_LIST_ITEM_SELECTED_SELECTOR
-} from '$test/util/selectorTestUtil';
+} from '#test/util/selectorTestUtil';
 import type { Page } from '@playwright/test';
 
 async function assertCorrectFailureHandling(page: Page, dialogMessage: string) {

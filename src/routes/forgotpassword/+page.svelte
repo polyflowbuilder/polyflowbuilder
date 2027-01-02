@@ -1,10 +1,10 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { faUser } from '@fortawesome/free-solid-svg-icons';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import { AlertError, AlertSuccess } from '$lib/components/common';
+  import { AlertError, AlertSuccess } from '#lib/components/common';
   import type { ActionData, PageData } from './$types';
 
   export let data: PageData;
@@ -37,7 +37,7 @@
         />
       {/if}
 
-      {#if $page.status === 500}
+      {#if page.status === 500}
         <AlertError
           text="An error occurred when sending the password reset request. Please try again a bit
       later."

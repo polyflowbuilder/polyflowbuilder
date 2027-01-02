@@ -62,7 +62,12 @@ test.describe('forgot password api tests', () => {
   });
 
   test('send garbage request results in 500', async ({ request }) => {
-    const res = await request.post('/api/auth/forgotpassword', {});
+    const res = await request.post('/api/auth/forgotpassword', {
+      // explicit content-type so the request passes Kit 3's CSRF check
+      // (which rejects origin-less, content-type-less mutations with 403)
+      data: Buffer.from('this is not valid json'),
+      headers: { 'content-type': 'application/json' }
+    });
 
     const expectedResponseBody = {
       message:

@@ -2,11 +2,11 @@
 // needs to be in another file, see issue:
 // https://github.com/sveltejs/kit/discussions/9759
 
-import { apiData } from '$lib/server/config/apiDataConfig';
+import { apiData } from '#lib/server/config/apiDataConfig';
 import { writable } from 'svelte/store';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
-import type { MajorOptionsCache, CourseCache, ProgramCache, ConcOptionsCache } from '$lib/types';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
+import type { MajorOptionsCache, CourseCache, ProgramCache, ConcOptionsCache } from '#lib/types';
 
 // set stores
 const mockAvailableFlowchartStartYearsWritable = writable<string[]>([]);

@@ -1,12 +1,12 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { resolve } from '$app/paths';
-  import { welcomeModalOpen } from '$lib/client/stores/modalStateStore';
+  import { welcomeModalOpen } from '#lib/client/stores/modalStateStore';
+  import { goto, refreshAll } from '$app/navigation';
   import { faGithub, faDiscord } from '@fortawesome/free-brands-svg-icons';
-  import { goto, invalidateAll } from '$app/navigation';
   import { faBars, faDoorOpen, faUserTimes, faSignOutAlt } from '@fortawesome/free-solid-svg-icons';
-  import { PUBLIC_PFB_DISCORD_LINK, PUBLIC_PFB_GITHUB_LINK } from '$env/static/public';
+  import { PUBLIC_PFB_DISCORD_LINK, PUBLIC_PFB_GITHUB_LINK } from '$app/env/public';
 
   async function logout(deleteAcc = false) {
     try {
@@ -26,7 +26,7 @@
         case 200:
         case 400: {
           await goto(resolve('/'));
-          await invalidateAll();
+          await refreshAll();
           break;
         }
         case 500: {
@@ -95,7 +95,7 @@
         <Fa icon={faGithub} scale={1.8} />
       </a>
     </div>
-    {#if $page.data.session}
+    {#if page.data.session}
       <div class="dropdown dropdown-end">
         <!-- svelte-ignore a11y-no-noninteractive-tabindex -->
         <!-- svelte-ignore a11y-label-has-associated-control -->
@@ -104,7 +104,7 @@
             class="w-8 xxs:w-10 mr-4 mt-1 xxs:ml-2 rounded-full ring-3 ring-gray-300 hover:ring-gray-400 ring-offset-1 transition hover:cursor-pointer"
           >
             <img
-              src={`https://ui-avatars.com/api/?name=${$page.data.session.username}`}
+              src={`https://ui-avatars.com/api/?name=${page.data.session.username}`}
               alt="user"
             />
           </div>
@@ -114,7 +114,7 @@
           <li class="text-gray-800 pointer-events-none">
             <div class="w-52">
               <p class="overflow-hidden text-ellipsis m-auto font-semibold">
-                {$page.data.session.username}
+                {page.data.session.username}
               </p>
             </div>
           </li>

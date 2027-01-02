@@ -80,9 +80,9 @@ test.describe('feedback page tests', () => {
 
   test('500 error feedback fails for some reason', async ({ page }) => {
     // mock 500 invalid response
-    await page.route('/feedback', async (route) => {
+    await page.route(/\/feedback$/, async (route) => {
       await route.fulfill({
-        status: 200,
+        status: 500,
         contentType: 'application/json',
         body: String.raw`{"type":"failure","status":500,"data":"[{\"error\":1},true]"}`
       });

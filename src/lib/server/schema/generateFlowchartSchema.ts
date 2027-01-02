@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { startYearSchema } from '$lib/server/schema/common';
-import { FLOW_NAME_MAX_LENGTH } from '$lib/common/config/flowDataConfig';
+import { startYearSchema } from '#lib/server/schema/common';
+import { FLOW_NAME_MAX_LENGTH } from '#lib/common/config/flowDataConfig';
 
 // validation schema for generate flowchart payload
 export const generateFlowchartSchema = z.object({

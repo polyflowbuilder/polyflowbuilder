@@ -1,9 +1,9 @@
-import { createToken } from '$test/util/tokenTestUtil';
+import { createToken } from '#test/util/tokenTestUtil';
 import { PrismaClient } from '@prisma/client';
 import { expect, test } from '@playwright/test';
-import { clearTokensByEmail } from '$lib/server/db/token';
-import { getUserEmailString } from '$test/util/userTestUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { clearTokensByEmail } from '#lib/server/db/token';
+import { getUserEmailString } from '#test/util/userTestUtil';
+import { createUser, deleteUser } from '#lib/server/db/user';
 
 test.describe('reset password page tests (no token)', () => {
   test('navigation with no searchparams redirects', async ({ page }) => {
@@ -150,13 +150,19 @@ test.describe('reset password page tests (token)', () => {
 
   test('500 failure case', async ({ page }) => {
     // mock 500 invalid response
+    // the interpolated email is escaped so regex metacharacters in it stay literal.
     await page.route(
-      `/resetpassword?token=${encodeURIComponent('testtoken')}&email=${userEmail}`,
+      new RegExp(
+        `/resetpassword\\?token=${encodeURIComponent('testtoken')}&email=${userEmail.replace(
+          /[.*+?^${}()|[\]\\]/g,
+          '\\$&'
+        )}$`
+      ),
       async (route) => {
         await route.fulfill({
-          status: 200,
+          status: 500,
           contentType: 'application/json',
-          body: String.raw`{"type":"failure","status":500,"data":"[{\"error\":1},true]"}`
+          body: String.raw`{"type":"failure","status":500}`
         });
       }
     );

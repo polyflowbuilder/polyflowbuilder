@@ -1,7 +1,7 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import { render, screen } from '@testing-library/svelte';
-import { TEST_FLOWCHART_SINGLE_PROGRAM_2 } from '$test/util/testFlowcharts';
-import { mockCourseCacheStore, mockProgramCacheStore } from '$test/util/storeMocks';
+import { TEST_FLOWCHART_SINGLE_PROGRAM_2 } from '#test/util/testFlowcharts';
+import { mockCourseCacheStore, mockProgramCacheStore } from '#test/util/storeMocks';
 
 const TEST_TERM_EMPTY = TEST_FLOWCHART_SINGLE_PROGRAM_2.termData[0];
 const TEST_TERM_COURSES = TEST_FLOWCHART_SINGLE_PROGRAM_2.termData[1];
@@ -10,7 +10,7 @@ const TEST_TERM_COURSES = TEST_FLOWCHART_SINGLE_PROGRAM_2.termData[1];
 await apiDataConfig.init();
 
 // wire local API data to required stores for components under test
-vi.mock('$lib/client/stores/apiDataStore', () => {
+vi.mock('#lib/client/stores/apiDataStore', () => {
   return {
     courseCache: mockCourseCacheStore,
     programCache: mockProgramCacheStore

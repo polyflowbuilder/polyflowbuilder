@@ -1,6 +1,6 @@
 <script lang="ts">
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
 
   export let disabled: boolean;
 

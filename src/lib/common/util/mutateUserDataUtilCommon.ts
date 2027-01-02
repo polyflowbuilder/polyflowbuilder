@@ -1,12 +1,12 @@
 // common implementation for updating user data via update chunks (only includes update types common to frontend and backend)
 
-import { computeTermUnits } from '$lib/common/util/unitCounterUtilCommon';
-import { performAddTerms, performDeleteTerms } from '$lib/common/util/flowTermUtilCommon';
-import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } from '$lib/types';
-import type { Term } from '$lib/common/schema/flowchartSchema';
-import type { UserDataUpdateChunk } from '$lib/common/schema/mutateUserDataSchema';
-import type { CourseCache, ProgramCache } from '$lib/types';
-import type { MutateFlowchartData, MutateUserDataUtilCommonResult } from '$lib/types';
+import { computeTermUnits } from '#lib/common/util/unitCounterUtilCommon';
+import { performAddTerms, performDeleteTerms } from '#lib/common/util/flowTermUtilCommon';
+import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } from '#lib/types';
+import type { Term } from '#lib/common/schema/flowchartSchema';
+import type { UserDataUpdateChunk } from '#lib/common/schema/mutateUserDataSchema';
+import type { CourseCache, ProgramCache } from '#lib/types';
+import type { MutateFlowchartData, MutateUserDataUtilCommonResult } from '#lib/types';
 
 export function mutateUserFlowcharts(
   curUserFlowchartsData: MutateFlowchartData[],

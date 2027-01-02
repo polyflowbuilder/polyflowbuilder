@@ -1,14 +1,14 @@
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { validateToken } from '$lib/server/db/token';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { validateToken } from '#lib/server/db/token';
 import { fail, redirect } from '@sveltejs/kit';
-import { redirectIfAuthenticated } from '$lib/server/util/authUtil';
+import { redirectIfAuthenticated } from '#lib/server/util/authUtil';
 import type { z } from 'zod';
 import type { Actions } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import type {
   ResetPasswordData,
   resetPasswordSchema
-} from '$lib/server/schema/resetPasswordSchema';
+} from '#lib/server/schema/resetPasswordSchema';
 
 const logger = initLogger('ServerRouteHandler (/resetpassword)');
 

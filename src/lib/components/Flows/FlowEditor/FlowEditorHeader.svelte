@@ -1,18 +1,18 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { tooltip } from '$lib/client/util/tooltipUtil';
-  import { viewingFlowInfoPanel } from '$lib/client/stores/UIDataStore';
+  import { tooltip } from '#lib/client/util/tooltipUtil';
+  import { viewingFlowInfoPanel } from '#lib/client/stores/UIDataStore';
   import { createEventDispatcher } from 'svelte';
   import { faArrowLeft, faArrowRight, faEye, faEyeSlash } from '@fortawesome/free-solid-svg-icons';
   import {
     TERM_CONTAINER_WIDTH_PX,
     FLOW_EDITOR_HEADER_PADDING_PX
-  } from '$lib/client/config/uiConfig';
+  } from '#lib/client/config/uiConfig';
   import {
     viewingFlowInfoPanelTooltipConfig,
     flowEditorLeftScrollTooltipConfig,
     flowEditorRightScrollTooltipConfig
-  } from '$lib/client/config/flowEditorHeaderTooltipConfigClient';
+  } from '#lib/client/config/flowEditorHeaderTooltipConfigClient';
 
   export let name: string;
   export let enableLeftScrollArrow = false;
@@ -78,7 +78,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .pseudoHidden {
     @apply text-white select-none;

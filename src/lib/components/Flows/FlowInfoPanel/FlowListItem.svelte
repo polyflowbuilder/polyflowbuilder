@@ -1,10 +1,10 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { tooltip } from '$lib/client/util/tooltipUtil';
+  import { tooltip } from '#lib/client/util/tooltipUtil';
   import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { selectedFlowIndex, viewingCreditBin } from '$lib/client/stores/UIDataStore';
-  import type { FlowListItemData } from '$lib/types';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { selectedFlowIndex, viewingCreditBin } from '#lib/client/stores/UIDataStore';
+  import type { FlowListItemData } from '#lib/types';
 
   export let item: FlowListItemData;
 
@@ -64,7 +64,7 @@
 </div>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .card {
     transition: background 0.15s ease-in;

@@ -1,12 +1,12 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
 import {
   generateFlowHash,
   getCatalogFromProgramID,
   mergeFlowchartsCourseData
-} from '$lib/common/util/flowDataUtilCommon';
-import type { Flowchart, Term } from '$lib/common/schema/flowchartSchema';
+} from '#lib/common/util/flowDataUtilCommon';
+import type { Flowchart, Term } from '#lib/common/schema/flowchartSchema';
 
 // init API data
 await apiDataConfig.init();

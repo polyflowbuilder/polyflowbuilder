@@ -2,22 +2,22 @@
   // TODO: put these styles in a better place?
   import 'tippy.js/dist/tippy.css';
   import 'tippy.js/themes/light-border.css';
-  import { ObjectMap } from '$lib/common/util/ObjectMap';
-  import { FlowViewer } from '$lib/components/Flows';
-  import { ModalWrapper } from '$lib/components/Flows/modals';
-  import { FlowInfoPanel } from '$lib/components/Flows/FlowInfoPanel';
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
+  import { ObjectMap } from '#lib/common/util/ObjectMap';
+  import { FlowViewer } from '#lib/components/Flows';
+  import { ModalWrapper } from '#lib/components/Flows/modals';
+  import { FlowInfoPanel } from '#lib/components/Flows/FlowInfoPanel';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
   import {
     selectedCourses,
     viewingCreditBin,
     selectedFlowIndex
-  } from '$lib/client/stores/UIDataStore';
+  } from '#lib/client/stores/UIDataStore';
   import {
     courseCache,
     programCache,
     availableFlowchartCatalogs,
     availableFlowchartStartYears
-  } from '$lib/client/stores/apiDataStore';
+  } from '#lib/client/stores/apiDataStore';
   import type { PageData } from './$types';
 
   export let data: PageData;

@@ -1,4 +1,4 @@
-import * as apiDataConfig from '$lib/server/config/apiDataConfig';
+import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import userEvent from '@testing-library/user-event';
 import { vi } from 'vitest';
 import { render, screen, getAllByRole, findByRole } from '@testing-library/svelte';
@@ -8,7 +8,7 @@ import {
   mockConcOptionsCacheStore,
   mockMajorOptionsCacheStore,
   mockAvailableFlowchartCatalogsStore
-} from '$test/util/storeMocks';
+} from '#test/util/storeMocks';
 import type { Program } from '@prisma/client';
 
 // see https://github.com/davipon/svelte-component-test-recipes
@@ -18,7 +18,7 @@ await apiDataConfig.init();
 const apiDataProgramDataArr = Array.from(apiDataConfig.apiData.programData.values());
 
 // wire local API data to required stores for components under test
-vi.mock('$lib/client/stores/apiDataStore', () => {
+vi.mock('#lib/client/stores/apiDataStore', () => {
   return {
     programCache: mockProgramCacheStore,
     concOptionsCache: mockConcOptionsCacheStore,

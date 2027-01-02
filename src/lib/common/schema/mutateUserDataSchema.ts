@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { courseSchema } from '$lib/common/schema/flowchartSchema';
-import { flowchartTermDataSchema } from '$lib/common/schema/flowchartSchema';
-import { flowchartValidationSchema } from '$lib/common/schema/flowchartSchema';
-import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } from '$lib/types';
+import { courseSchema } from '#lib/common/schema/flowchartSchema';
+import { flowchartTermDataSchema } from '#lib/common/schema/flowchartSchema';
+import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
+import { UserDataUpdateChunkTERM_MODCourseDataFrom, UserDataUpdateChunkType } from '#lib/types';
 
 const positionSchema = z
   .number({

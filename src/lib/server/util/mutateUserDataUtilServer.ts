@@ -1,12 +1,12 @@
 // util functions for persisting user data changes to backend
 
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { mutateUserFlowcharts } from '$lib/common/util/mutateUserDataUtilCommon';
-import { UserDataUpdateChunkType } from '$lib/types';
-import { generateCourseCacheFromUpdateChunks } from '$lib/server/util/courseCacheUtil';
-import { deleteFlowcharts, getUserFlowcharts, upsertFlowcharts } from '$lib/server/db/flowchart';
-import type { UserDataUpdateChunk } from '$lib/common/schema/mutateUserDataSchema';
-import type { MutateFlowchartData, ProgramCache } from '$lib/types';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { mutateUserFlowcharts } from '#lib/common/util/mutateUserDataUtilCommon';
+import { UserDataUpdateChunkType } from '#lib/types';
+import { generateCourseCacheFromUpdateChunks } from '#lib/server/util/courseCacheUtil';
+import { deleteFlowcharts, getUserFlowcharts, upsertFlowcharts } from '#lib/server/db/flowchart';
+import type { UserDataUpdateChunk } from '#lib/common/schema/mutateUserDataSchema';
+import type { MutateFlowchartData, ProgramCache } from '#lib/types';
 
 const logger = initLogger('Util/MutateUserDataUtilServer');
 

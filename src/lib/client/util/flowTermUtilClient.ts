@@ -1,6 +1,6 @@
-import { generateTermString } from '$lib/common/util/flowTermUtilCommon';
-import { FLOW_TERM_COUNT_MAX } from '$lib/common/config/flowDataConfig';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import { generateTermString } from '#lib/common/util/flowTermUtilCommon';
+import { FLOW_TERM_COUNT_MAX } from '#lib/common/config/flowDataConfig';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 export function generateMissingTermStrings(selectedFlow: Flowchart | undefined) {
   const termStrings = [];

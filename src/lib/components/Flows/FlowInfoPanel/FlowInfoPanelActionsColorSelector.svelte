@@ -1,8 +1,8 @@
 <script lang="ts">
   import '@simonwep/pickr/dist/themes/monolith.min.css'; // 'monolith' theme
-  import { COLORS } from '$lib/common/config/colorConfig';
+  import { COLORS } from '#lib/common/config/colorConfig';
   import { onMount } from 'svelte';
-  import { selectedColor } from '$lib/client/stores/UIDataStore';
+  import { selectedColor } from '#lib/client/stores/UIDataStore';
   import type Pickr from '@simonwep/pickr';
 
   export let disabled: boolean;
@@ -79,7 +79,7 @@
 </a>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   .colorSelectorSquare {
     @apply rounded-xs border border-neutral/62.5;

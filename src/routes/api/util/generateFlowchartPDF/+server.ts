@@ -1,11 +1,10 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { getUserFlowcharts } from '$lib/server/db/flowchart';
-import { generatePDFSchema } from '$lib/server/schema/generatePDFSchema';
-import { generateCourseCacheFlowcharts } from '$lib/server/util/courseCacheUtil';
-import { extractPDFDataFromFlowchart, generatePDF } from '$lib/server/util/generatePDF';
-import type { ProgramCache } from '$lib/types';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { getUserFlowcharts } from '#lib/server/db/flowchart';
+import { generatePDFSchema } from '#lib/server/schema/generatePDFSchema';
+import { generateCourseCacheFlowcharts } from '#lib/server/util/courseCacheUtil';
+import { extractPDFDataFromFlowchart, generatePDF } from '#lib/server/util/generatePDF';
+import type { ProgramCache } from '#lib/types';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/util/generateFlowchartPDF)');
@@ -14,7 +13,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure request is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Generate flowchart PDF request must be authenticated.'
         },
@@ -37,7 +36,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         true
       );
       if (!userFlowchartData.length) {
-        return json(
+        return Response.json(
           {
             message: 'Unable to locate the requested flowchart for this user.'
           },
@@ -81,7 +80,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -93,7 +92,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while generating flowchart PDF, please try again a bit later.'
       },

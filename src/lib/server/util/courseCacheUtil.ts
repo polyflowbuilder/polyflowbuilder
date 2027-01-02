@@ -1,11 +1,11 @@
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { getCourseData } from '$lib/server/db/course';
-import { getCatalogFromProgramID } from '$lib/common/util/flowDataUtilCommon';
-import { UserDataUpdateChunkType, UserDataUpdateChunkTERM_MODCourseDataFrom } from '$lib/types';
-import type { UserDataUpdateChunk } from '$lib/common/schema/mutateUserDataSchema';
-import type { Course, Flowchart, Term } from '$lib/common/schema/flowchartSchema';
-import type { CourseCache, ProgramCache } from '$lib/types';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { getCourseData } from '#lib/server/db/course';
+import { getCatalogFromProgramID } from '#lib/common/util/flowDataUtilCommon';
+import { UserDataUpdateChunkType, UserDataUpdateChunkTERM_MODCourseDataFrom } from '#lib/types';
+import type { UserDataUpdateChunk } from '#lib/common/schema/mutateUserDataSchema';
+import type { Course, Flowchart, Term } from '#lib/common/schema/flowchartSchema';
+import type { CourseCache, ProgramCache } from '#lib/types';
 
 const logger = initLogger('Util/CourseCacheUtil');
 

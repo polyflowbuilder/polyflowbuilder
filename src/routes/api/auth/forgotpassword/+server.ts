@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { startPWResetRoutine } from '$lib/server/util/pwResetUtil';
-import { forgotPasswordSchema } from '$lib/server/schema/forgotPasswordSchema';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { startPWResetRoutine } from '#lib/server/util/pwResetUtil';
+import { forgotPasswordSchema } from '#lib/server/schema/forgotPasswordSchema';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/auth/forgotpassword');
@@ -17,7 +16,7 @@ export const POST: RequestHandler = async ({ request }) => {
       // start password reset flow
       await startPWResetRoutine(parseResults.data.email);
 
-      return json(
+      return Response.json(
         {
           message: 'Reset password request successfully initiated.'
         },
@@ -28,7 +27,7 @@ export const POST: RequestHandler = async ({ request }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -40,7 +39,7 @@ export const POST: RequestHandler = async ({ request }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message:
           'An error occurred while initiating reset password request, please try again a bit later.'

@@ -1,6 +1,6 @@
 import { z } from 'zod';
-import { emailSchema } from '$lib/server/schema/common';
-import { FEEDBACK_MESSAGE_MAX_LENGTH } from '$lib/common/config/feedbackConfig';
+import { emailSchema } from '#lib/server/schema/common';
+import { FEEDBACK_MESSAGE_MAX_LENGTH } from '#lib/common/config/feedbackConfig';
 
 // validation schema for feedback
 export const feedbackValidationSchema = z.object({

@@ -1,4 +1,4 @@
-import type { ObjectMap } from '$lib/common/util/ObjectMap';
+import type { ObjectMap } from '#lib/common/util/ObjectMap';
 import type {
   Program,
   GECourse,

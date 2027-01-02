@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { emailSchema } from '$lib/server/schema/common';
+import { emailSchema } from '#lib/server/schema/common';
 
 // validation schema for user registration data
 // TODO: add min/max constraints?

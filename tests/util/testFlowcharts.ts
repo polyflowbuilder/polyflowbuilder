@@ -1,5 +1,5 @@
-import { CURRENT_FLOW_DATA_VERSION } from '$lib/common/config/flowDataConfig';
-import type { Flowchart } from '$lib/common/schema/flowchartSchema';
+import { CURRENT_FLOW_DATA_VERSION } from '#lib/common/config/flowDataConfig';
+import type { Flowchart } from '#lib/common/schema/flowchartSchema';
 
 // TODO: consolidate these with populateFlowcharts?
 

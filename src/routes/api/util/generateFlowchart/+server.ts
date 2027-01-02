@@ -1,11 +1,10 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { generateFlowchart } from '$lib/server/util/flowDataUtil';
-import { validateStartYear } from '$lib/server/db/startYear';
-import { getProgramsFromIds } from '$lib/server/db/program';
-import { generateFlowchartSchema } from '$lib/server/schema/generateFlowchartSchema';
-import type { ProgramCache } from '$lib/types';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { generateFlowchart } from '#lib/server/util/flowDataUtil';
+import { validateStartYear } from '#lib/server/db/startYear';
+import { getProgramsFromIds } from '#lib/server/db/program';
+import { generateFlowchartSchema } from '#lib/server/schema/generateFlowchartSchema';
+import type { ProgramCache } from '#lib/types';
 import type { RequestHandler } from '@sveltejs/kit';
 
 const logger = initLogger('APIRouteHandler (/api/util/generateFlowchart)');
@@ -14,7 +13,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure request is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Generate flowchart request must be authenticated.'
         },
@@ -45,7 +44,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
 
       // validate start year
       if (!startYearValid) {
-        return json(
+        return Response.json(
           {
             message: 'Invalid input received.',
             validationErrors: {
@@ -61,7 +60,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
       // validate programIds
       const invalidProgramIds = parseResults.data.programIds.filter((id) => !programCache.has(id));
       if (invalidProgramIds.length) {
-        return json(
+        return Response.json(
           {
             message: 'Invalid input received.',
             validationErrors: {
@@ -79,7 +78,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         programCache
       );
 
-      return json({
+      return Response.json({
         message: 'Flowchart successfully generated.',
         generatedFlowchart,
         ...(parseResults.data.generateCourseCache && {
@@ -90,7 +89,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
 
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -102,7 +101,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message: 'An error occurred while generating new flowchart, please try again a bit later.'
       },

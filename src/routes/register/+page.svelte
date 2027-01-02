@@ -1,9 +1,9 @@
 <script lang="ts">
   import Fa from 'svelte-fa';
-  import { page } from '$app/stores';
+  import { page } from '$app/state';
   import { enhance } from '$app/forms';
   import { resolve } from '$app/paths';
-  import { AlertError } from '$lib/components/common';
+  import { AlertError } from '#lib/components/common';
   import { faUser, faLock, faEnvelope } from '@fortawesome/free-solid-svg-icons';
   import type { ActionData } from './$types';
 
@@ -21,14 +21,14 @@
       <h2 class="card-title justify-center font-medium text-4xl text-polyGreen">Create Account</h2>
       <div class="divider"></div>
 
-      {#if $page.status === 400 && form?.data.userExists}
+      {#if page.status === 400 && form?.data.userExists}
         <AlertError
           text="An account with this email address already exists. Please use another email address."
           addlClass="mb-4"
         />
       {/if}
 
-      {#if $page.status === 500}
+      {#if page.status === 500}
         <AlertError
           text="An error occurred when registering your account. Please try again a bit later."
           addlClass="mb-4"
@@ -50,12 +50,12 @@
               registerText = 'Create Account!';
               await update();
               // on success, dont disable loader so continuity is not broken on enhanced page
-              if ($page.status !== 201) {
+              if (page.status !== 201) {
                 loading = false;
                 registerText = 'Create Account!';
               }
               // reset pw fields on failed POST bc form is only reset on success response
-              if ($page.status === 400) {
+              if (page.status === 400) {
                 password = '';
                 passwordConfirm = '';
               }

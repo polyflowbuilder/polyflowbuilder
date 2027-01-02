@@ -1,11 +1,11 @@
 <script lang="ts">
-  import { userFlowcharts } from '$lib/client/stores/userDataStore';
-  import { newFlowModalOpen } from '$lib/client/stores/modalStateStore';
-  import { selectedFlowIndex } from '$lib/client/stores/UIDataStore';
-  import { UserDataUpdateChunkType } from '$lib/types';
-  import { submitUserDataUpdateChunk } from '$lib/client/util/mutateUserDataUtilClient';
-  import { FlowInfoPanelActionsDropdown } from '$lib/components/Flows/FlowInfoPanel';
-  import type { FlowListChangeOrderEntry } from '$lib/common/schema/mutateUserDataSchema';
+  import { userFlowcharts } from '#lib/client/stores/userDataStore';
+  import { newFlowModalOpen } from '#lib/client/stores/modalStateStore';
+  import { selectedFlowIndex } from '#lib/client/stores/UIDataStore';
+  import { UserDataUpdateChunkType } from '#lib/types';
+  import { submitUserDataUpdateChunk } from '#lib/client/util/mutateUserDataUtilClient';
+  import { FlowInfoPanelActionsDropdown } from '#lib/components/Flows/FlowInfoPanel';
+  import type { FlowListChangeOrderEntry } from '#lib/common/schema/mutateUserDataSchema';
 
   function openNewFlowModal() {
     $newFlowModalOpen = true;

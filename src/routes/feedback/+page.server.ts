@@ -1,11 +1,11 @@
 import { z } from 'zod';
 import { fail } from '@sveltejs/kit';
-import { sendEmail } from '$lib/server/util/emailUtil';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { createFeedbackReport } from '$lib/server/db/feedback';
-import { feedbackValidationSchema } from '$lib/server/schema/feedbackSchema';
+import { sendEmail } from '#lib/server/util/emailUtil';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { createFeedbackReport } from '#lib/server/db/feedback';
+import { feedbackValidationSchema } from '#lib/server/schema/feedbackSchema';
 import type { Actions } from '@sveltejs/kit';
-import type { FeedbackData } from '$lib/server/schema/feedbackSchema';
+import type { FeedbackData } from '#lib/server/schema/feedbackSchema';
 
 const logger = initLogger('ServerRouteHandler (/feedback)');
 

@@ -1,8 +1,8 @@
-import { programCache } from '$lib/client/stores/apiDataStore';
-import { userFlowcharts } from '$lib/client/stores/userDataStore';
+import { programCache } from '#lib/client/stores/apiDataStore';
+import { userFlowcharts } from '#lib/client/stores/userDataStore';
 import { derived, writable } from 'svelte/store';
-import { COLOR_PICKER_UI_DEFAULT_COLOR } from '$lib/client/config/uiConfig';
-import type { FlowListUIData } from '$lib/types';
+import { COLOR_PICKER_UI_DEFAULT_COLOR } from '#lib/client/config/uiConfig';
+import type { FlowListUIData } from '#lib/types';
 
 // required data for flow list UI
 export const flowListUIData = derived([userFlowcharts, programCache], ([userFlows, progCache]) => {

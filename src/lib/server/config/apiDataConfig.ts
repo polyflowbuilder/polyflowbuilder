@@ -1,7 +1,7 @@
-import { prisma } from '$lib/server/db/prisma';
-import { ObjectMap } from '$lib/common/util/ObjectMap';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import type { APICourseFull, APIData } from '$lib/types';
+import { prisma } from '#lib/server/db/prisma';
+import { ObjectMap } from '#lib/common/util/ObjectMap';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import type { APICourseFull, APIData } from '#lib/types';
 import type { APICourse, DBNotification } from '@prisma/client';
 
 const logger = initLogger('Config/APIDataConfig');

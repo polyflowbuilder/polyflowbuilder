@@ -1,8 +1,8 @@
-import { createToken } from '$test/util/tokenTestUtil';
+import { createToken } from '#test/util/tokenTestUtil';
 import { expect, test } from '@playwright/test';
 import { PrismaClient } from '@prisma/client';
-import { getUserEmailString } from '$test/util/userTestUtil';
-import { createUser, deleteUser } from '$lib/server/db/user';
+import { getUserEmailString } from '#test/util/userTestUtil';
+import { createUser, deleteUser } from '#lib/server/db/user';
 
 test.describe('reset password api tests', () => {
   test('perform password reset returns 400 without email', async ({ request }) => {
@@ -137,7 +137,12 @@ test.describe('reset password api tests', () => {
   });
 
   test('send garbage request results in 500', async ({ request }) => {
-    const res = await request.post('/api/auth/resetpassword', {});
+    const res = await request.post('/api/auth/resetpassword', {
+      // explicit content-type so the request passes Kit 3's CSRF check
+      // (which rejects origin-less, content-type-less mutations with 403)
+      data: Buffer.from('this is not valid json'),
+      headers: { 'content-type': 'application/json' }
+    });
 
     const expectedResponseBody = {
       message: 'An error occurred while performing password reset, please try again a bit later.'

@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { catalogSchema } from '$lib/server/schema/common';
+import { catalogSchema } from '#lib/server/schema/common';
 
 // validation schema for api/data/queryAvailablePrograms endpoint
 // two query styles, explicitly discriminated by the queryType param:

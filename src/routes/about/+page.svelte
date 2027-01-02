@@ -1,6 +1,6 @@
 <script lang="ts">
   import { resolve } from '$app/paths';
-  import { PUBLIC_PFB_DISCORD_LINK } from '$env/static/public';
+  import { PUBLIC_PFB_DISCORD_LINK } from '$app/env/public';
 </script>
 
 <main class="container mx-auto">
@@ -44,7 +44,7 @@
 </main>
 
 <style>
-  @reference '$src/routes/layout.css';
+  @reference '#app.css';
 
   p {
     @apply my-6 mx-4;

@@ -1,8 +1,7 @@
 import { z } from 'zod';
-import { json } from '@sveltejs/kit';
-import { initLogger } from '$lib/common/config/loggerConfig';
-import { queryAvailableProgramsSchema } from '$lib/server/schema/queryAvailableProgramsSchema';
-import { getProgramsFromCatalogMajor, getProgramsFromIds } from '$lib/server/db/program';
+import { initLogger } from '#lib/common/config/loggerConfig';
+import { queryAvailableProgramsSchema } from '#lib/server/schema/queryAvailableProgramsSchema';
+import { getProgramsFromCatalogMajor, getProgramsFromIds } from '#lib/server/db/program';
 import type { Program } from '@prisma/client';
 import type { RequestHandler } from '@sveltejs/kit';
 
@@ -12,7 +11,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
   try {
     // ensure request is authenticated
     if (!locals.session) {
-      return json(
+      return Response.json(
         {
           message: 'Available programs query request must be authenticated.'
         },
@@ -41,13 +40,13 @@ export const GET: RequestHandler = async ({ locals, url }) => {
         );
       }
 
-      return json({
+      return Response.json({
         message: 'Available programs query successful.',
         results
       });
     } else {
       const { fieldErrors: validationErrors } = z.flattenError(parseResults.error);
-      return json(
+      return Response.json(
         {
           message: 'Invalid input received.',
           validationErrors
@@ -59,7 +58,7 @@ export const GET: RequestHandler = async ({ locals, url }) => {
     }
   } catch (error) {
     logger.error('an internal error occurred', error);
-    return json(
+    return Response.json(
       {
         message:
           'An error occurred while querying available programs, please try again a bit later.'
