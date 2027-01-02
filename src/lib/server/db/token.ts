@@ -2,6 +2,7 @@ import crypto from 'crypto';
 import { Prisma } from '#prisma-generated';
 import { initLogger } from '#lib/common/config/loggerConfig';
 import { prismaClient } from '#lib/server/db/prisma';
+import { isForeignKeyViolationOnField } from '#lib/server/util/prismaErrorUtil';
 import type { User } from '#prisma-generated';
 import type { TokenType } from '#prisma-generated';
 
@@ -43,8 +44,7 @@ export async function upsertToken(
   } catch (error) {
     if (
       error instanceof Prisma.PrismaClientKnownRequestError &&
-      error.code === 'P2003' &&
-      error.meta?.field_name === 'email'
+      isForeignKeyViolationOnField(error, 'email')
     ) {
       logger.info('attempted to create a token for a nonexistent user, abort');
 
