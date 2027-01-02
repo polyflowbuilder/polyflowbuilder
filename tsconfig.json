@@ -25,7 +25,8 @@
     // sync with the `imports` field.
     "paths": {
       "#lib/*": ["./src/lib/*"],
-      "#test/*": ["./tests/*"]
+      "#test/*": ["./tests/*"],
+      "#prisma-generated": ["./src/lib/server/db/generated/prisma/client"]
     }
   },
   // $app/tsconfig does not specify include/exclude, so we must
@@ -35,6 +36,7 @@
     ".svelte-kit/non-ambient.d.ts",
     ".svelte-kit/types/**/$types.d.ts",
     "vite.config.ts",
+    "prisma.config.ts",
     "src/**/*.js",
     "src/**/*.ts",
     "src/**/*.svelte",
