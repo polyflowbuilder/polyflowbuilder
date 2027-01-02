@@ -12,3 +12,4 @@ vite.config.ts.timestamp-*
 migration/data
 /logs
 test-results
+/src/lib/server/db/generated
