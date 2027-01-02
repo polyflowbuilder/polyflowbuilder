@@ -3,7 +3,7 @@ import fs from 'fs';
 import { apiRoot } from '#api/src/dev/common';
 import { requisiteValidationSchema } from '#api/src/schema/reqSchema';
 
-import type { APICourse, CourseRequisite } from '@prisma/client';
+import type { APICourse, CourseRequisite } from '#prisma-generated';
 
 // seutp data
 export const catalogYears = JSON.parse(
