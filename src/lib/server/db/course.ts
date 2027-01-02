@@ -74,11 +74,8 @@ export async function getCourseData(
     (searchCourse) => Prisma.sql`(${Prisma.join([searchCourse.id, searchCourse.catalog])})`
   );
 
-  // use raw query here bc Prisma doesn't currently use joins
-  // and raw join here is much more efficient than the auto multi-query fetch
-  // for relations that Prisma uses, see here:
-  // https://github.com/prisma/prisma/discussions/8840
-  // https://github.com/prisma/prisma/issues/4997
+  // raw on purpose: the tuple (id, catalog) IN (...) filter has no native
+  // Prisma equivalent (an OR chain of id/catalog pairs would be far worse SQL)
 
   // most of the delay that comes from this is network latency and size of data
   // -- running this query on the db is almost instantaneous

@@ -22,17 +22,17 @@ interface TemplateFlowchartMetadata {
 async function clearAPIData() {
   console.log('clearing API data from database ...');
   await prismaClient.$transaction([
-    prismaClient.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 0;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE Flowchart;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE TermTypicallyOffered;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE GECourse;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE CourseRequisite;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE Course;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE TemplateFlowchart;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE Program;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE StartYear;'),
-    prismaClient.$executeRawUnsafe('TRUNCATE TABLE Catalog;'),
-    prismaClient.$executeRawUnsafe('SET FOREIGN_KEY_CHECKS = 1;')
+    prismaClient.$executeRaw`SET FOREIGN_KEY_CHECKS = 0;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Flowchart;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE TermTypicallyOffered;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE GECourse;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE CourseRequisite;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Course;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE TemplateFlowchart;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Program;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE StartYear;`,
+    prismaClient.$executeRaw`TRUNCATE TABLE Catalog;`,
+    prismaClient.$executeRaw`SET FOREIGN_KEY_CHECKS = 1;`
   ]);
 }
 
