@@ -92,5 +92,12 @@
     "argon2@0.45.3": true,
     "prisma@7.10.1": true,
     "puppeteer@26.3.0": true
+  },
+  "//overrides": "TEMPORARY: force patched versions of two vulnerable deps that prisma 7.10.1 exact-pins — effect 3.20.0 (GHSA-7589-6fvf-x4pw) and mysql2 3.24.4 (GHSA-f763-mv98-7rv9). Prisma's v7 fixes are merged but unreleased; remove these overrides once prisma 7.11.0+ is installed. See https://github.com/prisma/orm/issues/31125. Note (npm 12): the flat 'parent>child' override syntax is rejected here, and the mysql2 override must use a caret range to stay compatible with the direct devDependency.",
+  "overrides": {
+    "@prisma/config": {
+      "effect": "3.22.6"
+    },
+    "mysql2": "^3.27.0"
   }
 }
