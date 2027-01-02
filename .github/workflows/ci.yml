@@ -10,13 +10,15 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.event.number || github.sha }}
   cancel-in-progress: true
 
+# lift up public environment variables shared by multiple jobs
+env:
+  PUBLIC_PFB_DISCORD_LINK: https://discord.gg/xCadnCRC9f
+  PUBLIC_PFB_GITHUB_LINK: https://github.com/polyflowbuilder/polyflowbuilder
+  PUBLIC_PFB_ANALYTICS_ID:
+
 jobs:
   Lint:
     runs-on: ubuntu-latest
-    env:
-      PUBLIC_PFB_DISCORD_LINK: https://discord.gg/xCadnCRC9f
-      PUBLIC_PFB_GITHUB_LINK: https://github.com/polyflowbuilder/polyflowbuilder
-      PUBLIC_PFB_ANALYTICS_ID:
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
@@ -57,9 +59,6 @@ jobs:
         project: [chromium, chrome, msedge, firefox, webkit]
     env:
       DATABASE_URL: mysql://root:root@localhost:3306/main?connection_limit=10
-      PUBLIC_PFB_DISCORD_LINK: https://discord.gg/xCadnCRC9f
-      PUBLIC_PFB_GITHUB_LINK: https://github.com/polyflowbuilder/polyflowbuilder
-      PUBLIC_PFB_ANALYTICS_ID:
       DOMAIN: localhost:4173
       CF_EMAIL_API_ENDPOINT: ${{ secrets.CF_EMAIL_API_ENDPOINT }}
       CF_EMAIL_API_PRIV_KEY: ${{ secrets.CF_EMAIL_API_PRIV_KEY }}
