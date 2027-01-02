@@ -1,7 +1,7 @@
-import { prisma } from '#lib/server/db/prisma';
-import { Prisma } from '@prisma/client';
+import { Prisma } from '#prisma-generated';
+import { prismaClient } from '#lib/server/db/prisma';
 import { MAX_SEARCH_RESULTS_RETURN_COUNT } from '#lib/common/config/catalogSearchConfig';
-import type { APICourse } from '@prisma/client';
+import type { APICourse } from '#prisma-generated';
 import type { CatalogSearchValidFields } from '#lib/server/schema/searchCatalogSchema';
 import type { APICourseFull, CatalogSearchResults } from '#lib/types';
 
@@ -61,7 +61,7 @@ export async function getCourseData(
   // ternary to make sure we only query if we have courses to query for
   return inputCourses.length
     ? mapDBFullCourseDataRawToAPICourseFull(
-        await prisma.$queryRaw<
+        await prismaClient.$queryRaw<
           (APICourse & {
             termSummer: number | null;
             termFall: number | null;
@@ -81,7 +81,7 @@ export async function searchCatalog(
   field: CatalogSearchValidFields
 ): Promise<CatalogSearchResults> {
   const results = mapDBFullCourseDataRawToAPICourseFull(
-    await prisma.$queryRaw<
+    await prismaClient.$queryRaw<
       (APICourse & {
         termSummer: number | null;
         termFall: number | null;

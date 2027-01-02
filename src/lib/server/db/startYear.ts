@@ -1,8 +1,8 @@
-import { prisma } from '#lib/server/db/prisma';
+import { prismaClient } from '#lib/server/db/prisma';
 
 export async function getStartYears(): Promise<string[]> {
   return (
-    await prisma.startYear.findMany({
+    await prismaClient.startYear.findMany({
       // order is indeterministic without explicit sort
       orderBy: {
         year: 'asc'
@@ -12,7 +12,7 @@ export async function getStartYears(): Promise<string[]> {
 }
 
 export async function validateStartYear(startYear: string): Promise<boolean> {
-  const res = await prisma.startYear.findMany({
+  const res = await prismaClient.startYear.findMany({
     where: {
       year: {
         in: [startYear]

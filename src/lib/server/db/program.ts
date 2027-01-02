@@ -1,8 +1,8 @@
-import { prisma } from '#lib/server/db/prisma';
-import type { Program } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
+import type { Program } from '#prisma-generated';
 
 export async function getProgramsFromIds(programIds: string[]): Promise<Program[]> {
-  const res = await prisma.program.findMany({
+  const res = await prismaClient.program.findMany({
     where: {
       id: {
         in: programIds
@@ -41,7 +41,7 @@ export async function getProgramMajorsFromCatalog(catalog: string): Promise<stri
   // for distinct instead of SELECT DISTINCT (which is not ideal in our case)
   // see https://www.prisma.io/docs/concepts/components/prisma-client/aggregation-grouping-summarizing#select-distinct
   return (
-    await prisma.$queryRaw<
+    await prismaClient.$queryRaw<
       {
         majorName: string;
       }[]
@@ -53,7 +53,7 @@ export async function getProgramsFromCatalogMajor(
   catalog: string,
   majorName: string
 ): Promise<Program[]> {
-  return await prisma.program.findMany({
+  return await prismaClient.program.findMany({
     where: {
       catalog,
       majorName

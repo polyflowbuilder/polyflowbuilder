@@ -1,8 +1,8 @@
-import { prisma } from '#lib/server/db/prisma';
 import { ObjectMap } from '#lib/common/util/ObjectMap';
 import { initLogger } from '#lib/common/config/loggerConfig';
+import { prismaClient } from '#lib/server/db/prisma';
 import type { APICourseFull, APIData } from '#lib/types';
-import type { APICourse, DBNotification } from '@prisma/client';
+import type { APICourse, DBNotification } from '#prisma-generated';
 
 const logger = initLogger('Config/APIDataConfig');
 
@@ -25,9 +25,9 @@ export const notificationData: DBNotification[] = [];
 export async function init(): Promise<void> {
   logger.info('Loading API data into main memory ...');
 
-  const dbCatalogs = await prisma.catalog.findMany();
-  const dbStartYears = await prisma.startYear.findMany();
-  const dbProgramData = await prisma.program.findMany();
+  const dbCatalogs = await prismaClient.catalog.findMany();
+  const dbStartYears = await prismaClient.startYear.findMany();
+  const dbProgramData = await prismaClient.program.findMany();
 
   // use raw query here bc Prisma doesn't currently use joins
   // and raw join here is much more efficient than the auto multi-query fetch
@@ -38,7 +38,7 @@ export async function init(): Promise<void> {
   // most of the delay that comes from this is network latency and size of data
   // -- running this query on the db is almost instantaneous
   const dbCourseData: APICourseFull[] = (
-    await prisma.$queryRaw<
+    await prismaClient.$queryRaw<
       (APICourse & {
         termSummer: number | null;
         termFall: number | null;
@@ -70,10 +70,10 @@ export async function init(): Promise<void> {
     };
   });
 
-  const dbGECourseData = await prisma.gECourse.findMany();
-  const dbReqCourseData = await prisma.courseRequisite.findMany();
+  const dbGECourseData = await prismaClient.gECourse.findMany();
+  const dbReqCourseData = await prismaClient.courseRequisite.findMany();
 
-  const dbNotificationData = await prisma.dBNotification.findMany();
+  const dbNotificationData = await prismaClient.dBNotification.findMany();
 
   // initialize program metadata
   apiData.catalogs = dbCatalogs.map((v) => v.catalog);

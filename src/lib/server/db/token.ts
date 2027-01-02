@@ -1,9 +1,9 @@
 import crypto from 'crypto';
-import { Prisma } from '@prisma/client';
-import { prisma } from '#lib/server/db/prisma';
+import { Prisma } from '#prisma-generated';
 import { initLogger } from '#lib/common/config/loggerConfig';
-import type { User } from '@prisma/client';
-import type { TokenType } from '@prisma/client';
+import { prismaClient } from '#lib/server/db/prisma';
+import type { User } from '#prisma-generated';
+import type { TokenType } from '#prisma-generated';
 
 const logger = initLogger('DB/Token');
 
@@ -18,7 +18,7 @@ export async function upsertToken(
 ): Promise<string | null> {
   try {
     const token = createToken();
-    const { token: upsertToken } = await prisma.token.upsert({
+    const { token: upsertToken } = await prismaClient.token.upsert({
       create: {
         email,
         token,
@@ -61,7 +61,7 @@ export async function validateToken(
   token: string,
   type: TokenType
 ): Promise<boolean> {
-  const res = await prisma.token.findFirst({
+  const res = await prismaClient.token.findFirst({
     where: {
       email,
       token,
@@ -89,9 +89,9 @@ export async function validateToken(
 export async function clearTokensByEmail(
   email: string,
   type: TokenType,
-  prismaClient = prisma
+  client = prismaClient
 ): Promise<void> {
-  await prismaClient.token.deleteMany({
+  await client.token.deleteMany({
     where: {
       email,
       type
@@ -101,7 +101,7 @@ export async function clearTokensByEmail(
 }
 
 export async function getValidTokenUser(token: string, type: TokenType): Promise<User | null> {
-  const res = await prisma.token.findFirst({
+  const res = await prismaClient.token.findFirst({
     where: {
       token,
       type
