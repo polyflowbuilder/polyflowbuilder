@@ -66,9 +66,9 @@
       </ul>
     </div>
 
-    <a href={resolve('/')}
-      ><img src="/assets/logo.png" alt="PolyFlowBuilder logo" width="235" height="65" /></a
-    >
+    <a href={resolve('/')}>
+      <img src="/assets/logo.png" alt="PolyFlowBuilder logo" width="235" height="65" />
+    </a>
   </div>
   <div class="flex-1">
     <div class="items-stretch hidden lg:flex px-2 mx-2">

@@ -87,9 +87,9 @@
             />
           </label>
           {#if form?.data.loginValidationErrors?.email}
-            <small id="emailError" class="formRow text-red-600 text-xs"
-              >{form.data.loginValidationErrors.email[0]}</small
-            >
+            <small id="emailError" class="formRow text-red-600 text-xs">
+              {form.data.loginValidationErrors.email[0]}
+            </small>
           {/if}
 
           <label class="join group-input mt-6">
@@ -106,9 +106,9 @@
             />
           </label>
           {#if form?.data.loginValidationErrors?.password}
-            <small id="passwordError" class="formRow text-red-600 text-xs"
-              >{form.data.loginValidationErrors.password[0]}</small
-            >
+            <small id="passwordError" class="formRow text-red-600 text-xs">
+              {form.data.loginValidationErrors.password[0]}
+            </small>
           {/if}
 
           <button class="btn btn-accent btn-block mt-6" disabled={loading} type="submit">

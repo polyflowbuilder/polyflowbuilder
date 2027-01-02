@@ -131,8 +131,10 @@
       <button
         class="btn btn-almostmd btn-accent flex-1"
         disabled={!changesValid}
-        on:click={updateFlowchartProperties}>Save Changes</button
+        on:click={updateFlowchartProperties}
       >
+        Save Changes
+      </button>
       <div class="divider divider-horizontal"></div>
       <button class="btn btn-almostmd flex-1" on:click={closeModal}>Cancel</button>
     </div>

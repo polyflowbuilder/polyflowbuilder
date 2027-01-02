@@ -110,21 +110,21 @@
             <div class="invalidSearchIcon pb-2">
               <Fa icon={faExclamationCircle} style="margin: auto;" />
             </div>
-            <small class="text-gray-500"
-              >Invalid search query. Please try a different search query.</small
-            >
+            <small class="text-gray-500">
+              Invalid search query. Please try a different search query.
+            </small>
           </div>
         {:else if results.searchResults.length === 0}
           <div class="text-center">
             <div class="noResultsIcon pb-2">
               <Fa icon={faFileCircleXmark} style="margin: auto;" />
             </div>
-            <small class="text-gray-500"
-              >No results found. Please verify that the search parameters are correct.
+            <small class="text-gray-500">
+              No results found. Please verify that the search parameters are correct.
             </small>
-            <small use:tooltip={searchHelpTooltipConfig} class="hyperlink cursor-pointer"
-              >Need help?</small
-            >
+            <small use:tooltip={searchHelpTooltipConfig} class="hyperlink cursor-pointer">
+              Need help?
+            </small>
           </div>
         {:else}
           <MutableForEachContainer
@@ -138,18 +138,18 @@
           >
             <div class="text-center px-1">
               {#if results.searchLimitExceeded}
-                <small class="text-gray-500"
-                  >Search results were capped at {MAX_SEARCH_RESULTS_RETURN_COUNT} courses.</small
-                >
+                <small class="text-gray-500">
+                  Search results were capped at {MAX_SEARCH_RESULTS_RETURN_COUNT} courses.
+                </small>
               {/if}
               {#if results.searchValid}
-                <small class="text-gray-500"
-                  >If you could not find a particular course, verify and/or narrow your search
-                  parameters.</small
-                >
-                <small use:tooltip={searchHelpTooltipConfig} class="hyperlink cursor-pointer"
-                  >Need help?</small
-                >
+                <small class="text-gray-500">
+                  If you could not find a particular course, verify and/or narrow your search
+                  parameters.
+                </small>
+                <small use:tooltip={searchHelpTooltipConfig} class="hyperlink cursor-pointer">
+                  Need help?
+                </small>
               {/if}
             </div>
           </MutableForEachContainer>

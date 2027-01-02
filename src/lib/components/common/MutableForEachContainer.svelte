@@ -16,6 +16,13 @@
 
   // data props
   export let items: unknown[];
+  // TODO: re-type once the consumers (CourseItem, FlowListItem) migrate to
+  // Svelte 5 callback props. `SvelteComponent` is deprecated as of svelte
+  // 5.62 in favor of `Component`, but `Component` enforces invariant prop
+  // checking, which rejects the narrower item types the call sites pass
+  // (CourseItemData, FlowListItemData) and breaks `on:itemEvent` event-name
+  // inference on <svelte:component> below.
+  // eslint-disable-next-line @typescript-eslint/no-deprecated
   export let component: typeof SvelteComponent<{ item: unknown }>;
 
   // customization props

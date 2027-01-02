@@ -21,8 +21,8 @@
     something broken or provide suggestions to improve PolyFlowBuilder, please contact us through
     the <a href={resolve('/feedback')} class="hyperlink">Feedback</a>
     page or the
-    <a href={PUBLIC_PFB_DISCORD_LINK} rel="external" class="hyperlink"
-      >PolyFlowBuilder Discord server</a
-    >. Thank you!
+    <a href={PUBLIC_PFB_DISCORD_LINK} rel="external" class="hyperlink">
+      PolyFlowBuilder Discord server
+    </a>. Thank you!
   </p>
 </main>

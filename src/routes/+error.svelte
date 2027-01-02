@@ -25,8 +25,10 @@
       <p>
         If this persists, please submit a bug report on the <a
           href={resolve('/feedback')}
-          class="hyperlink">Feedback</a
-        > page.
+          class="hyperlink"
+        >
+          Feedback
+        </a> page.
       </p>
     {/if}
   </div>

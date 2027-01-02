@@ -78,9 +78,9 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.username}
-            <small id="usernameError" class="formRow text-red-600 text-xs"
-              >{form.data.registerValidationErrors.username[0]}</small
-            >
+            <small id="usernameError" class="formRow text-red-600 text-xs">
+              {form.data.registerValidationErrors.username[0]}
+            </small>
           {/if}
 
           <label class="join group-input mt-6">
@@ -97,9 +97,9 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.email}
-            <small id="emailError" class="formRow text-red-600 text-xs"
-              >{form.data.registerValidationErrors.email[0]}</small
-            >
+            <small id="emailError" class="formRow text-red-600 text-xs">
+              {form.data.registerValidationErrors.email[0]}
+            </small>
           {/if}
 
           <label class="join group-input mt-6">
@@ -116,9 +116,9 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.password}
-            <small id="passwordError" class="formRow text-red-600 text-xs"
-              >{form.data.registerValidationErrors.password[0]}</small
-            >
+            <small id="passwordError" class="formRow text-red-600 text-xs">
+              {form.data.registerValidationErrors.password[0]}
+            </small>
           {/if}
 
           <label class="join group-input mt-6">
@@ -135,9 +135,9 @@
             />
           </label>
           {#if form?.data.registerValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="formRow text-red-600 text-xs"
-              >{form.data.registerValidationErrors.passwordConfirm[0]}</small
-            >
+            <small id="passwordConfirmError" class="formRow text-red-600 text-xs">
+              {form.data.registerValidationErrors.passwordConfirm[0]}
+            </small>
           {/if}
 
           <button class="btn btn-accent btn-block mt-6" disabled={loading} type="submit">

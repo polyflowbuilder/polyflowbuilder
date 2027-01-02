@@ -197,9 +197,9 @@
         required
         bind:value={programCatalogYear}
       >
-        <option selected disabled={disableSelectingDefaultOption} value=""
-          >{defaultOptionText}</option
-        >
+        <option selected disabled={disableSelectingDefaultOption} value="">
+          {defaultOptionText}
+        </option>
         {#each $availableFlowchartCatalogs as catalogYear, i (i)}
           <option value={catalogYear}>{catalogYear}</option>
         {/each}
@@ -217,14 +217,14 @@
         required
         bind:value={programName}
       >
-        <option selected disabled={disableSelectingDefaultOption} value=""
-          >{defaultOptionText}</option
-        >
+        <option selected disabled={disableSelectingDefaultOption} value="">
+          {defaultOptionText}
+        </option>
         {#if programCatalogYear}
           {#each majorOptions as major, i (i)}
-            <option disabled={alreadySelectedMajorNames.includes(major)} value={major}
-              >{major}</option
-            >
+            <option disabled={alreadySelectedMajorNames.includes(major)} value={major}>
+              {major}
+            </option>
           {/each}
         {/if}
       </select>
@@ -241,9 +241,9 @@
         required
         bind:value={programId}
       >
-        <option selected disabled={disableSelectingDefaultOption} value=""
-          >{defaultOptionText}</option
-        >
+        <option selected disabled={disableSelectingDefaultOption} value="">
+          {defaultOptionText}
+        </option>
         {#if programName}
           {#each concOptions as concentration, i (i)}
             <option value={concentration.id}>{concentration.name}</option>

@@ -78,9 +78,9 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.password}
-            <small id="passwordError" class="formRow text-red-600 text-xs"
-              >{form.data.resetPasswordValidationErrors.password[0]}</small
-            >
+            <small id="passwordError" class="formRow text-red-600 text-xs">
+              {form.data.resetPasswordValidationErrors.password[0]}
+            </small>
           {/if}
 
           <label class="join group-input mt-6">
@@ -97,9 +97,9 @@
             />
           </label>
           {#if form?.data.resetPasswordValidationErrors?.passwordConfirm}
-            <small id="passwordConfirmError" class="formRow text-red-600 text-xs"
-              >{form.data.resetPasswordValidationErrors.passwordConfirm[0]}</small
-            >
+            <small id="passwordConfirmError" class="formRow text-red-600 text-xs">
+              {form.data.resetPasswordValidationErrors.passwordConfirm[0]}
+            </small>
           {/if}
 
           <button class="btn btn-accent btn-block mt-6" disabled={loading} type="submit">
