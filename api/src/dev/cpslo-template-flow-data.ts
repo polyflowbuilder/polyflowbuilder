@@ -9,7 +9,7 @@ import * as apiDataConfig from '#lib/server/config/apiDataConfig';
 import { updateFlowchartDataModel } from '#lib/server/util/userDataModelSync';
 import { flowchartValidationSchema } from '#lib/common/schema/flowchartSchema';
 import { apiRoot, asyncWait, nthIndex, fetchRetry, getFiles } from './common';
-import type { Program } from '@prisma/client';
+import type { Program } from '#prisma-generated';
 
 interface TemplateFlowchartMetadata {
   flows: Program[];

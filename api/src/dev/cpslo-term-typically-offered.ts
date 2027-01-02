@@ -4,7 +4,7 @@ import { parse as csvParse } from 'csv-parse/sync';
 
 import { apiRoot } from './common';
 
-import type { APICourse, TermTypicallyOffered } from '@prisma/client';
+import type { APICourse, TermTypicallyOffered } from '#prisma-generated';
 
 // helper functions
 async function download(url: string, dest: string) {

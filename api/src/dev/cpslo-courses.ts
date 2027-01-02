@@ -8,7 +8,7 @@ import fs from 'fs';
 import { apiRoot, fetchRetry } from './common';
 
 // API data types
-import type { APICourse } from '@prisma/client';
+import type { APICourse } from '#prisma-generated';
 
 // see https://previouscatalogs.calpoly.edu/
 const catalogRoots = [
